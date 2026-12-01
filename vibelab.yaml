@@ -1,4 +1,5 @@
 app:
+  id: "7713908825308413952"
   name: 空间整理工坊
   slogan: 亲手修好收音机、台灯与机械钟
   description: '把身前桌面变成微型修理铺。挑选零件、对齐安装、旋转校准，再亲手测试修复结果。
@@ -9,15 +10,15 @@ app:
 
     '
   tags:
-  - vibelab_server_vibe_app_tag_casual_puzzle
+    - vibelab_server_vibe_app_tag_casual_puzzle
   category: game
   icon: assets/icon.jpg
   landscape: assets/landscape.png
   detail_images:
-  - assets/detail-radio.png
-  - assets/detail-lamp.png
-  - assets/detail-clock.png
-  - assets/detail-installation.png
+    - assets/detail-radio.png
+    - assets/detail-lamp.png
+    - assets/detail-clock.png
+    - assets/detail-installation.png
   videos: []
 version:
   name: V1.0.0
@@ -29,7 +30,7 @@ build:
   ai_tool: Trae CLI
   ai_model: GPT-6
   features:
-  - mixed_reality
-  - controller_support
-  - hand_tracking
+    - mixed_reality
+    - controller_support
+    - hand_tracking
   teammates: []
