@@ -17,7 +17,7 @@ app:
   - assets/detail-radio.png
   - assets/detail-lamp.png
   - assets/detail-clock.png
-  - assets/detail-completion.png
+  - assets/detail-installation.png
   videos: []
 version:
   name: V1.0.0
