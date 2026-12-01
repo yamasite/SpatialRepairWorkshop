@@ -1,0 +1,506 @@
+package com.example.spatialrepairworkshop.content
+
+import android.content.Context
+import com.pico.spatial.core.container.SpatialViewContent
+import com.pico.spatial.core.ecs.CollisionComponent
+import com.pico.spatial.core.ecs.Entity
+import com.pico.spatial.core.ecs.ModelEntity
+import com.pico.spatial.core.ecs.ModelComponent
+import com.pico.spatial.core.ecs.PointLightComponent
+import com.pico.spatial.core.ecs.event.SceneEvents
+import com.pico.spatial.core.lifecycle.Cancellable
+import com.pico.spatial.core.ecs.TransformComponent
+import com.pico.spatial.core.ecs.ViewCoordinateSpace
+import com.pico.spatial.core.ecs.resource.AssetBundle
+import com.pico.spatial.core.ecs.resource.Material
+import com.pico.spatial.core.ecs.resource.MeshResource
+import com.pico.spatial.core.ecs.resource.PhysicsMaterialResource
+import com.pico.spatial.core.ecs.resource.PhysicallyBasedMaterial
+import com.pico.spatial.core.ecs.resource.ShapeResource
+import com.pico.spatial.core.ecs.resource.TextureResource
+import com.pico.spatial.core.ecs.resource.UnlitMaterial
+import com.pico.spatial.core.math.Color4
+import com.pico.spatial.core.math.EulerAngles
+import com.pico.spatial.core.math.Quat
+import com.pico.spatial.core.math.Vector3
+import com.pico.spatial.ui.foundation.geometry.AxisRanges
+import com.pico.spatial.ui.foundation.geometry.Rotation3D
+import org.json.JSONObject
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlin.math.abs
+import kotlin.math.atan2
+import kotlin.math.cos
+import kotlin.math.sin
+import kotlin.math.sqrt
+
+class RepairScene private constructor(
+    private val content: SpatialViewContent,
+    private val controller: RepairController,
+    private val asset: RepairThemeAsset,
+) : RepairSceneOutput, AutoCloseable {
+    private var bundle: AssetBundle? = null
+    private var root: Entity? = null
+    private val ownedEntities = mutableListOf<Entity>()
+    private val ownedResources = mutableListOf<AutoCloseable>()
+    private var closed = false
+    private lateinit var correct: Entity
+    private lateinit var slot: Entity
+    private lateinit var item: Entity
+    private lateinit var wrongA: Entity
+    private lateinit var wrongB: Entity
+    lateinit var testControl: Entity
+        private set
+    lateinit var calibrationControl: Entity
+        private set
+    private lateinit var preview: Entity
+    private lateinit var gauge: Entity
+    private lateinit var pointer: Entity
+    private lateinit var previewMaterial: UnlitMaterial
+    private val homes = mutableMapOf<Entity, Vector3>()
+    private var correctRotation: Quat? = null
+    private var visualLight: Entity? = null
+    private var visualHand: Entity? = null
+    private var handRotation: Quat? = null
+    private var phase: RepairPhase? = null
+    private var lastValue = Float.NaN
+    private var current = RepairOrderProgress()
+    private var dragCandidate: Int? = null
+    private var clockAngle = 0f
+    private var animationTick = 0L
+    private var updates: Cancellable? = null
+    private var effects: RepairVisualEffects? = null
+    private val bulbMaterials = mutableListOf<PhysicallyBasedMaterial>()
+    private val bulbEmissions = mutableListOf<Color4>()
+    private var bulbLight: PointLightComponent? = null
+
+    val candidates get() = listOf(correct, wrongA, wrongB)
+    fun candidateOf(entity: Entity?): Int? {
+        if (closed) return null
+        return candidates.indexOfFirst { target ->
+            entity != null && (entity.id == target.id || target.isChild(entity))
+        }.takeIf { it >= 0 }
+    }
+
+    companion object {
+        suspend fun load(context: Context, content: SpatialViewContent, controller: RepairController): RepairScene {
+            val scene = RepairScene(content, controller, controller.theme.asset ?: error("Missing repair asset binding"))
+            try { scene.initialize(context); return scene }
+            catch (error: Throwable) { scene.close(); throw error }
+        }
+    }
+
+    private suspend fun initialize(context: Context) {
+        val manifest = withContext(Dispatchers.IO) {
+            context.assets.open("${asset.bundle}.scenes.json").bufferedReader().use { JSONObject(it.readText()) }
+        }
+        val scenes = manifest.getJSONArray("scenes")
+        require(scenes.length() == 1) { "Theme handoff must select exactly one scene" }
+        val records = scenes.getJSONObject(0).getJSONArray("entities")
+        // Prove the complete top-level manifest scope before resolving names. No basename fallback.
+        val topNames = (0 until records.length()).map { records.getJSONObject(it) }
+            .filter { it.optString("parentPath") == "Root" }.map { it.getString("name") }
+        require(topNames.isNotEmpty() && topNames.distinct().size == topNames.size) { "Unresolved scene scope" }
+        bundle = withContext(Dispatchers.IO) { AssetBundle.load("asset://${asset.bundle}.bundle") }
+        val loaded = Entity.loadSuspend(asset.scene, bundle!!)
+        root = loaded
+        val possibleScopes = listOf(loaded) + loaded.getChildren().toList()
+        val scope = possibleScopes.singleOrNull { candidate ->
+            candidate.getChildren().map { it.getName() }.sorted() == topNames.sorted()
+        } ?: error("Runtime hierarchy does not match the Editor handoff")
+        fun resolve(name: String): Entity = scope.getChildren().singleOrNull { it.getName() == name }
+            ?: error("Missing or ambiguous authored entity: $name")
+        correct = resolve(asset.part)
+        slot = resolve(asset.slot)
+        item = resolve(asset.item)
+        visualLight = asset.light?.let(::resolve)
+        visualHand = asset.hand?.let(::resolve)
+        handRotation = visualHand?.transform()?.quaternion
+        content.addEntity(loaded)
+        effects = RepairVisualEffects(content, resolve("repair_fx_halo"),
+            resolve("repair_fx_completion"), resolve("repair_fx_sparks"), ownedResources)
+        RepairVisualEffects.enhanceAuthoredMaterials(scope)
+        val workbenchTexture = withContext(Dispatchers.IO) {
+            TextureResource.load("workbench-walnut.png").also { ownedResources += it }
+        }
+        val workbenchMaterial = pbrMaterial(Color4(1f, 1f, 1f, 1f), 0.68f, 0f).apply {
+            setBaseColorTexture(workbenchTexture)
+        }
+        RepairVisualEffects.visitAuthored(resolve("repair_workbench_top")) { owner ->
+            owner.components[ModelComponent::class.java]?.let { model ->
+                for (index in 0 until model.materials.size) model.materials[index] = workbenchMaterial
+            }
+        }
+        visualLight?.let { bulb ->
+            RepairVisualEffects.visitAuthored(bulb) { owner ->
+                owner.components[ModelComponent::class.java]?.let { model ->
+                    for (index in 0 until model.materials.size) {
+                        val existing = model.materials[index]
+                        val warm = when (existing) {
+                            is PhysicallyBasedMaterial -> existing
+                            is UnlitMaterial -> PhysicallyBasedMaterial.create().also {
+                                ownedResources += it
+                                it.setBaseColor(existing.getBaseColor())
+                                it.setOpacity(existing.getOpacity())
+                                val texture = existing.getBaseColorTexture()
+                                if (texture.valid) it.setBaseColorTexture(texture)
+                                it.setBaseColorTextureParameter(existing.getBaseColorTextureParameter())
+                                it.setRoughness(0.24f)
+                                it.setMetallic(0f)
+                                model.materials[index] = it
+                            }
+                            else -> null
+                        }
+                        if (warm != null && bulbMaterials.none { it === warm }) {
+                            bulbMaterials += warm
+                            bulbEmissions += warm.getEmissiveColor()
+                        }
+                    }
+                }
+            }
+            val light = bulb.components[PointLightComponent::class.java]
+                ?: PointLightComponent(Color4(1f, 0.76f, 0.35f, 1f), 0f, 0.55f).also { bulb.components.set(it) }
+            bulbLight = light
+        }
+        correctRotation = correct.transform().quaternion
+        homes[correct] = fromStage(Vector3(0.15f, 0.90f, -0.89f), correct)
+        correct.transform().position = homes.getValue(correct)
+        interactive(correct, 0.07f)
+
+        wrongA = makeCandidate(1, Vector3(0.25f, 0.90f, -0.89f))
+        wrongB = makeCandidate(2, Vector3(0.35f, 0.90f, -0.89f))
+        val charcoal = pbrMaterial(Color4(0.055f, 0.065f, 0.07f, 1f), 0.48f, 0.25f)
+        val brass = pbrMaterial(Color4(0.58f, 0.4f, 0.18f, 1f), 0.3f, 0.85f)
+        val cream = pbrMaterial(Color4(0.82f, 0.78f, 0.65f, 1f), 0.55f, 0f)
+        val teal = pbrMaterial(Color4(0.12f, 0.48f, 0.4f, 1f), 0.28f, 0f)
+        testControl = primitive(MeshResource.createBox(Vector3(0.12f, 0.055f, 0.09f), cornerRadius = 0.012f),
+            charcoal, Vector3(-0.30f, 0.91f, -0.80f))
+        primitive(MeshResource.createBox(Vector3(0.078f, 0.004f, 0.058f), cornerRadius = 0.008f),
+            brass, Vector3(0f, 0.0295f, 0f), testControl)
+        primitive(MeshResource.createBox(Vector3(0.064f, 0.009f, 0.044f), cornerRadius = 0.006f),
+            charcoal, Vector3(0f, 0.034f, 0f), testControl)
+        primitive(MeshResource.createBox(Vector3(0.018f, 0.002f, 0.006f)),
+            teal, Vector3(0f, 0.0395f, 0f), testControl)
+        val screwMesh = MeshResource.createCylinder(radius = 0.003f, height = 0.002f)
+        for (x in listOf(-0.048f, 0.048f)) {
+            primitive(screwMesh, brass, Vector3(x, 0.0285f, 0f), testControl)
+        }
+        interactive(testControl, 0.08f)
+        calibrationControl = primitive(MeshResource.createCylinder(radius = 0.055f, height = 0.035f),
+            charcoal, Vector3(-0.14f, 0.93f, -0.80f))
+        primitive(MeshResource.createTorus(outerRingRadius = 0.05f, innerRingRadius = 0.045f),
+            brass, Vector3(0f, 0.018f, 0f), calibrationControl)
+        primitive(MeshResource.createCylinder(radius = 0.041f, height = 0.008f),
+            charcoal, Vector3(0f, 0.0215f, 0f), calibrationControl)
+        primitive(MeshResource.createBox(Vector3(0.004f, 0.001f, 0.02f)),
+            cream, Vector3(0f, 0.026f, -0.023f), calibrationControl)
+        primitive(MeshResource.createCylinder(radius = 0.005f, height = 0.001f),
+            teal, Vector3(0f, 0.026f, 0f), calibrationControl)
+        addRadialDetails(calibrationControl, 12, 0.052f, Vector3(0.006f, 0.018f, 0.004f), brass)
+        interactive(calibrationControl, 0.07f)
+        previewMaterial = RepairVisualEffects.additiveMaterial(Color4(0.28f, 0.6f, 0.72f, 1f), ownedResources)
+        preview = primitive(MeshResource.createTorus(outerRingRadius = 0.052f, innerRingRadius = 0.048f), previewMaterial, toStage(slot))
+        // SDK torus is XZ; face-mounted radio/clock sockets use XY.
+        if (asset.mechanism != RepairMechanism.Lamp) {
+            preview.transform().quaternion = Quat(Vector3(1f, 0f, 0f), (Math.PI / 2.0).toFloat())
+        }
+        preview.enabled = false
+        gauge = primitive(MeshResource.createBox(Vector3(0.26f, 0.006f, 0.001f)),
+            RepairVisualEffects.additiveMaterial(Color4(0.12f, 0.4f, 0.48f, 1f), ownedResources),
+            Vector3(-0.08f, 1.13f, -0.93f))
+        val band = controller.theme.targetBand
+        primitive(MeshResource.createBox(Vector3((band.endInclusive - band.start) / 100f * 0.26f, 0.009f, 0.001f)),
+            RepairVisualEffects.additiveMaterial(Color4(0.18f, 0.88f, 0.75f, 1f), ownedResources),
+            Vector3(-0.21f + (band.start + band.endInclusive) / 200f * 0.26f, 1.13f, -0.93f))
+        pointer = primitive(MeshResource.createBox(Vector3(0.003f, 0.018f, 0.001f)),
+            RepairVisualEffects.additiveMaterial(Color4(0.78f, 0.96f, 1f, 1f), ownedResources),
+            Vector3(-0.21f, 1.13f, -0.93f))
+        publishActions()
+        updates = content.subscribe(SceneEvents.Update::class.java) {
+            if (controller.isForeground) animate(android.os.SystemClock.elapsedRealtime())
+            else hideEffects()
+        }
+    }
+
+    private fun makeCandidate(index: Int, home: Vector3): Entity {
+        val label = controller.theme.wrongPartLabels[index - 1]
+        val brass = pbrMaterial(Color4(0.58f, 0.4f, 0.18f, 1f), 0.3f, 0.85f)
+        val cream = pbrMaterial(Color4(0.82f, 0.78f, 0.65f, 1f), 0.55f, 0f)
+        val charcoal = pbrMaterial(Color4(0.055f, 0.065f, 0.07f, 1f), 0.48f, 0.25f)
+        val entity = when {
+            label.contains("齿轮") -> {
+                primitive(MeshResource.createCylinder(radius = 0.039f, height = 0.018f), brass, home).also { owner ->
+                    addRadialDetails(owner, 12, 0.041f, Vector3(0.012f, 0.018f, 0.009f), brass)
+                    primitive(MeshResource.createCylinder(radius = 0.013f, height = 0.008f),
+                        brass, Vector3(0f, 0.013f, 0f), owner)
+                    primitive(MeshResource.createCylinder(radius = 0.006f, height = 0.001f),
+                        charcoal, Vector3(0f, 0.0175f, 0f), owner)
+                }
+            }
+            label.contains("接点") -> {
+                primitive(MeshResource.createBox(Vector3(0.06f, 0.018f, 0.042f), cornerRadius = 0.003f), cream, home).also { owner ->
+                    val terminal = MeshResource.createBox(Vector3(0.012f, 0.005f, 0.044f))
+                    val screw = MeshResource.createCylinder(radius = 0.004f, height = 0.004f)
+                    for (x in listOf(-0.02f, 0.02f)) {
+                        primitive(terminal, brass, Vector3(x, 0.0115f, 0f), owner)
+                        primitive(screw, charcoal, Vector3(x, 0.016f, 0.009f), owner)
+                    }
+                }
+            }
+            label.contains("保险") || label.contains("熔断") -> {
+                primitive(MeshResource.createCylinder(radius = 0.014f, height = 0.046f), cream, home).also { owner ->
+                    val cap = MeshResource.createCylinder(radius = 0.016f, height = 0.009f)
+                    for (y in listOf(-0.0275f, 0.0275f)) primitive(cap, brass, Vector3(0f, y, 0f), owner)
+                }
+            }
+            else -> {
+                primitive(MeshResource.createCylinder(radius = 0.032f, height = 0.035f), charcoal, home).also { owner ->
+                    primitive(MeshResource.createTorus(outerRingRadius = 0.032f, innerRingRadius = 0.028f),
+                        brass, Vector3(0f, 0.018f, 0f), owner)
+                    primitive(MeshResource.createBox(Vector3(0.003f, 0.001f, 0.014f)),
+                        cream, Vector3(0f, 0.0185f, -0.016f), owner)
+                    addRadialDetails(owner, 8, 0.032f, Vector3(0.004f, 0.025f, 0.004f), charcoal)
+                }
+            }
+        }
+        interactive(entity, 0.055f)
+        homes[entity] = home
+        return entity
+    }
+
+    private fun addRadialDetails(owner: Entity, count: Int, radius: Float, size: Vector3, material: Material) {
+        val mesh = MeshResource.createBox(size)
+        repeat(count) { index ->
+            val angle = (index * Math.PI * 2.0 / count).toFloat()
+            val detail = primitive(mesh, material, Vector3(radius * cos(angle), 0f, radius * sin(angle)), owner)
+            detail.transform().quaternion = Quat(Vector3(0f, 1f, 0f), -angle)
+        }
+    }
+
+    private fun publishActions() {
+        publishRepairAccessibility(content, controller, this, current, correct, wrongA, wrongB,
+            slot, testControl, calibrationControl, gauge, preview, item)
+    }
+
+    override fun render(progress: RepairOrderProgress) {
+        if (closed) return
+        effects?.render(progress, controller.isForeground, android.os.SystemClock.elapsedRealtime())
+        if (!controller.isForeground) hideEffects()
+        current = progress
+        if (phase != progress.phase) {
+            when (progress.phase) {
+                RepairPhase.Diagnostic -> { homes.forEach { (entity, home) -> entity.transform().position = home }; correctRotation?.let { correct.transform().quaternion = it } }
+                RepairPhase.Tuning, RepairPhase.Tested -> correct.transform().position = socketInCorrectParent()
+                else -> Unit
+            }
+            phase = progress.phase
+            publishActions()
+        }
+        if (lastValue != progress.tuningValue) {
+            lastValue = progress.tuningValue
+            pointer.transform().position = Vector3(-0.21f + progress.tuningValue / 100f * 0.26f, 1.13f, -0.93f)
+        }
+        // Restore the canonical orientation even if a transform changed an unsupported axis.
+        correct.transform().quaternion = partRotation(progress.tuningValue)
+        calibrationControl.transform().quaternion = valueRotation(progress.tuningValue)
+        preview.enabled = controller.isForeground && (progress.phase == RepairPhase.PartsSorted || progress.phase == RepairPhase.PartInstalled)
+        item.describe("${controller.theme.itemLabel}，${controller.theme.instructionFor(progress.phase)}")
+        val partState = if (progress.phase.ordinal >= RepairPhase.Tuning.ordinal) "已安装，校准值 ${progress.tuningValue.toInt()}" else if (progress.phase == RepairPhase.PartInstalled) "已选中，等待装入插槽" else "在零件盘中"
+        correct.describe("${controller.theme.partLabel}，$partState")
+        wrongA.describe("${controller.theme.wrongPartLabels[0]}，候选零件，在零件盘中")
+        wrongB.describe("${controller.theme.wrongPartLabels[1]}，候选零件，在零件盘中")
+        val socketState = if (progress.phase.ordinal >= RepairPhase.Tuning.ordinal) "已安装${controller.theme.partLabel}" else "等待${controller.theme.partLabel}，吸附距离8厘米"
+        slot.describe("${controller.theme.socketLabel}，$socketState")
+        val testState = if (progress.phase == RepairPhase.Diagnostic) "诊断故障" else if (progress.isComplete) "订单完成" else controller.theme.testLabel
+        testControl.describe("${controller.theme.itemLabel}，$testState")
+        preview.describe("${controller.theme.socketLabel}，${if (progress.phase.ordinal >= RepairPhase.Tuning.ordinal) "安装完成" else "将${controller.theme.partLabel}移到插槽，8厘米内可吸附"}")
+        val reading = "${controller.theme.itemLabel}，${controller.theme.calibrationLabel} ${progress.tuningValue.toInt()}，目标 ${progress.targetBand.start.toInt()}到${progress.targetBand.endInclusive.toInt()}，稳定 ${progress.stableTuningMillis} / ${controller.theme.stableDwellMillis}毫秒"
+        calibrationControl.describe(reading)
+        gauge.describe(reading)
+    }
+
+    fun startDrag(entity: Entity?) {
+        dragCandidate = candidateOf(entity)
+        controller.beginManipulation()
+    }
+
+    /** Gesture deltas are global View pixels. Convert positions through SDK spaces, then subtract. */
+    fun dragPixels(dx: Float, dy: Float, dz: Float) {
+        val index = dragCandidate ?: return
+        if (current.phase !in listOf(RepairPhase.PartsSorted, RepairPhase.PartInstalled)) return
+        val entity = candidates[index]
+        val parent = entity.getParent() ?: return
+        val view = content.convertPosition(entity.transform().position, parent, ViewCoordinateSpace.Global)
+        val next = content.convertPosition(Vector3(view.x + dx, view.y + dy, view.z + dz), ViewCoordinateSpace.Global, parent)
+        entity.transform().position = next
+        val near = index == 0 && distance(toStage(correct), toStage(slot)) <= 0.08f
+        previewMaterial.setBaseColor(if (near) Color4(0.2f, 0.95f, 0.4f, 1f) else Color4(0.28f, 0.6f, 0.72f, 1f))
+        preview.describe("${controller.theme.socketLabel}，${if (near) "已对齐，松手安装${controller.theme.partLabel}" else "尚未对齐插槽"}")
+    }
+
+    fun endDrag(cancelled: Boolean = false) {
+        val index = dragCandidate
+        dragCandidate = null
+        // Modifier cancellation may arrive after the scene's disposal callback.
+        if (closed) return
+        controller.endManipulation()
+        if (index == null) return
+        if (cancelled) candidates[index].transform().position = homes.getValue(candidates[index]) else placed(index)
+    }
+
+    internal fun placed(index: Int) {
+        if (closed) return
+        val entity = candidates[index]
+        val near = index == 0 && distance(toStage(entity), toStage(slot)) <= 0.08f
+        controller.place(index, near)
+        if (!near) entity.transform().position = homes.getValue(entity)
+    }
+
+    internal fun installCurrent(): Boolean {
+        if (closed) return false
+        if (current.phase !in listOf(RepairPhase.PartsSorted, RepairPhase.PartInstalled)) return false
+        correct.transform().position = socketInCorrectParent()
+        return controller.place(0, true)
+    }
+
+    fun adjustTowardTarget(): Boolean {
+        if (closed) return false
+        val target = (current.targetBand.start + current.targetBand.endInclusive) / 2f
+        val delta = (target - current.tuningValue).coerceIn(-5f, 5f)
+        if (delta == 0f) return false
+        return controller.adjust(current.tuningValue + delta)
+    }
+
+    fun adjustDragPixels(dx: Float) {
+        // A full 24 cm horizontal travel spans the value range; SDK handles pixel scaling.
+        val origin = content.convertPosition(Vector3(0f, 0f, 0f), ViewCoordinateSpace.Global, content.localSpatialCoordinateSpace)
+        val moved = content.convertPosition(Vector3(dx, 0f, 0f), ViewCoordinateSpace.Global, content.localSpatialCoordinateSpace)
+        controller.adjust(current.tuningValue + (moved.x - origin.x) / 0.24f * 100f)
+    }
+
+    fun rotatePointer(rotation: Rotation3D, target: Entity?) {
+        val axis = rotation.axis
+        // Face-mounted part turns around local Y; tabletop control turns around Stage Y.
+        val amount = if (candidateOf(target) == 0) axis.z else axis.y
+        controller.adjust(current.tuningValue + rotation.degree * amount / 2.7f)
+    }
+
+    internal fun rotationChanged(entity: Entity, orientation: Quat) {
+        if (current.phase != RepairPhase.Tuning) return
+        // Any applied manipulation invalidates dwell, including an unsupported axis
+        // whose projection leaves the tuning value unchanged.
+        val previous = if (entity === correct) partRotation(current.tuningValue) else valueRotation(current.tuningValue)
+        val angle = (previous.conjugate() * orientation).toAngleAxis()
+        val axis = if (entity === correct && asset.mechanism == RepairMechanism.Clock) angle.second.z else angle.second.y
+        controller.adjustAfterAppliedTransform(current.tuningValue + angle.first * axis / 2.7f)
+    }
+
+    private fun valueRotation(value: Float): Quat = Quat(Vector3(0f, 1f, 0f), Math.toRadians((value * 2.7f).toDouble()).toFloat())
+
+    private fun partRotation(value: Float): Quat {
+        if (current.phase.ordinal < RepairPhase.Tuning.ordinal) return correctRotation!!
+        return when (asset.mechanism) {
+            // Clock pickup is -90° about X. Installation returns to the socket frame.
+            RepairMechanism.Clock -> slot.transform().quaternion * Quat(Vector3(0f, 0f, 1f), Math.toRadians((value * 2.7f).toDouble()).toFloat())
+            RepairMechanism.Lamp -> slot.transform().quaternion
+            RepairMechanism.Radio -> correctRotation!! * valueRotation(value)
+        }
+    }
+
+    override fun animate(now: Long) {
+        if (closed) return
+        if (!controller.isForeground) { hideEffects(); return }
+        effects?.update(now)
+        preview.enabled = current.phase == RepairPhase.PartsSorted || current.phase == RepairPhase.PartInstalled
+        val delta = if (animationTick == 0L) 0f else (now - animationTick).coerceIn(0L, 100L) / 1000f
+        animationTick = now
+        if (asset.mechanism == RepairMechanism.Clock && current.phase.ordinal >= RepairPhase.Tuning.ordinal) {
+            val target = (current.targetBand.start + current.targetBand.endInclusive) / 2f
+            val rate = if (current.isComplete) 1f else (0.45f + current.tuningValue / (target * 2f)).coerceIn(0.3f, 2f)
+            clockAngle = (clockAngle + delta * 6f * rate) % 360f
+            visualHand?.transform()?.quaternion = handRotation!! * Quat(Vector3(0f, 0f, 1f), Math.toRadians(-clockAngle.toDouble()).toFloat())
+        }
+        if (asset.mechanism == RepairMechanism.Lamp) {
+            val live = current.phase.ordinal >= RepairPhase.Tuning.ordinal
+            val level = if (current.isComplete) 0.85f else current.tuningValue / 100f
+            val flicker = if (current.isTuningOnTarget()) 1f else if ((now / 160) % 2L == 0L) 0.35f else 1f
+            val brightness = if (live) (0.12f + level * 0.88f) * flicker else 0.1f
+            bulbMaterials.forEachIndexed { index, material ->
+                val base = bulbEmissions[index]
+                material.setEmissiveColor(Color4(base.red + brightness, base.green + brightness * 0.75f,
+                    base.blue + brightness * 0.25f, base.alpha))
+            }
+            bulbLight?.intensity = if (live) brightness * 350f else 0f
+        }
+    }
+
+    private fun hideEffects() {
+        animationTick = 0L
+        effects?.hide()
+        if (::preview.isInitialized) preview.enabled = false
+        bulbLight?.intensity = 0f
+        bulbMaterials.forEachIndexed { index, material -> material.setEmissiveColor(bulbEmissions[index]) }
+    }
+
+    private fun socketInCorrectParent(): Vector3 {
+        val view = content.convertPosition(slot.transform().position, slot.getParent()!!, ViewCoordinateSpace.Global)
+        return content.convertPosition(view, ViewCoordinateSpace.Global, correct.getParent()!!)
+    }
+    private fun toStage(entity: Entity): Vector3 {
+        val view = content.convertPosition(entity.transform().position, entity.getParent()!!, ViewCoordinateSpace.Global)
+        return content.convertPosition(view, ViewCoordinateSpace.Global, content.localSpatialCoordinateSpace)
+    }
+    private fun fromStage(position: Vector3, entity: Entity): Vector3 {
+        val view = content.convertPosition(position, content.localSpatialCoordinateSpace, ViewCoordinateSpace.Global)
+        return content.convertPosition(view, ViewCoordinateSpace.Global, entity.getParent()!!)
+    }
+    private fun primitive(mesh: MeshResource, material: Material, position: Vector3, parent: Entity? = null): Entity {
+        if (ownedResources.none { it === mesh }) ownedResources += mesh
+        val entity = ModelEntity(mesh, material)
+        ownedEntities += entity
+        if (parent == null) content.addEntity(entity)
+        else check(parent.addChild(entity)) { "Failed to attach repair detail to its interaction owner" }
+        // Child positions are local to their owner; only owners enter the content root.
+        entity.transform().position = position
+        return entity
+    }
+    private fun pbrMaterial(color: Color4, roughness: Float, metallic: Float): PhysicallyBasedMaterial = PhysicallyBasedMaterial.create().apply {
+        ownedResources += this
+        setBaseColor(color)
+        setRoughness(roughness)
+        setMetallic(metallic)
+    }
+    private fun interactive(entity: Entity, radius: Float) {
+        val scale = entity.transform().scaleVector
+        val shape = ShapeResource.createBox(Vector3(radius * 2f / abs(scale.x).coerceAtLeast(0.001f), radius * 2f / abs(scale.y).coerceAtLeast(0.001f), radius * 2f / abs(scale.z).coerceAtLeast(0.001f)))
+        val physics = PhysicsMaterialResource()
+        ownedResources += shape
+        ownedResources += physics
+        repairInteraction(entity, shape, physics)
+    }
+
+    override fun close() {
+        if (closed) return
+        closed = true
+        updates?.cancel()
+        updates = null
+        controller.detach(this)
+        hideEffects()
+        effects?.close()
+        ownedEntities.asReversed().forEach { if (it.valid) it.destroy() }
+        root?.let { if (it.valid) it.destroy() }
+        ownedResources.asReversed().forEach { it.close() }
+        bundle?.let { it.releaseModel(asset.scene); it.close() }
+        ownedEntities.clear()
+        ownedResources.clear()
+        bulbMaterials.clear()
+        bulbEmissions.clear()
+        effects = null
+        root = null
+        bundle = null
+    }
+}
+
+private fun Entity.transform(): TransformComponent = components[TransformComponent::class.java] ?: error("Missing transform")
+private fun distance(a: Vector3, b: Vector3): Float = sqrt((a.x-b.x)*(a.x-b.x) + (a.y-b.y)*(a.y-b.y) + (a.z-b.z)*(a.z-b.z))

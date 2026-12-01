@@ -1,0 +1,35 @@
+app:
+  name: 空间整理工坊
+  slogan: 亲手修好收音机、台灯与机械钟
+  description: '把身前桌面变成微型修理铺。挑选零件、对齐安装、旋转校准，再亲手测试修复结果。
+
+    三个维修主题分别围绕收音机调频、台灯电路和机械钟走时展开。每个主题有独立进度与故障反馈，可随时重新开始。
+
+    支持空间交互与当前步骤的无障碍操作，不需要走动，不需要联网账号。
+
+    '
+  tags:
+  - vibelab_server_vibe_app_tag_casual_puzzle
+  category: game
+  icon: assets/icon.jpg
+  landscape: assets/landscape.png
+  detail_images:
+  - assets/detail-radio.png
+  - assets/detail-lamp.png
+  - assets/detail-clock.png
+  - assets/detail-completion.png
+  videos: []
+version:
+  name: V1.0.0
+  notes: 三个维修主题与细致物品模型；分步骤维修、稳定校准与测试、独立进度恢复。新增三层空间图标、原创收音机音乐和柔和机械音效，并改善订单面板的阅读与摆放。
+build:
+  repo_url: https://github.com/yamasite/SpatialRepairWorkshop
+  repo_visibility: public
+  tech_stack: android_spatial
+  ai_tool: Trae CLI
+  ai_model: GPT-6
+  features:
+  - mixed_reality
+  - controller_support
+  - hand_tracking
+  teammates: []

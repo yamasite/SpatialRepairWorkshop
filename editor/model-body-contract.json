@@ -1,0 +1,138 @@
+{
+  "status": "Generated textured bodies imported and Editor-inspected; final APK verification pending",
+  "preserve": [
+    "existing Stage and panel layout",
+    "independent repair pickup and socket entities",
+    "clock_hands",
+    "lamp_bulb",
+    "repair_fx_halo",
+    "repair_fx_sparks",
+    "repair_fx_completion"
+  ],
+  "assets": {
+    "radio": {
+      "runtimeOwner": "Root/radio_body",
+      "scene": "Sources/Scenes/Hi.usda",
+      "generatedRoot": "Root/radio_body/radio_generated_body",
+      "targetEnvelopeMeters": [
+        0.34,
+        0.375,
+        0.17
+      ],
+      "supportY": 0.84,
+      "frontDirection": [
+        0,
+        0,
+        1
+      ],
+      "separateControls": [
+        "Root/radio_tuning_knob",
+        "Root/radio_slot"
+      ],
+      "removeAfterAccepted": [
+        "Root/radio_face",
+        "Root/radio_details"
+      ],
+      "measuredEnvelopeMeters": [
+        0.36,
+        0.25379,
+        0.167299
+      ],
+      "placement": {
+        "position": [
+          0,
+          0.966895,
+          -1.04
+        ],
+        "uniformScale": 0.36,
+        "rotationYDegrees": -90
+      },
+      "generationReceipt": "design/model-generation/radio-body-task.json",
+      "inspectReceipt": "design/model-generation/model-inspection.json"
+    },
+    "lamp": {
+      "runtimeOwner": "Root/lamp_base",
+      "scene": "Sources/Scenes/Lamp.usda",
+      "generatedRoot": "Root/lamp_base/lamp_generated_body",
+      "targetEnvelopeMeters": [
+        0.355,
+        0.465,
+        0.27
+      ],
+      "supportY": 0.84,
+      "frontDirection": [
+        0,
+        0,
+        1
+      ],
+      "separateControls": [
+        "Root/lamp_fuse",
+        "Root/lamp_fuse_slot",
+        "Root/lamp_bulb"
+      ],
+      "measuredEnvelopeMeters": [
+        0.258275,
+        0.43,
+        0.252526
+      ],
+      "placement": {
+        "position": [
+          0.06,
+          1.055,
+          -1.085
+        ],
+        "uniformScale": 0.43,
+        "rotationYDegrees": 0
+      },
+      "generationReceipt": "design/model-generation/lamp-body-task.json",
+      "inspectReceipt": "design/model-generation/model-inspection.json"
+    },
+    "clock": {
+      "runtimeOwner": "Root/clock_case_back",
+      "scene": "Sources/Scenes/Clock.usda",
+      "generatedRoot": "Root/clock_case_back/clock_generated_body",
+      "targetEnvelopeMeters": [
+        0.32,
+        0.465,
+        0.17
+      ],
+      "supportY": 0.84,
+      "frontDirection": [
+        0,
+        0,
+        1
+      ],
+      "separateControls": [
+        "Root/clock_gear",
+        "Root/clock_gear_slot",
+        "Root/clock_hands"
+      ],
+      "measuredEnvelopeMeters": [
+        0.316578,
+        0.465,
+        0.188305
+      ],
+      "placement": {
+        "position": [
+          0.055,
+          1.0725,
+          -1.09
+        ],
+        "uniformScale": 0.465,
+        "rotationYDegrees": -90
+      },
+      "generationReceipt": "design/model-generation/clock-body-task.json",
+      "inspectReceipt": "design/model-generation/model-inspection.json"
+    }
+  },
+  "acceptance": [
+    "Complete silhouette and successful textured import",
+    "Inspect semantic front and at least opposite-side view",
+    "Fit from measured bounds; no guessed exporter rotation",
+    "Table grounding",
+    "Visible reachable socket; no baked-in duplicate removable part",
+    "Retain texture bindings in runtime PBR",
+    "Export self-contained bundle/manifest and verify actual APK",
+    "Run three-theme normal and error flows"
+  ]
+}

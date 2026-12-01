@@ -1,0 +1,2773 @@
+#usda 1.0
+(
+    customLayerData = {
+        string Copyright = "Copyright 2022 - 2024 PICO. All rights reserved."
+        string RuntimeVersion = "Runtime V6.3.0.0.mol.20261101"
+        string Version = "Spatial Editor V6.3.3"
+    }
+    defaultPrim = "Root"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Root"
+{
+    def Scope "lamp_fuse"
+    {
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (0.7, 0.7, 0.7)
+        float3 xformOp:translate = (-0.26, 0.8645, -0.91)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        def Cylinder "lamp_fuse_ceramic" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Y"
+            float3[] extent = [(-0.1, -0.10000001, -0.1), (0.1, 0.10000001, 0.1)]
+            double height = 0.20000000298023224
+            rel material:binding = </Root/lamp_fuse/lamp_fuse_ceramic/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double radius = 0.10000000149011612
+            quatf xformOp:orient = (0.7071068, 0, 0, -0.7071067)
+            float3 xformOp:scale = (0.095, 0.3, 0.095)
+            float3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/lamp_fuse/lamp_fuse_ceramic/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.8688965, 0.72934836, 0.4338789) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cylinder "lamp_fuse_cap_left" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Y"
+            float3[] extent = [(-0.1, -0.10000001, -0.1), (0.1, 0.10000001, 0.1)]
+            double height = 0.20000000298023224
+            rel material:binding = </Root/lamp_fuse/lamp_fuse_cap_left/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double radius = 0.10000000149011612
+            quatf xformOp:orient = (0.7071068, 0, 0, -0.7071067)
+            float3 xformOp:scale = (0.125, 0.09, 0.125)
+            float3 xformOp:translate = (-0.029, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/lamp_fuse/lamp_fuse_cap_left/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.570476, 0.2632749, 0.043233488) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cylinder "lamp_fuse_cap_right" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Y"
+            float3[] extent = [(-0.1, -0.10000001, -0.1), (0.1, 0.10000001, 0.1)]
+            double height = 0.20000000298023224
+            rel material:binding = </Root/lamp_fuse/lamp_fuse_cap_right/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double radius = 0.10000000149011612
+            quatf xformOp:orient = (0.7071068, 0, 0, -0.7071067)
+            float3 xformOp:scale = (0.125, 0.09, 0.125)
+            float3 xformOp:translate = (0.029, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/lamp_fuse/lamp_fuse_cap_right/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.570476, 0.2632749, 0.043233488) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "lamp_fuse_band" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/lamp_fuse/lamp_fuse_band/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (0.07, 0.015, 0.055)
+            float3 xformOp:translate = (0, 0.01, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/lamp_fuse/lamp_fuse_band/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.9113966, 0.18731928, 0.013411567) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+    }
+
+    def Cube "repair_workbench_top" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+        rel material:binding = </Root/repair_workbench_top/DefaultMaterial> (
+            bindMaterialAs = "weakerThanDescendants"
+        )
+        double size = 0.20000000298023224
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (4.1, 0.2, 2.5)
+        float3 xformOp:translate = (0, 0.82, -1.05)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        def Material "DefaultMaterial" (
+            customData = {
+                string materialType = "PHYSICALLY_BASED"
+            }
+        )
+        {
+            token outputs:surface.connect = </Root/repair_workbench_top/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+            def Shader "DefaultSurfaceShader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.094628766, 0.033105005, 0.011645405) (
+                    colorSpace = "lin_srgb"
+                )
+                color3f inputs:diffuseColor.connect = None
+                float inputs:diffuseOpacity = 1
+                token outputs:surface
+            }
+        }
+    }
+
+    def Sphere "lamp_bulb" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+        rel material:binding = </Root/lamp_bulb/DefaultMaterial> (
+            bindMaterialAs = "weakerThanDescendants"
+        )
+        double radius = 0.10000000149011612
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (0.1, 0.1, 0.1)
+        float3 xformOp:translate = (0.126, 1.126, -1.155)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        def Material "DefaultMaterial" (
+            customData = {
+                string materialType = "PHYSICALLY_BASED"
+            }
+        )
+        {
+            token outputs:surface.connect = </Root/lamp_bulb/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+            def Shader "DefaultSurfaceShader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.8688965, 0.72934836, 0.4338789) (
+                    colorSpace = "lin_srgb"
+                )
+                color3f inputs:diffuseColor.connect = None
+                float inputs:diffuseOpacity = 1
+                token outputs:surface
+            }
+        }
+    }
+
+    def Scope "lamp_fuse_slot"
+    {
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (1, 1, 1)
+        float3 xformOp:translate = (0.104, 0.878, -1.045)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        def Cube "lamp_fuse_recess" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/lamp_fuse_slot/lamp_fuse_recess/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (0.15, 0.008, 0.125)
+            float3 xformOp:translate = (0, 0.008, -0.012)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/lamp_fuse_slot/lamp_fuse_recess/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.010022929, 0.015325162, 0.021980923) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+    }
+
+    def Xform "repair_fx_sparks"
+    {
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (1, 1, 1)
+        float3 xformOp:translate = (0.104, 0.895, -1.045)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        def SpatialComponent "ParticleComponent"
+        {
+            uniform token info:id = "ParticleComponent"
+            uint64 info:typeId = 8238080634362682461
+
+            def SpatialStruct "main"
+            {
+                token cullMode = "DEFAULT"
+                token descriptionSpace = "WORLD"
+                bool enabled = 1
+                uint64 info:typeId = 14317711541678688046
+                int maxInstances = -1
+                int maxParticles = 24
+                token simulationSpace = "WORLD"
+                token spawnOccasion = "ON_DEATH"
+
+                def SpatialStruct "material"
+                {
+                    color4f baseColor = (1, 0.7, 0.25, 1)
+                    token blendingMode = "ADD"
+                    token colorMode = "MULTIPLY"
+                    token cullingMode = "BACK"
+                    color4f emissive = (0.7, 0.25, 0.05, 1)
+                    uint64 info:typeId = 2260151539714121966
+                    float metallic = 0.5
+                    float normalScale = 1
+                    float roughness = 0.5
+                    token type = "DEFAULT_UNLIT"
+
+                    def SpatialStruct "baseColorMap"
+                    {
+                        float4 bias = (0, 0, 0, 0)
+                        uint64 info:typeId = 7015777221540923446
+                        float4 mask = (1, 0, 0, 0)
+                        float4 scale = (1, 1, 1, 1)
+                        float4 uvScaleOffset = (1, 1, 0, 0)
+                    }
+
+                    def SpatialStruct "normalMap"
+                    {
+                        float4 bias = (0, 0, 0, 0)
+                        uint64 info:typeId = 7015777221540923446
+                        float4 mask = (1, 0, 0, 0)
+                        float4 scale = (1, 1, 1, 1)
+                        float4 uvScaleOffset = (1, 1, 0, 0)
+                    }
+
+                    def SpatialStruct "roughnessMap"
+                    {
+                        float4 bias = (0, 0, 0, 0)
+                        uint64 info:typeId = 7015777221540923446
+                        float4 mask = (1, 0, 0, 0)
+                        float4 scale = (1, 1, 1, 1)
+                        float4 uvScaleOffset = (1, 1, 0, 0)
+                    }
+
+                    def SpatialStruct "metallicMap"
+                    {
+                        float4 bias = (0, 0, 0, 0)
+                        uint64 info:typeId = 7015777221540923446
+                        float4 mask = (1, 0, 0, 0)
+                        float4 scale = (1, 1, 1, 1)
+                        float4 uvScaleOffset = (1, 1, 0, 0)
+                    }
+
+                    def SpatialStruct "emissiveMap"
+                    {
+                        float4 bias = (0, 0, 0, 0)
+                        uint64 info:typeId = 7015777221540923446
+                        float4 mask = (1, 0, 0, 0)
+                        float4 scale = (1, 1, 1, 1)
+                        float4 uvScaleOffset = (1, 1, 0, 0)
+                    }
+                }
+
+                def SpatialStruct "trailMaterial"
+                {
+                    color4f baseColor = (1, 1, 1, 1)
+                    token blendingMode = "ADD"
+                    token colorMode = "MULTIPLY"
+                    token cullingMode = "BACK"
+                    color4f emissive = (0, 0, 0, 0)
+                    uint64 info:typeId = 2260151539714121966
+                    float metallic = 0.5
+                    float normalScale = 1
+                    float roughness = 0.5
+                    token type = "DEFAULT_UNLIT"
+
+                    def SpatialStruct "baseColorMap"
+                    {
+                        float4 bias = (0, 0, 0, 0)
+                        uint64 info:typeId = 7015777221540923446
+                        float4 mask = (1, 0, 0, 0)
+                        float4 scale = (1, 1, 1, 1)
+                        float4 uvScaleOffset = (1, 1, 0, 0)
+                    }
+
+                    def SpatialStruct "normalMap"
+                    {
+                        float4 bias = (0, 0, 0, 0)
+                        uint64 info:typeId = 7015777221540923446
+                        float4 mask = (1, 0, 0, 0)
+                        float4 scale = (1, 1, 1, 1)
+                        float4 uvScaleOffset = (1, 1, 0, 0)
+                    }
+
+                    def SpatialStruct "roughnessMap"
+                    {
+                        float4 bias = (0, 0, 0, 0)
+                        uint64 info:typeId = 7015777221540923446
+                        float4 mask = (1, 0, 0, 0)
+                        float4 scale = (1, 1, 1, 1)
+                        float4 uvScaleOffset = (1, 1, 0, 0)
+                    }
+
+                    def SpatialStruct "metallicMap"
+                    {
+                        float4 bias = (0, 0, 0, 0)
+                        uint64 info:typeId = 7015777221540923446
+                        float4 mask = (1, 0, 0, 0)
+                        float4 scale = (1, 1, 1, 1)
+                        float4 uvScaleOffset = (1, 1, 0, 0)
+                    }
+
+                    def SpatialStruct "emissiveMap"
+                    {
+                        float4 bias = (0, 0, 0, 0)
+                        uint64 info:typeId = 7015777221540923446
+                        float4 mask = (1, 0, 0, 0)
+                        float4 scale = (1, 1, 1, 1)
+                        float4 uvScaleOffset = (1, 1, 0, 0)
+                    }
+                }
+
+                def SpatialStruct "mesh"
+                {
+                    uint64 info:typeId = 16542428852331853150
+                    rel resource = None
+                }
+
+                def SpatialStruct "basic"
+                {
+                    uint64 info:typeId = 12399279384548294716
+                    bool inheritColor = 0
+                    float velocityInheritRatio = 0
+
+                    def SpatialStruct "startColor"
+                    {
+                        uint64 info:typeId = 17307896503958113856
+                        color4f range = (1, 1, 1, 1)
+                        token type = "CONSTANT"
+                        color4f value = (1, 1, 1, 1)
+
+                        def SpatialStruct "gradient"
+                        {
+                            uint alphaKeysCount = 0
+                            uint colorKeysCount = 0
+                            uint64 info:typeId = 16076115332520085486
+                            token mode = "LINEAR"
+                        }
+
+                        def SpatialStruct "rangeGradient"
+                        {
+                            uint alphaKeysCount = 0
+                            uint colorKeysCount = 0
+                            uint64 info:typeId = 16076115332520085486
+                            token mode = "LINEAR"
+                        }
+                    }
+
+                    def SpatialStruct "startSize"
+                    {
+                        uint64 info:typeId = 8541522365040381580
+                        float range = 0.006
+                        token type = "CONSTANT"
+                        float value = 0.006
+
+                        def SpatialStruct "curve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+
+                        def SpatialStruct "rangeCurve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+                    }
+
+                    def SpatialStruct "startRotation"
+                    {
+                        uint64 info:typeId = 8541522365040381580
+                        float range = 0
+                        token type = "CONSTANT"
+                        float value = 0
+
+                        def SpatialStruct "curve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+
+                        def SpatialStruct "rangeCurve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+                    }
+
+                    def SpatialStruct "startSpeed"
+                    {
+                        uint64 info:typeId = 8541522365040381580
+                        float range = 0.28
+                        token type = "VARIANT"
+                        float value = 0.12
+
+                        def SpatialStruct "curve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+
+                        def SpatialStruct "rangeCurve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+                    }
+
+                    def SpatialStruct "lifetime"
+                    {
+                        uint64 info:typeId = 8541522365040381580
+                        float range = 0.4
+                        token type = "VARIANT"
+                        float value = 0.2
+
+                        def SpatialStruct "curve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+
+                        def SpatialStruct "rangeCurve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+                    }
+
+                    def SpatialStruct "mass"
+                    {
+                        uint64 info:typeId = 8541522365040381580
+                        float range = 1
+                        token type = "CONSTANT"
+                        float value = 1
+
+                        def SpatialStruct "curve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+
+                        def SpatialStruct "rangeCurve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+                    }
+                }
+
+                def SpatialStruct "emission"
+                {
+                    int burstCycles = 0
+                    float burstInterval = 1
+                    float burstProbability = 1
+                    float burstStartTime = 0
+                    float burstTime = -1
+                    bool emitting = 0
+                    uint64 info:typeId = 14544117792911128229
+                    bool loop = 1
+                    float warmupDuration = 0
+
+                    def SpatialStruct "emissionDuration"
+                    {
+                        uint64 info:typeId = 7312890686305071880
+                        float range = 10
+                        token type = "CONSTANT"
+                        float value = 10
+                    }
+
+                    def SpatialStruct "idleDuration"
+                    {
+                        uint64 info:typeId = 7312890686305071880
+                        float range = 0
+                        token type = "CONSTANT"
+                        float value = 0
+                    }
+
+                    def SpatialStruct "birthRate"
+                    {
+                        uint64 info:typeId = 8541522365040381580
+                        float range = 80
+                        token type = "CONSTANT"
+                        float value = 80
+
+                        def SpatialStruct "curve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+
+                        def SpatialStruct "rangeCurve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+                    }
+
+                    def SpatialStruct "burstCount"
+                    {
+                        uint64 info:typeId = 6167629100218338813
+                        int range = 100
+                        token type = "CONSTANT"
+                        int value = 100
+
+                        def SpatialStruct "curve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+
+                        def SpatialStruct "rangeCurve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+                    }
+                }
+
+                def SpatialStruct "shape"
+                {
+                    token birthDirection = "NORMAL"
+                    token birthLocation = "SURFACE"
+                    float3 emitDirection = (0, 1, 0)
+                    uint64 info:typeId = 289016186091072331
+                    float innerRadius = 0.25
+                    float radialAmount = 360
+                    token shape = "SPHERE"
+                    float3 size = (0.025, 0.025, 0.025)
+                    float spreadingAngle = 0
+                    int3 vertexCount = (6, 6, 6)
+                }
+
+                def SpatialStruct "color"
+                {
+                    float colorLerpFactor = 1
+                    bool endColorEnabled = 1
+                    uint64 info:typeId = 4124089982722602193
+                    bool modifierEnabled = 0
+                    token opacityCurve = "CONSTANT"
+
+                    def SpatialStruct "endColor"
+                    {
+                        uint64 info:typeId = 17307896503958113856
+                        color4f range = (1, 1, 1, 1)
+                        token type = "CONSTANT"
+                        color4f value = (1, 1, 1, 1)
+
+                        def SpatialStruct "gradient"
+                        {
+                            uint alphaKeysCount = 0
+                            uint colorKeysCount = 0
+                            uint64 info:typeId = 16076115332520085486
+                            token mode = "LINEAR"
+                        }
+
+                        def SpatialStruct "rangeGradient"
+                        {
+                            uint alphaKeysCount = 0
+                            uint colorKeysCount = 0
+                            uint64 info:typeId = 16076115332520085486
+                            token mode = "LINEAR"
+                        }
+                    }
+                }
+
+                def SpatialStruct "size"
+                {
+                    uint64 info:typeId = 2561517522614737359
+                    bool modifierEnabled = 0
+                    float sizeEndRatio = 0.1
+                    float sizeLerpFactor = 1
+                }
+
+                def SpatialStruct "rotation"
+                {
+                    uint64 info:typeId = 12809088225558407444
+                    bool modifierEnabled = 0
+
+                    def SpatialStruct "angularSpeed"
+                    {
+                        uint64 info:typeId = 8541522365040381580
+                        float range = 0
+                        token type = "CONSTANT"
+                        float value = 0
+
+                        def SpatialStruct "curve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+
+                        def SpatialStruct "rangeCurve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+                    }
+                }
+
+                def SpatialStruct "motion"
+                {
+                    float3 acceleration = (0, 0, 0)
+                    uint64 info:typeId = 5520208337449961340
+                    bool modifierEnabled = 0
+
+                    def SpatialStruct "drag"
+                    {
+                        uint64 info:typeId = 8541522365040381580
+                        float range = 0
+                        token type = "CONSTANT"
+                        float value = 0
+
+                        def SpatialStruct "curve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+
+                        def SpatialStruct "rangeCurve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+                    }
+                }
+
+                def SpatialStruct "noise"
+                {
+                    float animationSpeed = 0
+                    int frequency = 1
+                    uint64 info:typeId = 1863982297342984
+                    bool modifierEnabled = 0
+                    int octaves = 4
+                    float scale = 1
+                    int seed = 0
+                    float strength = 0
+                }
+
+                def SpatialStruct "attract"
+                {
+                    float3 center = (0, 1, 0)
+                    uint64 info:typeId = 5890018576675209058
+                    bool modifierEnabled = 0
+                    float strength = 0
+                }
+
+                def SpatialStruct "vortex"
+                {
+                    float3 direction = (0, 1, 0)
+                    float inflow = 0
+                    uint64 info:typeId = 1834786136160225166
+                    bool modifierEnabled = 0
+                    float strength = 0
+                }
+
+                def SpatialStruct "cameraFade"
+                {
+                    float farDistance = 1
+                    uint64 info:typeId = 12638954181315445835
+                    bool modifierEnabled = 0
+                    float nearDistance = 0
+                }
+
+                def SpatialStruct "textureAnimation"
+                {
+                    bool animationEnabled = 0
+                    float fps = 9
+                    uint64 info:typeId = 8624155152221077145
+                    token mode = "LOOPING"
+
+                    def SpatialStruct "startFrame"
+                    {
+                        uint64 info:typeId = 3262734453547899081
+                        int range = 0
+                        token type = "CONSTANT"
+                        int value = 0
+                    }
+
+                    def SpatialStruct "atlas"
+                    {
+                        int columnCount = 1
+                        int height = 0
+                        uint64 info:typeId = 1792844208457245083
+                        int rowCount = 1
+                        int width = 0
+                    }
+                }
+
+                def SpatialStruct "collision"
+                {
+                    bool collisionEnabled = 0
+                    uint64 info:typeId = 1889886362879287278
+                    uint planeCount = 0
+                }
+
+                def SpatialStruct "trail"
+                {
+                    uint64 info:typeId = 12471164977282727546
+                    bool inheritColor = 0
+                    float life = 1
+                    token mode = "PARTICLES"
+                    float ratio = 1
+                    bool trailEnabled = 0
+
+                    def SpatialStruct "width"
+                    {
+                        uint64 info:typeId = 8541522365040381580
+                        float range = 0.02
+                        token type = "CONSTANT"
+                        float value = 0.02
+
+                        def SpatialStruct "curve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+
+                        def SpatialStruct "rangeCurve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+                    }
+
+                    def SpatialStruct "colorOverLife"
+                    {
+                        uint64 info:typeId = 17307896503958113856
+                        color4f range = (1, 1, 1, 1)
+                        token type = "CONSTANT"
+                        color4f value = (1, 1, 1, 1)
+
+                        def SpatialStruct "gradient"
+                        {
+                            uint alphaKeysCount = 0
+                            uint colorKeysCount = 0
+                            uint64 info:typeId = 16076115332520085486
+                            token mode = "LINEAR"
+                        }
+
+                        def SpatialStruct "rangeGradient"
+                        {
+                            uint alphaKeysCount = 0
+                            uint colorKeysCount = 0
+                            uint64 info:typeId = 16076115332520085486
+                            token mode = "LINEAR"
+                        }
+                    }
+
+                    def SpatialStruct "colorOverTrail"
+                    {
+                        uint64 info:typeId = 17307896503958113856
+                        color4f range = (1, 1, 1, 1)
+                        token type = "CONSTANT"
+                        color4f value = (1, 1, 1, 1)
+
+                        def SpatialStruct "gradient"
+                        {
+                            uint alphaKeysCount = 0
+                            uint colorKeysCount = 0
+                            uint64 info:typeId = 16076115332520085486
+                            token mode = "LINEAR"
+                        }
+
+                        def SpatialStruct "rangeGradient"
+                        {
+                            uint alphaKeysCount = 0
+                            uint colorKeysCount = 0
+                            uint64 info:typeId = 16076115332520085486
+                            token mode = "LINEAR"
+                        }
+                    }
+                }
+
+                def SpatialStruct "renderer"
+                {
+                    token facingMode = "CAMERA_FORWARD"
+                    uint64 info:typeId = 14295403941869760597
+                    float3 orientationDirection = (0, 1, 0)
+                    token orientationMode = "BILLBOARD"
+                    float orientationVariation = 0
+                    token particleType = "BILLBOARD"
+                    bool rendererEnabled = 1
+                    token sortOrder = "UNSORTED"
+                }
+
+                def SpatialStruct "sizeCurve"
+                {
+                    uint64 info:typeId = 12950472852612078270
+                    bool modifierEnabled = 0
+                    bool separateAxes = 1
+
+                    def SpatialStruct "x"
+                    {
+                        uint64 info:typeId = 8541522365040381580
+                        float range = 1
+                        token type = "CONSTANT"
+                        float value = 1
+
+                        def SpatialStruct "curve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+
+                        def SpatialStruct "rangeCurve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+                    }
+
+                    def SpatialStruct "y"
+                    {
+                        uint64 info:typeId = 8541522365040381580
+                        float range = 1
+                        token type = "CONSTANT"
+                        float value = 1
+
+                        def SpatialStruct "curve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+
+                        def SpatialStruct "rangeCurve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+                    }
+
+                    def SpatialStruct "z"
+                    {
+                        uint64 info:typeId = 8541522365040381580
+                        float range = 1
+                        token type = "CONSTANT"
+                        float value = 1
+
+                        def SpatialStruct "curve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+
+                        def SpatialStruct "rangeCurve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+                    }
+                }
+
+                def SpatialStruct "rotationVelocityCurve"
+                {
+                    uint64 info:typeId = 7422361838897111774
+                    bool modifierEnabled = 0
+                    bool separateAxes = 1
+
+                    def SpatialStruct "x"
+                    {
+                        uint64 info:typeId = 8541522365040381580
+                        float range = 0
+                        token type = "CONSTANT"
+                        float value = 0
+
+                        def SpatialStruct "curve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+
+                        def SpatialStruct "rangeCurve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+                    }
+
+                    def SpatialStruct "y"
+                    {
+                        uint64 info:typeId = 8541522365040381580
+                        float range = 0
+                        token type = "CONSTANT"
+                        float value = 0
+
+                        def SpatialStruct "curve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+
+                        def SpatialStruct "rangeCurve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+                    }
+
+                    def SpatialStruct "z"
+                    {
+                        uint64 info:typeId = 8541522365040381580
+                        float range = 0
+                        token type = "CONSTANT"
+                        float value = 0
+
+                        def SpatialStruct "curve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+
+                        def SpatialStruct "rangeCurve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+                    }
+                }
+
+                def SpatialStruct "rotationCurve"
+                {
+                    uint64 info:typeId = 6720045552424274239
+                    bool modifierEnabled = 0
+                    bool separateAxes = 1
+
+                    def SpatialStruct "x"
+                    {
+                        uint64 info:typeId = 8541522365040381580
+                        float range = 0
+                        token type = "CONSTANT"
+                        float value = 0
+
+                        def SpatialStruct "curve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+
+                        def SpatialStruct "rangeCurve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+                    }
+
+                    def SpatialStruct "y"
+                    {
+                        uint64 info:typeId = 8541522365040381580
+                        float range = 0
+                        token type = "CONSTANT"
+                        float value = 0
+
+                        def SpatialStruct "curve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+
+                        def SpatialStruct "rangeCurve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+                    }
+
+                    def SpatialStruct "z"
+                    {
+                        uint64 info:typeId = 8541522365040381580
+                        float range = 0
+                        token type = "CONSTANT"
+                        float value = 0
+
+                        def SpatialStruct "curve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+
+                        def SpatialStruct "rangeCurve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+                    }
+                }
+
+                def SpatialStruct "colorGradient"
+                {
+                    uint64 info:typeId = 5228354564558978601
+                    bool modifierEnabled = 0
+
+                    def SpatialStruct "color"
+                    {
+                        uint64 info:typeId = 17307896503958113856
+                        color4f range = (1, 1, 1, 1)
+                        token type = "CONSTANT"
+                        color4f value = (1, 1, 1, 1)
+
+                        def SpatialStruct "gradient"
+                        {
+                            uint alphaKeysCount = 0
+                            uint colorKeysCount = 0
+                            uint64 info:typeId = 16076115332520085486
+                            token mode = "LINEAR"
+                        }
+
+                        def SpatialStruct "rangeGradient"
+                        {
+                            uint alphaKeysCount = 0
+                            uint colorKeysCount = 0
+                            uint64 info:typeId = 16076115332520085486
+                            token mode = "LINEAR"
+                        }
+                    }
+                }
+
+                def SpatialStruct "splinePath"
+                {
+                    uint64 info:typeId = 10037664398847086560
+                    bool modifierEnabled = 0
+                    string splineResource = ""
+
+                    def SpatialStruct "speed"
+                    {
+                        uint64 info:typeId = 8541522365040381580
+                        float range = 0.1
+                        token type = "CONSTANT"
+                        float value = 0.1
+
+                        def SpatialStruct "curve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+
+                        def SpatialStruct "rangeCurve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+                    }
+                }
+
+                def SpatialStruct "customMaterial"
+                {
+                    uint64 info:typeId = 729712756366259562
+                    rel resource = None
+                    uint texturesCount = 0
+                }
+
+                def SpatialStruct "trailCustomMaterial"
+                {
+                    uint64 info:typeId = 729712756366259562
+                    rel resource = None
+                    uint texturesCount = 0
+                }
+            }
+
+            def SpatialStruct "sub"
+            {
+                uint64 info:typeId = 14317711541678688046
+
+                def SpatialStruct "splinePath"
+                {
+                    uint64 info:typeId = 10037664398847086560
+                    bool modifierEnabled = 0
+                    string splineResource = ""
+
+                    def SpatialStruct "speed"
+                    {
+                        uint64 info:typeId = 8541522365040381580
+                        float range = 0.1
+                        token type = "CONSTANT"
+                        float value = 0.1
+
+                        def SpatialStruct "curve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+
+                        def SpatialStruct "rangeCurve"
+                        {
+                            uint64 info:typeId = 5800504984346734226
+                            uint keysCount = 0
+                            float multiplier = 1
+                            token postWrapMode = "CLAMPED"
+                            token preWrapMode = "CLAMPED"
+                        }
+                    }
+                }
+
+                def SpatialStruct "customMaterial"
+                {
+                    uint64 info:typeId = 729712756366259562
+                    rel resource = None
+                    uint texturesCount = 0
+                }
+
+                def SpatialStruct "trailCustomMaterial"
+                {
+                    uint64 info:typeId = 729712756366259562
+                    rel resource = None
+                    uint texturesCount = 0
+                }
+            }
+        }
+    }
+
+    def Scope "repair_fx_halo"
+    {
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (1, 1, 1)
+        float3 xformOp:translate = (0.104, 0.895, -1.045)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        def Cube "repair_halo_segment_0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_halo/repair_halo_segment_0/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.7071068, 0, 0.7071068, 0)
+            float3 xformOp:scale = (0.09, 0.0175, 0.0175)
+            float3 xformOp:translate = (0.064, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_halo/repair_halo_segment_0/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_halo_segment_1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_halo/repair_halo_segment_1/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.7933533, 0, 0.6087614, 0)
+            float3 xformOp:scale = (0.09, 0.0175, 0.0175)
+            float3 xformOp:translate = (0.06181925, 0, 0.01656442)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_halo/repair_halo_segment_1/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_halo_segment_2" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_halo/repair_halo_segment_2/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.8660254, 0, 0.49999997, 0)
+            float3 xformOp:scale = (0.09, 0.0175, 0.0175)
+            float3 xformOp:translate = (0.055425625, 0, 0.032)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_halo/repair_halo_segment_2/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_halo_segment_3" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_halo/repair_halo_segment_3/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.9238795, 0, 0.38268352, 0)
+            float3 xformOp:scale = (0.09, 0.0175, 0.0175)
+            float3 xformOp:translate = (0.045254834, 0, 0.045254834)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_halo/repair_halo_segment_3/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_halo_segment_4" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_halo/repair_halo_segment_4/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.9659258, 0, 0.2588191, 0)
+            float3 xformOp:scale = (0.09, 0.0175, 0.0175)
+            float3 xformOp:translate = (0.032, 0, 0.055425625)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_halo/repair_halo_segment_4/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_halo_segment_5" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_halo/repair_halo_segment_5/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.9914449, 0, 0.130526, 0)
+            float3 xformOp:scale = (0.09, 0.0175, 0.0175)
+            float3 xformOp:translate = (0.01656442, 0, 0.06181925)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_halo/repair_halo_segment_5/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_halo_segment_6" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_halo/repair_halo_segment_6/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (0.09, 0.0175, 0.0175)
+            float3 xformOp:translate = (3.91887e-18, 0, 0.064)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_halo/repair_halo_segment_6/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_halo_segment_7" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_halo/repair_halo_segment_7/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.9914449, 0, -0.130526, 0)
+            float3 xformOp:scale = (0.09, 0.0175, 0.0175)
+            float3 xformOp:translate = (-0.01656442, 0, 0.06181925)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_halo/repair_halo_segment_7/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_halo_segment_8" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_halo/repair_halo_segment_8/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.9659258, 0, -0.2588191, 0)
+            float3 xformOp:scale = (0.09, 0.0175, 0.0175)
+            float3 xformOp:translate = (-0.032, 0, 0.055425625)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_halo/repair_halo_segment_8/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_halo_segment_9" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_halo/repair_halo_segment_9/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.9238795, 0, -0.38268352, 0)
+            float3 xformOp:scale = (0.09, 0.0175, 0.0175)
+            float3 xformOp:translate = (-0.045254834, 0, 0.045254834)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_halo/repair_halo_segment_9/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_halo_segment_10" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_halo/repair_halo_segment_10/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.8660254, 0, -0.49999997, 0)
+            float3 xformOp:scale = (0.09, 0.0175, 0.0175)
+            float3 xformOp:translate = (-0.055425625, 0, 0.032)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_halo/repair_halo_segment_10/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_halo_segment_11" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_halo/repair_halo_segment_11/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.7933533, 0, -0.6087614, 0)
+            float3 xformOp:scale = (0.09, 0.0175, 0.0175)
+            float3 xformOp:translate = (-0.06181925, 0, 0.01656442)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_halo/repair_halo_segment_11/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_halo_segment_12" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_halo/repair_halo_segment_12/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.7071068, 0, -0.7071068, 0)
+            float3 xformOp:scale = (0.09, 0.0175, 0.0175)
+            float3 xformOp:translate = (-0.064, 0, 7.83774e-18)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_halo/repair_halo_segment_12/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_halo_segment_13" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_halo/repair_halo_segment_13/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.6087614, 0, -0.7933533, 0)
+            float3 xformOp:scale = (0.09, 0.0175, 0.0175)
+            float3 xformOp:translate = (-0.06181925, 0, -0.01656442)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_halo/repair_halo_segment_13/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_halo_segment_14" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_halo/repair_halo_segment_14/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (-0.49999997, 0, 0.8660254, 0)
+            float3 xformOp:scale = (0.09, 0.0175, 0.0175)
+            float3 xformOp:translate = (-0.055425625, 0, -0.032)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_halo/repair_halo_segment_14/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_halo_segment_15" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_halo/repair_halo_segment_15/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (-0.38268343, 0, 0.92387956, 0)
+            float3 xformOp:scale = (0.09, 0.0175, 0.0175)
+            float3 xformOp:translate = (-0.045254834, 0, -0.045254834)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_halo/repair_halo_segment_15/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_halo_segment_16" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_halo/repair_halo_segment_16/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (-0.25881907, 0, 0.9659258, 0)
+            float3 xformOp:scale = (0.09, 0.0175, 0.0175)
+            float3 xformOp:translate = (-0.032, 0, -0.055425625)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_halo/repair_halo_segment_16/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_halo_segment_17" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_halo/repair_halo_segment_17/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (-0.13052626, 0, 0.9914449, 0)
+            float3 xformOp:scale = (0.09, 0.0175, 0.0175)
+            float3 xformOp:translate = (-0.01656442, 0, -0.06181925)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_halo/repair_halo_segment_17/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_halo_segment_18" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_halo/repair_halo_segment_18/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (4.371139e-8, 0, 1, 0)
+            float3 xformOp:scale = (0.09, 0.0175, 0.0175)
+            float3 xformOp:translate = (-1.1756609e-17, 0, -0.064)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_halo/repair_halo_segment_18/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_halo_segment_19" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_halo/repair_halo_segment_19/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.13052621, 0, 0.9914449, 0)
+            float3 xformOp:scale = (0.09, 0.0175, 0.0175)
+            float3 xformOp:translate = (0.01656442, 0, -0.06181925)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_halo/repair_halo_segment_19/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_halo_segment_20" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_halo/repair_halo_segment_20/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.25881907, 0, 0.96592593, 0)
+            float3 xformOp:scale = (0.09, 0.0175, 0.0175)
+            float3 xformOp:translate = (0.032, 0, -0.055425625)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_halo/repair_halo_segment_20/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_halo_segment_21" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_halo/repair_halo_segment_21/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.3826834, 0, 0.92387956, 0)
+            float3 xformOp:scale = (0.09, 0.0175, 0.0175)
+            float3 xformOp:translate = (0.045254834, 0, -0.045254834)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_halo/repair_halo_segment_21/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_halo_segment_22" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_halo/repair_halo_segment_22/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.5000001, 0, 0.86602545, 0)
+            float3 xformOp:scale = (0.09, 0.0175, 0.0175)
+            float3 xformOp:translate = (0.055425625, 0, -0.032)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_halo/repair_halo_segment_22/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_halo_segment_23" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_halo/repair_halo_segment_23/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.6087614, 0, 0.7933533, 0)
+            float3 xformOp:scale = (0.09, 0.0175, 0.0175)
+            float3 xformOp:translate = (0.06181925, 0, -0.01656442)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_halo/repair_halo_segment_23/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+    }
+
+    def Scope "repair_fx_completion"
+    {
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (1, 1, 1)
+        float3 xformOp:translate = (-0.073, 1.32, -1.16)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        def Cube "repair_glint_0_0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_completion/repair_glint_0_0/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.9238795, 0, 0, 0.3826835)
+            float3 xformOp:scale = (0.015, 0.1, 0.015)
+            float3 xformOp:translate = (0.075, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_completion/repair_glint_0_0/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_glint_0_1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_completion/repair_glint_0_1/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.38268346, 0, 0, 0.92387956)
+            float3 xformOp:scale = (0.015, 0.1, 0.015)
+            float3 xformOp:translate = (0.075, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_completion/repair_glint_0_1/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_glint_1_0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_completion/repair_glint_1_0/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.9238795, 0, 0, 0.3826835)
+            float3 xformOp:scale = (0.015, 0.1, 0.015)
+            float3 xformOp:translate = (0.05303301, 0.01, 0.05303301)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_completion/repair_glint_1_0/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_glint_1_1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_completion/repair_glint_1_1/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.38268346, 0, 0, 0.92387956)
+            float3 xformOp:scale = (0.015, 0.1, 0.015)
+            float3 xformOp:translate = (0.05303301, 0.01, 0.05303301)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_completion/repair_glint_1_1/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_glint_2_0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_completion/repair_glint_2_0/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.9238795, 0, 0, 0.3826835)
+            float3 xformOp:scale = (0.015, 0.1, 0.015)
+            float3 xformOp:translate = (4.5924257e-18, 0.02, 0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_completion/repair_glint_2_0/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_glint_2_1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_completion/repair_glint_2_1/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.38268346, 0, 0, 0.92387956)
+            float3 xformOp:scale = (0.015, 0.1, 0.015)
+            float3 xformOp:translate = (4.5924257e-18, 0.02, 0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_completion/repair_glint_2_1/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_glint_3_0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_completion/repair_glint_3_0/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.9238795, 0, 0, 0.3826835)
+            float3 xformOp:scale = (0.015, 0.1, 0.015)
+            float3 xformOp:translate = (-0.05303301, 0, 0.05303301)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_completion/repair_glint_3_0/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_glint_3_1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_completion/repair_glint_3_1/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.38268346, 0, 0, 0.92387956)
+            float3 xformOp:scale = (0.015, 0.1, 0.015)
+            float3 xformOp:translate = (-0.05303301, 0, 0.05303301)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_completion/repair_glint_3_1/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_glint_4_0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_completion/repair_glint_4_0/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.9238795, 0, 0, 0.3826835)
+            float3 xformOp:scale = (0.015, 0.1, 0.015)
+            float3 xformOp:translate = (-0.075, 0.01, 9.184851e-18)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_completion/repair_glint_4_0/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_glint_4_1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_completion/repair_glint_4_1/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.38268346, 0, 0, 0.92387956)
+            float3 xformOp:scale = (0.015, 0.1, 0.015)
+            float3 xformOp:translate = (-0.075, 0.01, 9.184851e-18)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_completion/repair_glint_4_1/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_glint_5_0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_completion/repair_glint_5_0/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.9238795, 0, 0, 0.3826835)
+            float3 xformOp:scale = (0.015, 0.1, 0.015)
+            float3 xformOp:translate = (-0.05303301, 0.02, -0.05303301)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_completion/repair_glint_5_0/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_glint_5_1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_completion/repair_glint_5_1/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.38268346, 0, 0, 0.92387956)
+            float3 xformOp:scale = (0.015, 0.1, 0.015)
+            float3 xformOp:translate = (-0.05303301, 0.02, -0.05303301)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_completion/repair_glint_5_1/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_glint_6_0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_completion/repair_glint_6_0/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.9238795, 0, 0, 0.3826835)
+            float3 xformOp:scale = (0.015, 0.1, 0.015)
+            float3 xformOp:translate = (-1.3777276e-17, 0, -0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_completion/repair_glint_6_0/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_glint_6_1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_completion/repair_glint_6_1/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.38268346, 0, 0, 0.92387956)
+            float3 xformOp:scale = (0.015, 0.1, 0.015)
+            float3 xformOp:translate = (-1.3777276e-17, 0, -0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_completion/repair_glint_6_1/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_glint_7_0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_completion/repair_glint_7_0/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.9238795, 0, 0, 0.3826835)
+            float3 xformOp:scale = (0.015, 0.1, 0.015)
+            float3 xformOp:translate = (0.05303301, 0.01, -0.05303301)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_completion/repair_glint_7_0/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Cube "repair_glint_7_1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/repair_fx_completion/repair_glint_7_1/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (0.38268346, 0, 0, 0.92387956)
+            float3 xformOp:scale = (0.015, 0.1, 0.015)
+            float3 xformOp:translate = (0.05303301, 0.01, -0.05303301)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/repair_fx_completion/repair_glint_7_1/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.033106565, 0.72934574, 0.4479883) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    token outputs:surface
+                }
+            }
+        }
+    }
+
+    def Scope "lamp_base"
+    {
+        def "lamp_generated_body" (
+            prepend references = @../AI-Asset/lamp-body-refined.usdz@
+        )
+        {
+            float3[] extent = [(-0.3003193, -0.5, -0.29363456), (0.3003193, 0.5, 0.29363456)]
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (0.43, 0.43, 0.43)
+            float3 xformOp:translate = (0.06, 1.055, -1.085)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+    }
+}
+

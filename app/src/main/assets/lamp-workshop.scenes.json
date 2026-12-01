@@ -1,0 +1,6024 @@
+{
+  "activeScenePath": "Sources/Scenes/Lamp.usda",
+  "detail": "full",
+  "scenes": [
+    {
+      "bundlePath": "Sources/Scenes/Lamp.usda",
+      "container": {
+        "appContainer": "Stage",
+        "bounded": false,
+        "contentHost": null,
+        "coordinateSystem": "right-handed, meters",
+        "editorType": "Stage",
+        "isDefault": false,
+        "showUISample": false,
+        "sizeDp": null,
+        "sizeMeters": null,
+        "source": "editor-viewport-container-settings",
+        "spaceRequirement": "FullSpace",
+        "unit": "DevicePoint",
+        "usageHint": "Use Stage for immersive unbounded 3D content."
+      },
+      "entities": [
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/lamp_fuse",
+          "name": "lamp_fuse",
+          "parentPath": "Root",
+          "path": "Root/lamp_fuse",
+          "protocolEntityId": "entity_114842297304088902",
+          "resources": {},
+          "transform": {
+            "position": [
+              -0.25999999046325684,
+              0.8644999861717224,
+              -0.9100000262260437
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              0.699999988079071,
+              0.699999988079071,
+              0.699999988079071
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/lamp_fuse/lamp_fuse_ceramic",
+          "name": "lamp_fuse_ceramic",
+          "parentPath": "Root/lamp_fuse",
+          "path": "Root/lamp_fuse/lamp_fuse_ceramic",
+          "protocolEntityId": "entity_114842297304088903",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              -0.7071067094802856,
+              0.7071068286895752
+            ],
+            "scale": [
+              0.0949999988079071,
+              0.30000001192092896,
+              0.0949999988079071
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/lamp_fuse/lamp_fuse_ceramic/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/lamp_fuse/lamp_fuse_ceramic",
+          "path": "Root/lamp_fuse/lamp_fuse_ceramic/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088904",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/lamp_fuse/lamp_fuse_cap_left",
+          "name": "lamp_fuse_cap_left",
+          "parentPath": "Root/lamp_fuse",
+          "path": "Root/lamp_fuse/lamp_fuse_cap_left",
+          "protocolEntityId": "entity_114842297304088905",
+          "resources": {},
+          "transform": {
+            "position": [
+              -0.028999999165534973,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              -0.7071067094802856,
+              0.7071068286895752
+            ],
+            "scale": [
+              0.125,
+              0.09000000357627869,
+              0.125
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/lamp_fuse/lamp_fuse_cap_left/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/lamp_fuse/lamp_fuse_cap_left",
+          "path": "Root/lamp_fuse/lamp_fuse_cap_left/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088906",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/lamp_fuse/lamp_fuse_cap_right",
+          "name": "lamp_fuse_cap_right",
+          "parentPath": "Root/lamp_fuse",
+          "path": "Root/lamp_fuse/lamp_fuse_cap_right",
+          "protocolEntityId": "entity_114842297304088907",
+          "resources": {},
+          "transform": {
+            "position": [
+              0.028999999165534973,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              -0.7071067094802856,
+              0.7071068286895752
+            ],
+            "scale": [
+              0.125,
+              0.09000000357627869,
+              0.125
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/lamp_fuse/lamp_fuse_cap_right/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/lamp_fuse/lamp_fuse_cap_right",
+          "path": "Root/lamp_fuse/lamp_fuse_cap_right/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088908",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/lamp_fuse/lamp_fuse_band",
+          "name": "lamp_fuse_band",
+          "parentPath": "Root/lamp_fuse",
+          "path": "Root/lamp_fuse/lamp_fuse_band",
+          "protocolEntityId": "entity_114842297304088909",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0.009999999776482582,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              0.07000000029802322,
+              0.014999999664723873,
+              0.054999999701976776
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/lamp_fuse/lamp_fuse_band/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/lamp_fuse/lamp_fuse_band",
+          "path": "Root/lamp_fuse/lamp_fuse_band/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088910",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_workbench_top",
+          "name": "repair_workbench_top",
+          "parentPath": "Root",
+          "path": "Root/repair_workbench_top",
+          "protocolEntityId": "entity_114842297304088911",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0.8199999928474426,
+              -1.0499999523162842
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              4.099999904632568,
+              0.20000000298023224,
+              2.5
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_workbench_top/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_workbench_top",
+          "path": "Root/repair_workbench_top/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088912",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/lamp_bulb",
+          "name": "lamp_bulb",
+          "parentPath": "Root",
+          "path": "Root/lamp_bulb",
+          "protocolEntityId": "entity_114842297304088913",
+          "resources": {},
+          "transform": {
+            "position": [
+              0.12600000202655792,
+              1.1260000467300415,
+              -1.1549999713897705
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              0.10000000149011612,
+              0.10000000149011612,
+              0.10000000149011612
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/lamp_bulb/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/lamp_bulb",
+          "path": "Root/lamp_bulb/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088914",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/lamp_fuse_slot",
+          "name": "lamp_fuse_slot",
+          "parentPath": "Root",
+          "path": "Root/lamp_fuse_slot",
+          "protocolEntityId": "entity_114842297304088915",
+          "resources": {},
+          "transform": {
+            "position": [
+              0.10400000214576721,
+              0.878000020980835,
+              -1.0449999570846558
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/lamp_fuse_slot/lamp_fuse_recess",
+          "name": "lamp_fuse_recess",
+          "parentPath": "Root/lamp_fuse_slot",
+          "path": "Root/lamp_fuse_slot/lamp_fuse_recess",
+          "protocolEntityId": "entity_114842297304088916",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0.00800000037997961,
+              -0.012000000104308128
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              0.15000000596046448,
+              0.00800000037997961,
+              0.125
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/lamp_fuse_slot/lamp_fuse_recess/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/lamp_fuse_slot/lamp_fuse_recess",
+          "path": "Root/lamp_fuse_slot/lamp_fuse_recess/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088917",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_sparks",
+          "name": "repair_fx_sparks",
+          "parentPath": "Root",
+          "path": "Root/repair_fx_sparks",
+          "protocolEntityId": "entity_114842297304088899",
+          "resources": {},
+          "transform": {
+            "position": [
+              0.10400000214576721,
+              0.8949999809265137,
+              -1.0449999570846558
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo",
+          "name": "repair_fx_halo",
+          "parentPath": "Root",
+          "path": "Root/repair_fx_halo",
+          "protocolEntityId": "entity_114842297304088918",
+          "resources": {},
+          "transform": {
+            "position": [
+              0.10400000214576721,
+              0.8949999809265137,
+              -1.0449999570846558
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_0",
+          "name": "repair_halo_segment_0",
+          "parentPath": "Root/repair_fx_halo",
+          "path": "Root/repair_fx_halo/repair_halo_segment_0",
+          "protocolEntityId": "entity_114842297304088919",
+          "resources": {},
+          "transform": {
+            "position": [
+              0.06400000303983688,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0.7071067094802856,
+              0,
+              0.7071068286895752
+            ],
+            "scale": [
+              0.09000000357627869,
+              0.017500000074505806,
+              0.017500000074505806
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_0/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_halo/repair_halo_segment_0",
+          "path": "Root/repair_fx_halo/repair_halo_segment_0/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088920",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_1",
+          "name": "repair_halo_segment_1",
+          "parentPath": "Root/repair_fx_halo",
+          "path": "Root/repair_fx_halo/repair_halo_segment_1",
+          "protocolEntityId": "entity_114842297304088921",
+          "resources": {},
+          "transform": {
+            "position": [
+              0.061819251626729965,
+              0,
+              0.016564419493079185
+            ],
+            "rotation": [
+              0,
+              0.6087614297866821,
+              0,
+              0.7933533191680908
+            ],
+            "scale": [
+              0.09000000357627869,
+              0.017500000074505806,
+              0.017500000074505806
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_1/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_halo/repair_halo_segment_1",
+          "path": "Root/repair_fx_halo/repair_halo_segment_1/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088922",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_2",
+          "name": "repair_halo_segment_2",
+          "parentPath": "Root/repair_fx_halo",
+          "path": "Root/repair_fx_halo/repair_halo_segment_2",
+          "protocolEntityId": "entity_114842297304088923",
+          "resources": {},
+          "transform": {
+            "position": [
+              0.055425625294446945,
+              0,
+              0.03200000151991844
+            ],
+            "rotation": [
+              0,
+              0.4999999701976776,
+              0,
+              0.8660253882408142
+            ],
+            "scale": [
+              0.09000000357627869,
+              0.017500000074505806,
+              0.017500000074505806
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_2/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_halo/repair_halo_segment_2",
+          "path": "Root/repair_fx_halo/repair_halo_segment_2/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088924",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_3",
+          "name": "repair_halo_segment_3",
+          "parentPath": "Root/repair_fx_halo",
+          "path": "Root/repair_fx_halo/repair_halo_segment_3",
+          "protocolEntityId": "entity_114842297304088925",
+          "resources": {},
+          "transform": {
+            "position": [
+              0.04525483399629593,
+              0,
+              0.04525483399629593
+            ],
+            "rotation": [
+              0,
+              0.38268351554870605,
+              0,
+              0.9238795042037964
+            ],
+            "scale": [
+              0.09000000357627869,
+              0.017500000074505806,
+              0.017500000074505806
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_3/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_halo/repair_halo_segment_3",
+          "path": "Root/repair_fx_halo/repair_halo_segment_3/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088926",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_4",
+          "name": "repair_halo_segment_4",
+          "parentPath": "Root/repair_fx_halo",
+          "path": "Root/repair_fx_halo/repair_halo_segment_4",
+          "protocolEntityId": "entity_114842297304088927",
+          "resources": {},
+          "transform": {
+            "position": [
+              0.03200000151991844,
+              0,
+              0.055425625294446945
+            ],
+            "rotation": [
+              0,
+              0.2588191032409668,
+              0,
+              0.9659258127212524
+            ],
+            "scale": [
+              0.09000000357627869,
+              0.017500000074505806,
+              0.017500000074505806
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_4/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_halo/repair_halo_segment_4",
+          "path": "Root/repair_fx_halo/repair_halo_segment_4/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088928",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_5",
+          "name": "repair_halo_segment_5",
+          "parentPath": "Root/repair_fx_halo",
+          "path": "Root/repair_fx_halo/repair_halo_segment_5",
+          "protocolEntityId": "entity_114842297304088929",
+          "resources": {},
+          "transform": {
+            "position": [
+              0.016564419493079185,
+              0,
+              0.061819251626729965
+            ],
+            "rotation": [
+              0,
+              0.13052600622177124,
+              0,
+              0.9914448857307434
+            ],
+            "scale": [
+              0.09000000357627869,
+              0.017500000074505806,
+              0.017500000074505806
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_5/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_halo/repair_halo_segment_5",
+          "path": "Root/repair_fx_halo/repair_halo_segment_5/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088930",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_6",
+          "name": "repair_halo_segment_6",
+          "parentPath": "Root/repair_fx_halo",
+          "path": "Root/repair_fx_halo/repair_halo_segment_6",
+          "protocolEntityId": "entity_114842297304088931",
+          "resources": {},
+          "transform": {
+            "position": [
+              3.918869895185313e-18,
+              0,
+              0.06400000303983688
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              0.09000000357627869,
+              0.017500000074505806,
+              0.017500000074505806
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_6/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_halo/repair_halo_segment_6",
+          "path": "Root/repair_fx_halo/repair_halo_segment_6/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088932",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_7",
+          "name": "repair_halo_segment_7",
+          "parentPath": "Root/repair_fx_halo",
+          "path": "Root/repair_fx_halo/repair_halo_segment_7",
+          "protocolEntityId": "entity_114842297304088933",
+          "resources": {},
+          "transform": {
+            "position": [
+              -0.016564419493079185,
+              0,
+              0.061819251626729965
+            ],
+            "rotation": [
+              0,
+              -0.13052600622177124,
+              0,
+              0.9914448857307434
+            ],
+            "scale": [
+              0.09000000357627869,
+              0.017500000074505806,
+              0.017500000074505806
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_7/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_halo/repair_halo_segment_7",
+          "path": "Root/repair_fx_halo/repair_halo_segment_7/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088934",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_8",
+          "name": "repair_halo_segment_8",
+          "parentPath": "Root/repair_fx_halo",
+          "path": "Root/repair_fx_halo/repair_halo_segment_8",
+          "protocolEntityId": "entity_114842297304088935",
+          "resources": {},
+          "transform": {
+            "position": [
+              -0.03200000151991844,
+              0,
+              0.055425625294446945
+            ],
+            "rotation": [
+              0,
+              -0.2588191032409668,
+              0,
+              0.9659258127212524
+            ],
+            "scale": [
+              0.09000000357627869,
+              0.017500000074505806,
+              0.017500000074505806
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_8/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_halo/repair_halo_segment_8",
+          "path": "Root/repair_fx_halo/repair_halo_segment_8/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088936",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_9",
+          "name": "repair_halo_segment_9",
+          "parentPath": "Root/repair_fx_halo",
+          "path": "Root/repair_fx_halo/repair_halo_segment_9",
+          "protocolEntityId": "entity_114842297304088937",
+          "resources": {},
+          "transform": {
+            "position": [
+              -0.04525483399629593,
+              0,
+              0.04525483399629593
+            ],
+            "rotation": [
+              0,
+              -0.38268351554870605,
+              0,
+              0.9238795042037964
+            ],
+            "scale": [
+              0.09000000357627869,
+              0.017500000074505806,
+              0.017500000074505806
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_9/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_halo/repair_halo_segment_9",
+          "path": "Root/repair_fx_halo/repair_halo_segment_9/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088938",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_10",
+          "name": "repair_halo_segment_10",
+          "parentPath": "Root/repair_fx_halo",
+          "path": "Root/repair_fx_halo/repair_halo_segment_10",
+          "protocolEntityId": "entity_114842297304088939",
+          "resources": {},
+          "transform": {
+            "position": [
+              -0.055425625294446945,
+              0,
+              0.03200000151991844
+            ],
+            "rotation": [
+              0,
+              -0.4999999701976776,
+              0,
+              0.8660253882408142
+            ],
+            "scale": [
+              0.09000000357627869,
+              0.017500000074505806,
+              0.017500000074505806
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_10/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_halo/repair_halo_segment_10",
+          "path": "Root/repair_fx_halo/repair_halo_segment_10/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088940",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_11",
+          "name": "repair_halo_segment_11",
+          "parentPath": "Root/repair_fx_halo",
+          "path": "Root/repair_fx_halo/repair_halo_segment_11",
+          "protocolEntityId": "entity_114842297304088941",
+          "resources": {},
+          "transform": {
+            "position": [
+              -0.061819251626729965,
+              0,
+              0.016564419493079185
+            ],
+            "rotation": [
+              0,
+              -0.6087614297866821,
+              0,
+              0.7933533191680908
+            ],
+            "scale": [
+              0.09000000357627869,
+              0.017500000074505806,
+              0.017500000074505806
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_11/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_halo/repair_halo_segment_11",
+          "path": "Root/repair_fx_halo/repair_halo_segment_11/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088942",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_12",
+          "name": "repair_halo_segment_12",
+          "parentPath": "Root/repair_fx_halo",
+          "path": "Root/repair_fx_halo/repair_halo_segment_12",
+          "protocolEntityId": "entity_114842297304088943",
+          "resources": {},
+          "transform": {
+            "position": [
+              -0.06400000303983688,
+              0,
+              7.837739790370625e-18
+            ],
+            "rotation": [
+              0,
+              -0.7071067094802856,
+              0,
+              0.7071068286895752
+            ],
+            "scale": [
+              0.09000000357627869,
+              0.017500000074505806,
+              0.017500000074505806
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_12/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_halo/repair_halo_segment_12",
+          "path": "Root/repair_fx_halo/repair_halo_segment_12/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088944",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_13",
+          "name": "repair_halo_segment_13",
+          "parentPath": "Root/repair_fx_halo",
+          "path": "Root/repair_fx_halo/repair_halo_segment_13",
+          "protocolEntityId": "entity_114842297304088945",
+          "resources": {},
+          "transform": {
+            "position": [
+              -0.061819251626729965,
+              0,
+              -0.016564419493079185
+            ],
+            "rotation": [
+              0,
+              -0.7933533191680908,
+              0,
+              0.6087614297866821
+            ],
+            "scale": [
+              0.09000000357627869,
+              0.017500000074505806,
+              0.017500000074505806
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_13/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_halo/repair_halo_segment_13",
+          "path": "Root/repair_fx_halo/repair_halo_segment_13/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088946",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_14",
+          "name": "repair_halo_segment_14",
+          "parentPath": "Root/repair_fx_halo",
+          "path": "Root/repair_fx_halo/repair_halo_segment_14",
+          "protocolEntityId": "entity_114842297304088947",
+          "resources": {},
+          "transform": {
+            "position": [
+              -0.055425625294446945,
+              0,
+              -0.03200000151991844
+            ],
+            "rotation": [
+              0,
+              0.8660253882408142,
+              0,
+              -0.4999999701976776
+            ],
+            "scale": [
+              0.09000000357627869,
+              0.017500000074505806,
+              0.017500000074505806
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_14/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_halo/repair_halo_segment_14",
+          "path": "Root/repair_fx_halo/repair_halo_segment_14/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088948",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_15",
+          "name": "repair_halo_segment_15",
+          "parentPath": "Root/repair_fx_halo",
+          "path": "Root/repair_fx_halo/repair_halo_segment_15",
+          "protocolEntityId": "entity_114842297304088949",
+          "resources": {},
+          "transform": {
+            "position": [
+              -0.04525483399629593,
+              0,
+              -0.04525483399629593
+            ],
+            "rotation": [
+              0,
+              0.9238795638084412,
+              0,
+              -0.3826834261417389
+            ],
+            "scale": [
+              0.09000000357627869,
+              0.017500000074505806,
+              0.017500000074505806
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_15/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_halo/repair_halo_segment_15",
+          "path": "Root/repair_fx_halo/repair_halo_segment_15/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088950",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_16",
+          "name": "repair_halo_segment_16",
+          "parentPath": "Root/repair_fx_halo",
+          "path": "Root/repair_fx_halo/repair_halo_segment_16",
+          "protocolEntityId": "entity_114842297304088951",
+          "resources": {},
+          "transform": {
+            "position": [
+              -0.03200000151991844,
+              0,
+              -0.055425625294446945
+            ],
+            "rotation": [
+              0,
+              0.9659258127212524,
+              0,
+              -0.2588190734386444
+            ],
+            "scale": [
+              0.09000000357627869,
+              0.017500000074505806,
+              0.017500000074505806
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_16/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_halo/repair_halo_segment_16",
+          "path": "Root/repair_fx_halo/repair_halo_segment_16/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088952",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_17",
+          "name": "repair_halo_segment_17",
+          "parentPath": "Root/repair_fx_halo",
+          "path": "Root/repair_fx_halo/repair_halo_segment_17",
+          "protocolEntityId": "entity_114842297304088953",
+          "resources": {},
+          "transform": {
+            "position": [
+              -0.016564419493079185,
+              0,
+              -0.061819251626729965
+            ],
+            "rotation": [
+              0,
+              0.9914448857307434,
+              0,
+              -0.13052625954151154
+            ],
+            "scale": [
+              0.09000000357627869,
+              0.017500000074505806,
+              0.017500000074505806
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_17/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_halo/repair_halo_segment_17",
+          "path": "Root/repair_fx_halo/repair_halo_segment_17/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088954",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_18",
+          "name": "repair_halo_segment_18",
+          "parentPath": "Root/repair_fx_halo",
+          "path": "Root/repair_fx_halo/repair_halo_segment_18",
+          "protocolEntityId": "entity_114842297304088955",
+          "resources": {},
+          "transform": {
+            "position": [
+              -1.1756608858375325e-17,
+              0,
+              -0.06400000303983688
+            ],
+            "rotation": [
+              0,
+              1,
+              0,
+              4.371138828673793e-8
+            ],
+            "scale": [
+              0.09000000357627869,
+              0.017500000074505806,
+              0.017500000074505806
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_18/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_halo/repair_halo_segment_18",
+          "path": "Root/repair_fx_halo/repair_halo_segment_18/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088956",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_19",
+          "name": "repair_halo_segment_19",
+          "parentPath": "Root/repair_fx_halo",
+          "path": "Root/repair_fx_halo/repair_halo_segment_19",
+          "protocolEntityId": "entity_114842297304088957",
+          "resources": {},
+          "transform": {
+            "position": [
+              0.016564419493079185,
+              0,
+              -0.061819251626729965
+            ],
+            "rotation": [
+              0,
+              0.9914448857307434,
+              0,
+              0.13052621483802795
+            ],
+            "scale": [
+              0.09000000357627869,
+              0.017500000074505806,
+              0.017500000074505806
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_19/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_halo/repair_halo_segment_19",
+          "path": "Root/repair_fx_halo/repair_halo_segment_19/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088958",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_20",
+          "name": "repair_halo_segment_20",
+          "parentPath": "Root/repair_fx_halo",
+          "path": "Root/repair_fx_halo/repair_halo_segment_20",
+          "protocolEntityId": "entity_114842297304088959",
+          "resources": {},
+          "transform": {
+            "position": [
+              0.03200000151991844,
+              0,
+              -0.055425625294446945
+            ],
+            "rotation": [
+              0,
+              0.9659258127212524,
+              0,
+              0.2588190734386444
+            ],
+            "scale": [
+              0.09000000357627869,
+              0.017500000074505806,
+              0.017500000074505806
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_20/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_halo/repair_halo_segment_20",
+          "path": "Root/repair_fx_halo/repair_halo_segment_20/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088960",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_21",
+          "name": "repair_halo_segment_21",
+          "parentPath": "Root/repair_fx_halo",
+          "path": "Root/repair_fx_halo/repair_halo_segment_21",
+          "protocolEntityId": "entity_114842297304088961",
+          "resources": {},
+          "transform": {
+            "position": [
+              0.04525483399629593,
+              0,
+              -0.04525483399629593
+            ],
+            "rotation": [
+              0,
+              0.9238795638084412,
+              0,
+              0.3826833963394165
+            ],
+            "scale": [
+              0.09000000357627869,
+              0.017500000074505806,
+              0.017500000074505806
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_21/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_halo/repair_halo_segment_21",
+          "path": "Root/repair_fx_halo/repair_halo_segment_21/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088962",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_22",
+          "name": "repair_halo_segment_22",
+          "parentPath": "Root/repair_fx_halo",
+          "path": "Root/repair_fx_halo/repair_halo_segment_22",
+          "protocolEntityId": "entity_114842297304088963",
+          "resources": {},
+          "transform": {
+            "position": [
+              0.055425625294446945,
+              0,
+              -0.03200000151991844
+            ],
+            "rotation": [
+              0,
+              0.8660253882408142,
+              0,
+              0.5000001192092896
+            ],
+            "scale": [
+              0.09000000357627869,
+              0.017500000074505806,
+              0.017500000074505806
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_22/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_halo/repair_halo_segment_22",
+          "path": "Root/repair_fx_halo/repair_halo_segment_22/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088964",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_23",
+          "name": "repair_halo_segment_23",
+          "parentPath": "Root/repair_fx_halo",
+          "path": "Root/repair_fx_halo/repair_halo_segment_23",
+          "protocolEntityId": "entity_114842297304088965",
+          "resources": {},
+          "transform": {
+            "position": [
+              0.061819251626729965,
+              0,
+              -0.016564419493079185
+            ],
+            "rotation": [
+              0,
+              0.7933533191680908,
+              0,
+              0.6087614297866821
+            ],
+            "scale": [
+              0.09000000357627869,
+              0.017500000074505806,
+              0.017500000074505806
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_23/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_halo/repair_halo_segment_23",
+          "path": "Root/repair_fx_halo/repair_halo_segment_23/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088966",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion",
+          "name": "repair_fx_completion",
+          "parentPath": "Root",
+          "path": "Root/repair_fx_completion",
+          "protocolEntityId": "entity_114842297304088967",
+          "resources": {},
+          "transform": {
+            "position": [
+              -0.0729999989271164,
+              1.3200000524520874,
+              -1.159999966621399
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_0_0",
+          "name": "repair_glint_0_0",
+          "parentPath": "Root/repair_fx_completion",
+          "path": "Root/repair_fx_completion/repair_glint_0_0",
+          "protocolEntityId": "entity_114842297304088968",
+          "resources": {},
+          "transform": {
+            "position": [
+              0.07500000298023224,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0.38268348574638367,
+              0.9238795042037964
+            ],
+            "scale": [
+              0.014999999664723873,
+              0.10000000149011612,
+              0.014999999664723873
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_0_0/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_completion/repair_glint_0_0",
+          "path": "Root/repair_fx_completion/repair_glint_0_0/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088969",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_0_1",
+          "name": "repair_glint_0_1",
+          "parentPath": "Root/repair_fx_completion",
+          "path": "Root/repair_fx_completion/repair_glint_0_1",
+          "protocolEntityId": "entity_114842297304088970",
+          "resources": {},
+          "transform": {
+            "position": [
+              0.07500000298023224,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0.9238795042037964,
+              0.3826834559440613
+            ],
+            "scale": [
+              0.014999999664723873,
+              0.10000000149011612,
+              0.014999999664723873
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_0_1/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_completion/repair_glint_0_1",
+          "path": "Root/repair_fx_completion/repair_glint_0_1/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088971",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_1_0",
+          "name": "repair_glint_1_0",
+          "parentPath": "Root/repair_fx_completion",
+          "path": "Root/repair_fx_completion/repair_glint_1_0",
+          "protocolEntityId": "entity_114842297304088972",
+          "resources": {},
+          "transform": {
+            "position": [
+              0.0530330091714859,
+              0.009999999776482582,
+              0.0530330091714859
+            ],
+            "rotation": [
+              0,
+              0,
+              0.38268348574638367,
+              0.9238795042037964
+            ],
+            "scale": [
+              0.014999999664723873,
+              0.10000000149011612,
+              0.014999999664723873
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_1_0/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_completion/repair_glint_1_0",
+          "path": "Root/repair_fx_completion/repair_glint_1_0/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088973",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_1_1",
+          "name": "repair_glint_1_1",
+          "parentPath": "Root/repair_fx_completion",
+          "path": "Root/repair_fx_completion/repair_glint_1_1",
+          "protocolEntityId": "entity_114842297304088974",
+          "resources": {},
+          "transform": {
+            "position": [
+              0.0530330091714859,
+              0.009999999776482582,
+              0.0530330091714859
+            ],
+            "rotation": [
+              0,
+              0,
+              0.9238795042037964,
+              0.3826834559440613
+            ],
+            "scale": [
+              0.014999999664723873,
+              0.10000000149011612,
+              0.014999999664723873
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_1_1/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_completion/repair_glint_1_1",
+          "path": "Root/repair_fx_completion/repair_glint_1_1/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088975",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_2_0",
+          "name": "repair_glint_2_0",
+          "parentPath": "Root/repair_fx_completion",
+          "path": "Root/repair_fx_completion/repair_glint_2_0",
+          "protocolEntityId": "entity_114842297304088976",
+          "resources": {},
+          "transform": {
+            "position": [
+              4.5924256971943795e-18,
+              0.019999999552965164,
+              0.07500000298023224
+            ],
+            "rotation": [
+              0,
+              0,
+              0.38268348574638367,
+              0.9238795042037964
+            ],
+            "scale": [
+              0.014999999664723873,
+              0.10000000149011612,
+              0.014999999664723873
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_2_0/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_completion/repair_glint_2_0",
+          "path": "Root/repair_fx_completion/repair_glint_2_0/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088977",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_2_1",
+          "name": "repair_glint_2_1",
+          "parentPath": "Root/repair_fx_completion",
+          "path": "Root/repair_fx_completion/repair_glint_2_1",
+          "protocolEntityId": "entity_114842297304088978",
+          "resources": {},
+          "transform": {
+            "position": [
+              4.5924256971943795e-18,
+              0.019999999552965164,
+              0.07500000298023224
+            ],
+            "rotation": [
+              0,
+              0,
+              0.9238795042037964,
+              0.3826834559440613
+            ],
+            "scale": [
+              0.014999999664723873,
+              0.10000000149011612,
+              0.014999999664723873
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_2_1/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_completion/repair_glint_2_1",
+          "path": "Root/repair_fx_completion/repair_glint_2_1/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088979",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_3_0",
+          "name": "repair_glint_3_0",
+          "parentPath": "Root/repair_fx_completion",
+          "path": "Root/repair_fx_completion/repair_glint_3_0",
+          "protocolEntityId": "entity_114842297304088980",
+          "resources": {},
+          "transform": {
+            "position": [
+              -0.0530330091714859,
+              0,
+              0.0530330091714859
+            ],
+            "rotation": [
+              0,
+              0,
+              0.38268348574638367,
+              0.9238795042037964
+            ],
+            "scale": [
+              0.014999999664723873,
+              0.10000000149011612,
+              0.014999999664723873
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_3_0/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_completion/repair_glint_3_0",
+          "path": "Root/repair_fx_completion/repair_glint_3_0/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088981",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_3_1",
+          "name": "repair_glint_3_1",
+          "parentPath": "Root/repair_fx_completion",
+          "path": "Root/repair_fx_completion/repair_glint_3_1",
+          "protocolEntityId": "entity_114842297304088982",
+          "resources": {},
+          "transform": {
+            "position": [
+              -0.0530330091714859,
+              0,
+              0.0530330091714859
+            ],
+            "rotation": [
+              0,
+              0,
+              0.9238795042037964,
+              0.3826834559440613
+            ],
+            "scale": [
+              0.014999999664723873,
+              0.10000000149011612,
+              0.014999999664723873
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_3_1/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_completion/repair_glint_3_1",
+          "path": "Root/repair_fx_completion/repair_glint_3_1/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088983",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_4_0",
+          "name": "repair_glint_4_0",
+          "parentPath": "Root/repair_fx_completion",
+          "path": "Root/repair_fx_completion/repair_glint_4_0",
+          "protocolEntityId": "entity_114842297304088984",
+          "resources": {},
+          "transform": {
+            "position": [
+              -0.07500000298023224,
+              0.009999999776482582,
+              9.184851394388759e-18
+            ],
+            "rotation": [
+              0,
+              0,
+              0.38268348574638367,
+              0.9238795042037964
+            ],
+            "scale": [
+              0.014999999664723873,
+              0.10000000149011612,
+              0.014999999664723873
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_4_0/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_completion/repair_glint_4_0",
+          "path": "Root/repair_fx_completion/repair_glint_4_0/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088985",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_4_1",
+          "name": "repair_glint_4_1",
+          "parentPath": "Root/repair_fx_completion",
+          "path": "Root/repair_fx_completion/repair_glint_4_1",
+          "protocolEntityId": "entity_114842297304088986",
+          "resources": {},
+          "transform": {
+            "position": [
+              -0.07500000298023224,
+              0.009999999776482582,
+              9.184851394388759e-18
+            ],
+            "rotation": [
+              0,
+              0,
+              0.9238795042037964,
+              0.3826834559440613
+            ],
+            "scale": [
+              0.014999999664723873,
+              0.10000000149011612,
+              0.014999999664723873
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_4_1/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_completion/repair_glint_4_1",
+          "path": "Root/repair_fx_completion/repair_glint_4_1/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088987",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_5_0",
+          "name": "repair_glint_5_0",
+          "parentPath": "Root/repair_fx_completion",
+          "path": "Root/repair_fx_completion/repair_glint_5_0",
+          "protocolEntityId": "entity_114842297304088988",
+          "resources": {},
+          "transform": {
+            "position": [
+              -0.0530330091714859,
+              0.019999999552965164,
+              -0.0530330091714859
+            ],
+            "rotation": [
+              0,
+              0,
+              0.38268348574638367,
+              0.9238795042037964
+            ],
+            "scale": [
+              0.014999999664723873,
+              0.10000000149011612,
+              0.014999999664723873
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_5_0/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_completion/repair_glint_5_0",
+          "path": "Root/repair_fx_completion/repair_glint_5_0/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088989",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_5_1",
+          "name": "repair_glint_5_1",
+          "parentPath": "Root/repair_fx_completion",
+          "path": "Root/repair_fx_completion/repair_glint_5_1",
+          "protocolEntityId": "entity_114842297304088990",
+          "resources": {},
+          "transform": {
+            "position": [
+              -0.0530330091714859,
+              0.019999999552965164,
+              -0.0530330091714859
+            ],
+            "rotation": [
+              0,
+              0,
+              0.9238795042037964,
+              0.3826834559440613
+            ],
+            "scale": [
+              0.014999999664723873,
+              0.10000000149011612,
+              0.014999999664723873
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_5_1/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_completion/repair_glint_5_1",
+          "path": "Root/repair_fx_completion/repair_glint_5_1/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088991",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_6_0",
+          "name": "repair_glint_6_0",
+          "parentPath": "Root/repair_fx_completion",
+          "path": "Root/repair_fx_completion/repair_glint_6_0",
+          "protocolEntityId": "entity_114842297304088992",
+          "resources": {},
+          "transform": {
+            "position": [
+              -1.3777276264402526e-17,
+              0,
+              -0.07500000298023224
+            ],
+            "rotation": [
+              0,
+              0,
+              0.38268348574638367,
+              0.9238795042037964
+            ],
+            "scale": [
+              0.014999999664723873,
+              0.10000000149011612,
+              0.014999999664723873
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_6_0/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_completion/repair_glint_6_0",
+          "path": "Root/repair_fx_completion/repair_glint_6_0/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088993",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_6_1",
+          "name": "repair_glint_6_1",
+          "parentPath": "Root/repair_fx_completion",
+          "path": "Root/repair_fx_completion/repair_glint_6_1",
+          "protocolEntityId": "entity_114842297304088994",
+          "resources": {},
+          "transform": {
+            "position": [
+              -1.3777276264402526e-17,
+              0,
+              -0.07500000298023224
+            ],
+            "rotation": [
+              0,
+              0,
+              0.9238795042037964,
+              0.3826834559440613
+            ],
+            "scale": [
+              0.014999999664723873,
+              0.10000000149011612,
+              0.014999999664723873
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_6_1/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_completion/repair_glint_6_1",
+          "path": "Root/repair_fx_completion/repair_glint_6_1/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088995",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_7_0",
+          "name": "repair_glint_7_0",
+          "parentPath": "Root/repair_fx_completion",
+          "path": "Root/repair_fx_completion/repair_glint_7_0",
+          "protocolEntityId": "entity_114842297304088996",
+          "resources": {},
+          "transform": {
+            "position": [
+              0.0530330091714859,
+              0.009999999776482582,
+              -0.0530330091714859
+            ],
+            "rotation": [
+              0,
+              0,
+              0.38268348574638367,
+              0.9238795042037964
+            ],
+            "scale": [
+              0.014999999664723873,
+              0.10000000149011612,
+              0.014999999664723873
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_7_0/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_completion/repair_glint_7_0",
+          "path": "Root/repair_fx_completion/repair_glint_7_0/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088997",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_7_1",
+          "name": "repair_glint_7_1",
+          "parentPath": "Root/repair_fx_completion",
+          "path": "Root/repair_fx_completion/repair_glint_7_1",
+          "protocolEntityId": "entity_114842297304088998",
+          "resources": {},
+          "transform": {
+            "position": [
+              0.0530330091714859,
+              0.009999999776482582,
+              -0.0530330091714859
+            ],
+            "rotation": [
+              0,
+              0,
+              0.9238795042037964,
+              0.3826834559440613
+            ],
+            "scale": [
+              0.014999999664723873,
+              0.10000000149011612,
+              0.014999999664723873
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_7_1/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/repair_fx_completion/repair_glint_7_1",
+          "path": "Root/repair_fx_completion/repair_glint_7_1/DefaultMaterial",
+          "protocolEntityId": "entity_114842297304088999",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/lamp_base",
+          "name": "lamp_base",
+          "parentPath": "Root",
+          "path": "Root/lamp_base",
+          "protocolEntityId": "entity_114842297304089000",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/lamp_base/lamp_generated_body",
+          "name": "lamp_generated_body",
+          "parentPath": "Root/lamp_base",
+          "path": "Root/lamp_base/lamp_generated_body",
+          "protocolEntityId": "entity_114842297304089001",
+          "resources": {},
+          "transform": {
+            "position": [
+              0.05999999865889549,
+              1.0549999475479126,
+              -1.0850000381469727
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              0.4300000071525574,
+              0.4300000071525574,
+              0.4300000071525574
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/lamp_base/lamp_generated_body/Materials",
+          "name": "Materials",
+          "parentPath": "Root/lamp_base/lamp_generated_body",
+          "path": "Root/lamp_base/lamp_generated_body/Materials",
+          "protocolEntityId": "entity_114842297304089002",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/lamp_base/lamp_generated_body/Materials/tripo_material_ab637c3d_c7be_45c9_ab91_e7646cf002a2",
+          "name": "tripo_material_ab637c3d_c7be_45c9_ab91_e7646cf002a2",
+          "parentPath": "Root/lamp_base/lamp_generated_body/Materials",
+          "path": "Root/lamp_base/lamp_generated_body/Materials/tripo_material_ab637c3d_c7be_45c9_ab91_e7646cf002a2",
+          "protocolEntityId": "entity_114842297304089003",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:lamp:Root/lamp_base/lamp_generated_body/tripo_mesh_ab637c3d_c7be_45c9_ab91_e7646cf002a2",
+          "name": "tripo_mesh_ab637c3d_c7be_45c9_ab91_e7646cf002a2",
+          "parentPath": "Root/lamp_base/lamp_generated_body",
+          "path": "Root/lamp_base/lamp_generated_body/tripo_mesh_ab637c3d_c7be_45c9_ab91_e7646cf002a2",
+          "protocolEntityId": "entity_114842297304089004",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        }
+      ],
+      "entityCount": 104,
+      "guid": "df3eef1c-286d-4637-9e29-704c76c2f05e",
+      "hierarchy": [
+        {
+          "active": true,
+          "children": [
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/lamp_fuse/lamp_fuse_ceramic/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/lamp_fuse/lamp_fuse_ceramic/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088904",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/lamp_fuse/lamp_fuse_ceramic",
+              "name": "lamp_fuse_ceramic",
+              "path": "Root/lamp_fuse/lamp_fuse_ceramic",
+              "protocolEntityId": "entity_114842297304088903",
+              "transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  -0.7071067094802856,
+                  0.7071068286895752
+                ],
+                "scale": [
+                  0.0949999988079071,
+                  0.30000001192092896,
+                  0.0949999988079071
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/lamp_fuse/lamp_fuse_cap_left/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/lamp_fuse/lamp_fuse_cap_left/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088906",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/lamp_fuse/lamp_fuse_cap_left",
+              "name": "lamp_fuse_cap_left",
+              "path": "Root/lamp_fuse/lamp_fuse_cap_left",
+              "protocolEntityId": "entity_114842297304088905",
+              "transform": {
+                "position": [
+                  -0.028999999165534973,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  -0.7071067094802856,
+                  0.7071068286895752
+                ],
+                "scale": [
+                  0.125,
+                  0.09000000357627869,
+                  0.125
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/lamp_fuse/lamp_fuse_cap_right/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/lamp_fuse/lamp_fuse_cap_right/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088908",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/lamp_fuse/lamp_fuse_cap_right",
+              "name": "lamp_fuse_cap_right",
+              "path": "Root/lamp_fuse/lamp_fuse_cap_right",
+              "protocolEntityId": "entity_114842297304088907",
+              "transform": {
+                "position": [
+                  0.028999999165534973,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  -0.7071067094802856,
+                  0.7071068286895752
+                ],
+                "scale": [
+                  0.125,
+                  0.09000000357627869,
+                  0.125
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/lamp_fuse/lamp_fuse_band/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/lamp_fuse/lamp_fuse_band/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088910",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/lamp_fuse/lamp_fuse_band",
+              "name": "lamp_fuse_band",
+              "path": "Root/lamp_fuse/lamp_fuse_band",
+              "protocolEntityId": "entity_114842297304088909",
+              "transform": {
+                "position": [
+                  0,
+                  0.009999999776482582,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  0.07000000029802322,
+                  0.014999999664723873,
+                  0.054999999701976776
+                ]
+              },
+              "type": "Entity"
+            }
+          ],
+          "entityId": "scene:lamp:Root/lamp_fuse",
+          "name": "lamp_fuse",
+          "path": "Root/lamp_fuse",
+          "protocolEntityId": "entity_114842297304088902",
+          "transform": {
+            "position": [
+              -0.25999999046325684,
+              0.8644999861717224,
+              -0.9100000262260437
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              0.699999988079071,
+              0.699999988079071,
+              0.699999988079071
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "children": [
+            {
+              "active": true,
+              "children": [],
+              "entityId": "scene:lamp:Root/repair_workbench_top/DefaultMaterial",
+              "name": "DefaultMaterial",
+              "path": "Root/repair_workbench_top/DefaultMaterial",
+              "protocolEntityId": "entity_114842297304088912",
+              "transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "type": "Entity"
+            }
+          ],
+          "entityId": "scene:lamp:Root/repair_workbench_top",
+          "name": "repair_workbench_top",
+          "path": "Root/repair_workbench_top",
+          "protocolEntityId": "entity_114842297304088911",
+          "transform": {
+            "position": [
+              0,
+              0.8199999928474426,
+              -1.0499999523162842
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              4.099999904632568,
+              0.20000000298023224,
+              2.5
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "children": [
+            {
+              "active": true,
+              "children": [],
+              "entityId": "scene:lamp:Root/lamp_bulb/DefaultMaterial",
+              "name": "DefaultMaterial",
+              "path": "Root/lamp_bulb/DefaultMaterial",
+              "protocolEntityId": "entity_114842297304088914",
+              "transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "type": "Entity"
+            }
+          ],
+          "entityId": "scene:lamp:Root/lamp_bulb",
+          "name": "lamp_bulb",
+          "path": "Root/lamp_bulb",
+          "protocolEntityId": "entity_114842297304088913",
+          "transform": {
+            "position": [
+              0.12600000202655792,
+              1.1260000467300415,
+              -1.1549999713897705
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              0.10000000149011612,
+              0.10000000149011612,
+              0.10000000149011612
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "children": [
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/lamp_fuse_slot/lamp_fuse_recess/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/lamp_fuse_slot/lamp_fuse_recess/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088917",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/lamp_fuse_slot/lamp_fuse_recess",
+              "name": "lamp_fuse_recess",
+              "path": "Root/lamp_fuse_slot/lamp_fuse_recess",
+              "protocolEntityId": "entity_114842297304088916",
+              "transform": {
+                "position": [
+                  0,
+                  0.00800000037997961,
+                  -0.012000000104308128
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  0.15000000596046448,
+                  0.00800000037997961,
+                  0.125
+                ]
+              },
+              "type": "Entity"
+            }
+          ],
+          "entityId": "scene:lamp:Root/lamp_fuse_slot",
+          "name": "lamp_fuse_slot",
+          "path": "Root/lamp_fuse_slot",
+          "protocolEntityId": "entity_114842297304088915",
+          "transform": {
+            "position": [
+              0.10400000214576721,
+              0.878000020980835,
+              -1.0449999570846558
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "children": [],
+          "entityId": "scene:lamp:Root/repair_fx_sparks",
+          "name": "repair_fx_sparks",
+          "path": "Root/repair_fx_sparks",
+          "protocolEntityId": "entity_114842297304088899",
+          "transform": {
+            "position": [
+              0.10400000214576721,
+              0.8949999809265137,
+              -1.0449999570846558
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "children": [
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_0/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_halo/repair_halo_segment_0/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088920",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_0",
+              "name": "repair_halo_segment_0",
+              "path": "Root/repair_fx_halo/repair_halo_segment_0",
+              "protocolEntityId": "entity_114842297304088919",
+              "transform": {
+                "position": [
+                  0.06400000303983688,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0.7071067094802856,
+                  0,
+                  0.7071068286895752
+                ],
+                "scale": [
+                  0.09000000357627869,
+                  0.017500000074505806,
+                  0.017500000074505806
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_1/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_halo/repair_halo_segment_1/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088922",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_1",
+              "name": "repair_halo_segment_1",
+              "path": "Root/repair_fx_halo/repair_halo_segment_1",
+              "protocolEntityId": "entity_114842297304088921",
+              "transform": {
+                "position": [
+                  0.061819251626729965,
+                  0,
+                  0.016564419493079185
+                ],
+                "rotation": [
+                  0,
+                  0.6087614297866821,
+                  0,
+                  0.7933533191680908
+                ],
+                "scale": [
+                  0.09000000357627869,
+                  0.017500000074505806,
+                  0.017500000074505806
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_2/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_halo/repair_halo_segment_2/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088924",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_2",
+              "name": "repair_halo_segment_2",
+              "path": "Root/repair_fx_halo/repair_halo_segment_2",
+              "protocolEntityId": "entity_114842297304088923",
+              "transform": {
+                "position": [
+                  0.055425625294446945,
+                  0,
+                  0.03200000151991844
+                ],
+                "rotation": [
+                  0,
+                  0.4999999701976776,
+                  0,
+                  0.8660253882408142
+                ],
+                "scale": [
+                  0.09000000357627869,
+                  0.017500000074505806,
+                  0.017500000074505806
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_3/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_halo/repair_halo_segment_3/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088926",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_3",
+              "name": "repair_halo_segment_3",
+              "path": "Root/repair_fx_halo/repair_halo_segment_3",
+              "protocolEntityId": "entity_114842297304088925",
+              "transform": {
+                "position": [
+                  0.04525483399629593,
+                  0,
+                  0.04525483399629593
+                ],
+                "rotation": [
+                  0,
+                  0.38268351554870605,
+                  0,
+                  0.9238795042037964
+                ],
+                "scale": [
+                  0.09000000357627869,
+                  0.017500000074505806,
+                  0.017500000074505806
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_4/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_halo/repair_halo_segment_4/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088928",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_4",
+              "name": "repair_halo_segment_4",
+              "path": "Root/repair_fx_halo/repair_halo_segment_4",
+              "protocolEntityId": "entity_114842297304088927",
+              "transform": {
+                "position": [
+                  0.03200000151991844,
+                  0,
+                  0.055425625294446945
+                ],
+                "rotation": [
+                  0,
+                  0.2588191032409668,
+                  0,
+                  0.9659258127212524
+                ],
+                "scale": [
+                  0.09000000357627869,
+                  0.017500000074505806,
+                  0.017500000074505806
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_5/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_halo/repair_halo_segment_5/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088930",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_5",
+              "name": "repair_halo_segment_5",
+              "path": "Root/repair_fx_halo/repair_halo_segment_5",
+              "protocolEntityId": "entity_114842297304088929",
+              "transform": {
+                "position": [
+                  0.016564419493079185,
+                  0,
+                  0.061819251626729965
+                ],
+                "rotation": [
+                  0,
+                  0.13052600622177124,
+                  0,
+                  0.9914448857307434
+                ],
+                "scale": [
+                  0.09000000357627869,
+                  0.017500000074505806,
+                  0.017500000074505806
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_6/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_halo/repair_halo_segment_6/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088932",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_6",
+              "name": "repair_halo_segment_6",
+              "path": "Root/repair_fx_halo/repair_halo_segment_6",
+              "protocolEntityId": "entity_114842297304088931",
+              "transform": {
+                "position": [
+                  3.918869895185313e-18,
+                  0,
+                  0.06400000303983688
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  0.09000000357627869,
+                  0.017500000074505806,
+                  0.017500000074505806
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_7/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_halo/repair_halo_segment_7/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088934",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_7",
+              "name": "repair_halo_segment_7",
+              "path": "Root/repair_fx_halo/repair_halo_segment_7",
+              "protocolEntityId": "entity_114842297304088933",
+              "transform": {
+                "position": [
+                  -0.016564419493079185,
+                  0,
+                  0.061819251626729965
+                ],
+                "rotation": [
+                  0,
+                  -0.13052600622177124,
+                  0,
+                  0.9914448857307434
+                ],
+                "scale": [
+                  0.09000000357627869,
+                  0.017500000074505806,
+                  0.017500000074505806
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_8/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_halo/repair_halo_segment_8/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088936",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_8",
+              "name": "repair_halo_segment_8",
+              "path": "Root/repair_fx_halo/repair_halo_segment_8",
+              "protocolEntityId": "entity_114842297304088935",
+              "transform": {
+                "position": [
+                  -0.03200000151991844,
+                  0,
+                  0.055425625294446945
+                ],
+                "rotation": [
+                  0,
+                  -0.2588191032409668,
+                  0,
+                  0.9659258127212524
+                ],
+                "scale": [
+                  0.09000000357627869,
+                  0.017500000074505806,
+                  0.017500000074505806
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_9/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_halo/repair_halo_segment_9/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088938",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_9",
+              "name": "repair_halo_segment_9",
+              "path": "Root/repair_fx_halo/repair_halo_segment_9",
+              "protocolEntityId": "entity_114842297304088937",
+              "transform": {
+                "position": [
+                  -0.04525483399629593,
+                  0,
+                  0.04525483399629593
+                ],
+                "rotation": [
+                  0,
+                  -0.38268351554870605,
+                  0,
+                  0.9238795042037964
+                ],
+                "scale": [
+                  0.09000000357627869,
+                  0.017500000074505806,
+                  0.017500000074505806
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_10/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_halo/repair_halo_segment_10/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088940",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_10",
+              "name": "repair_halo_segment_10",
+              "path": "Root/repair_fx_halo/repair_halo_segment_10",
+              "protocolEntityId": "entity_114842297304088939",
+              "transform": {
+                "position": [
+                  -0.055425625294446945,
+                  0,
+                  0.03200000151991844
+                ],
+                "rotation": [
+                  0,
+                  -0.4999999701976776,
+                  0,
+                  0.8660253882408142
+                ],
+                "scale": [
+                  0.09000000357627869,
+                  0.017500000074505806,
+                  0.017500000074505806
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_11/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_halo/repair_halo_segment_11/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088942",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_11",
+              "name": "repair_halo_segment_11",
+              "path": "Root/repair_fx_halo/repair_halo_segment_11",
+              "protocolEntityId": "entity_114842297304088941",
+              "transform": {
+                "position": [
+                  -0.061819251626729965,
+                  0,
+                  0.016564419493079185
+                ],
+                "rotation": [
+                  0,
+                  -0.6087614297866821,
+                  0,
+                  0.7933533191680908
+                ],
+                "scale": [
+                  0.09000000357627869,
+                  0.017500000074505806,
+                  0.017500000074505806
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_12/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_halo/repair_halo_segment_12/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088944",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_12",
+              "name": "repair_halo_segment_12",
+              "path": "Root/repair_fx_halo/repair_halo_segment_12",
+              "protocolEntityId": "entity_114842297304088943",
+              "transform": {
+                "position": [
+                  -0.06400000303983688,
+                  0,
+                  7.837739790370625e-18
+                ],
+                "rotation": [
+                  0,
+                  -0.7071067094802856,
+                  0,
+                  0.7071068286895752
+                ],
+                "scale": [
+                  0.09000000357627869,
+                  0.017500000074505806,
+                  0.017500000074505806
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_13/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_halo/repair_halo_segment_13/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088946",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_13",
+              "name": "repair_halo_segment_13",
+              "path": "Root/repair_fx_halo/repair_halo_segment_13",
+              "protocolEntityId": "entity_114842297304088945",
+              "transform": {
+                "position": [
+                  -0.061819251626729965,
+                  0,
+                  -0.016564419493079185
+                ],
+                "rotation": [
+                  0,
+                  -0.7933533191680908,
+                  0,
+                  0.6087614297866821
+                ],
+                "scale": [
+                  0.09000000357627869,
+                  0.017500000074505806,
+                  0.017500000074505806
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_14/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_halo/repair_halo_segment_14/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088948",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_14",
+              "name": "repair_halo_segment_14",
+              "path": "Root/repair_fx_halo/repair_halo_segment_14",
+              "protocolEntityId": "entity_114842297304088947",
+              "transform": {
+                "position": [
+                  -0.055425625294446945,
+                  0,
+                  -0.03200000151991844
+                ],
+                "rotation": [
+                  0,
+                  0.8660253882408142,
+                  0,
+                  -0.4999999701976776
+                ],
+                "scale": [
+                  0.09000000357627869,
+                  0.017500000074505806,
+                  0.017500000074505806
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_15/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_halo/repair_halo_segment_15/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088950",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_15",
+              "name": "repair_halo_segment_15",
+              "path": "Root/repair_fx_halo/repair_halo_segment_15",
+              "protocolEntityId": "entity_114842297304088949",
+              "transform": {
+                "position": [
+                  -0.04525483399629593,
+                  0,
+                  -0.04525483399629593
+                ],
+                "rotation": [
+                  0,
+                  0.9238795638084412,
+                  0,
+                  -0.3826834261417389
+                ],
+                "scale": [
+                  0.09000000357627869,
+                  0.017500000074505806,
+                  0.017500000074505806
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_16/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_halo/repair_halo_segment_16/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088952",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_16",
+              "name": "repair_halo_segment_16",
+              "path": "Root/repair_fx_halo/repair_halo_segment_16",
+              "protocolEntityId": "entity_114842297304088951",
+              "transform": {
+                "position": [
+                  -0.03200000151991844,
+                  0,
+                  -0.055425625294446945
+                ],
+                "rotation": [
+                  0,
+                  0.9659258127212524,
+                  0,
+                  -0.2588190734386444
+                ],
+                "scale": [
+                  0.09000000357627869,
+                  0.017500000074505806,
+                  0.017500000074505806
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_17/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_halo/repair_halo_segment_17/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088954",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_17",
+              "name": "repair_halo_segment_17",
+              "path": "Root/repair_fx_halo/repair_halo_segment_17",
+              "protocolEntityId": "entity_114842297304088953",
+              "transform": {
+                "position": [
+                  -0.016564419493079185,
+                  0,
+                  -0.061819251626729965
+                ],
+                "rotation": [
+                  0,
+                  0.9914448857307434,
+                  0,
+                  -0.13052625954151154
+                ],
+                "scale": [
+                  0.09000000357627869,
+                  0.017500000074505806,
+                  0.017500000074505806
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_18/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_halo/repair_halo_segment_18/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088956",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_18",
+              "name": "repair_halo_segment_18",
+              "path": "Root/repair_fx_halo/repair_halo_segment_18",
+              "protocolEntityId": "entity_114842297304088955",
+              "transform": {
+                "position": [
+                  -1.1756608858375325e-17,
+                  0,
+                  -0.06400000303983688
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  4.371138828673793e-8
+                ],
+                "scale": [
+                  0.09000000357627869,
+                  0.017500000074505806,
+                  0.017500000074505806
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_19/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_halo/repair_halo_segment_19/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088958",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_19",
+              "name": "repair_halo_segment_19",
+              "path": "Root/repair_fx_halo/repair_halo_segment_19",
+              "protocolEntityId": "entity_114842297304088957",
+              "transform": {
+                "position": [
+                  0.016564419493079185,
+                  0,
+                  -0.061819251626729965
+                ],
+                "rotation": [
+                  0,
+                  0.9914448857307434,
+                  0,
+                  0.13052621483802795
+                ],
+                "scale": [
+                  0.09000000357627869,
+                  0.017500000074505806,
+                  0.017500000074505806
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_20/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_halo/repair_halo_segment_20/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088960",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_20",
+              "name": "repair_halo_segment_20",
+              "path": "Root/repair_fx_halo/repair_halo_segment_20",
+              "protocolEntityId": "entity_114842297304088959",
+              "transform": {
+                "position": [
+                  0.03200000151991844,
+                  0,
+                  -0.055425625294446945
+                ],
+                "rotation": [
+                  0,
+                  0.9659258127212524,
+                  0,
+                  0.2588190734386444
+                ],
+                "scale": [
+                  0.09000000357627869,
+                  0.017500000074505806,
+                  0.017500000074505806
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_21/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_halo/repair_halo_segment_21/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088962",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_21",
+              "name": "repair_halo_segment_21",
+              "path": "Root/repair_fx_halo/repair_halo_segment_21",
+              "protocolEntityId": "entity_114842297304088961",
+              "transform": {
+                "position": [
+                  0.04525483399629593,
+                  0,
+                  -0.04525483399629593
+                ],
+                "rotation": [
+                  0,
+                  0.9238795638084412,
+                  0,
+                  0.3826833963394165
+                ],
+                "scale": [
+                  0.09000000357627869,
+                  0.017500000074505806,
+                  0.017500000074505806
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_22/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_halo/repair_halo_segment_22/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088964",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_22",
+              "name": "repair_halo_segment_22",
+              "path": "Root/repair_fx_halo/repair_halo_segment_22",
+              "protocolEntityId": "entity_114842297304088963",
+              "transform": {
+                "position": [
+                  0.055425625294446945,
+                  0,
+                  -0.03200000151991844
+                ],
+                "rotation": [
+                  0,
+                  0.8660253882408142,
+                  0,
+                  0.5000001192092896
+                ],
+                "scale": [
+                  0.09000000357627869,
+                  0.017500000074505806,
+                  0.017500000074505806
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_23/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_halo/repair_halo_segment_23/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088966",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_halo/repair_halo_segment_23",
+              "name": "repair_halo_segment_23",
+              "path": "Root/repair_fx_halo/repair_halo_segment_23",
+              "protocolEntityId": "entity_114842297304088965",
+              "transform": {
+                "position": [
+                  0.061819251626729965,
+                  0,
+                  -0.016564419493079185
+                ],
+                "rotation": [
+                  0,
+                  0.7933533191680908,
+                  0,
+                  0.6087614297866821
+                ],
+                "scale": [
+                  0.09000000357627869,
+                  0.017500000074505806,
+                  0.017500000074505806
+                ]
+              },
+              "type": "Entity"
+            }
+          ],
+          "entityId": "scene:lamp:Root/repair_fx_halo",
+          "name": "repair_fx_halo",
+          "path": "Root/repair_fx_halo",
+          "protocolEntityId": "entity_114842297304088918",
+          "transform": {
+            "position": [
+              0.10400000214576721,
+              0.8949999809265137,
+              -1.0449999570846558
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "children": [
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_0_0/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_completion/repair_glint_0_0/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088969",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_0_0",
+              "name": "repair_glint_0_0",
+              "path": "Root/repair_fx_completion/repair_glint_0_0",
+              "protocolEntityId": "entity_114842297304088968",
+              "transform": {
+                "position": [
+                  0.07500000298023224,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.38268348574638367,
+                  0.9238795042037964
+                ],
+                "scale": [
+                  0.014999999664723873,
+                  0.10000000149011612,
+                  0.014999999664723873
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_0_1/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_completion/repair_glint_0_1/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088971",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_0_1",
+              "name": "repair_glint_0_1",
+              "path": "Root/repair_fx_completion/repair_glint_0_1",
+              "protocolEntityId": "entity_114842297304088970",
+              "transform": {
+                "position": [
+                  0.07500000298023224,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.9238795042037964,
+                  0.3826834559440613
+                ],
+                "scale": [
+                  0.014999999664723873,
+                  0.10000000149011612,
+                  0.014999999664723873
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_1_0/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_completion/repair_glint_1_0/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088973",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_1_0",
+              "name": "repair_glint_1_0",
+              "path": "Root/repair_fx_completion/repair_glint_1_0",
+              "protocolEntityId": "entity_114842297304088972",
+              "transform": {
+                "position": [
+                  0.0530330091714859,
+                  0.009999999776482582,
+                  0.0530330091714859
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.38268348574638367,
+                  0.9238795042037964
+                ],
+                "scale": [
+                  0.014999999664723873,
+                  0.10000000149011612,
+                  0.014999999664723873
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_1_1/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_completion/repair_glint_1_1/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088975",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_1_1",
+              "name": "repair_glint_1_1",
+              "path": "Root/repair_fx_completion/repair_glint_1_1",
+              "protocolEntityId": "entity_114842297304088974",
+              "transform": {
+                "position": [
+                  0.0530330091714859,
+                  0.009999999776482582,
+                  0.0530330091714859
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.9238795042037964,
+                  0.3826834559440613
+                ],
+                "scale": [
+                  0.014999999664723873,
+                  0.10000000149011612,
+                  0.014999999664723873
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_2_0/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_completion/repair_glint_2_0/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088977",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_2_0",
+              "name": "repair_glint_2_0",
+              "path": "Root/repair_fx_completion/repair_glint_2_0",
+              "protocolEntityId": "entity_114842297304088976",
+              "transform": {
+                "position": [
+                  4.5924256971943795e-18,
+                  0.019999999552965164,
+                  0.07500000298023224
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.38268348574638367,
+                  0.9238795042037964
+                ],
+                "scale": [
+                  0.014999999664723873,
+                  0.10000000149011612,
+                  0.014999999664723873
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_2_1/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_completion/repair_glint_2_1/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088979",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_2_1",
+              "name": "repair_glint_2_1",
+              "path": "Root/repair_fx_completion/repair_glint_2_1",
+              "protocolEntityId": "entity_114842297304088978",
+              "transform": {
+                "position": [
+                  4.5924256971943795e-18,
+                  0.019999999552965164,
+                  0.07500000298023224
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.9238795042037964,
+                  0.3826834559440613
+                ],
+                "scale": [
+                  0.014999999664723873,
+                  0.10000000149011612,
+                  0.014999999664723873
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_3_0/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_completion/repair_glint_3_0/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088981",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_3_0",
+              "name": "repair_glint_3_0",
+              "path": "Root/repair_fx_completion/repair_glint_3_0",
+              "protocolEntityId": "entity_114842297304088980",
+              "transform": {
+                "position": [
+                  -0.0530330091714859,
+                  0,
+                  0.0530330091714859
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.38268348574638367,
+                  0.9238795042037964
+                ],
+                "scale": [
+                  0.014999999664723873,
+                  0.10000000149011612,
+                  0.014999999664723873
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_3_1/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_completion/repair_glint_3_1/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088983",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_3_1",
+              "name": "repair_glint_3_1",
+              "path": "Root/repair_fx_completion/repair_glint_3_1",
+              "protocolEntityId": "entity_114842297304088982",
+              "transform": {
+                "position": [
+                  -0.0530330091714859,
+                  0,
+                  0.0530330091714859
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.9238795042037964,
+                  0.3826834559440613
+                ],
+                "scale": [
+                  0.014999999664723873,
+                  0.10000000149011612,
+                  0.014999999664723873
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_4_0/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_completion/repair_glint_4_0/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088985",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_4_0",
+              "name": "repair_glint_4_0",
+              "path": "Root/repair_fx_completion/repair_glint_4_0",
+              "protocolEntityId": "entity_114842297304088984",
+              "transform": {
+                "position": [
+                  -0.07500000298023224,
+                  0.009999999776482582,
+                  9.184851394388759e-18
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.38268348574638367,
+                  0.9238795042037964
+                ],
+                "scale": [
+                  0.014999999664723873,
+                  0.10000000149011612,
+                  0.014999999664723873
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_4_1/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_completion/repair_glint_4_1/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088987",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_4_1",
+              "name": "repair_glint_4_1",
+              "path": "Root/repair_fx_completion/repair_glint_4_1",
+              "protocolEntityId": "entity_114842297304088986",
+              "transform": {
+                "position": [
+                  -0.07500000298023224,
+                  0.009999999776482582,
+                  9.184851394388759e-18
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.9238795042037964,
+                  0.3826834559440613
+                ],
+                "scale": [
+                  0.014999999664723873,
+                  0.10000000149011612,
+                  0.014999999664723873
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_5_0/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_completion/repair_glint_5_0/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088989",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_5_0",
+              "name": "repair_glint_5_0",
+              "path": "Root/repair_fx_completion/repair_glint_5_0",
+              "protocolEntityId": "entity_114842297304088988",
+              "transform": {
+                "position": [
+                  -0.0530330091714859,
+                  0.019999999552965164,
+                  -0.0530330091714859
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.38268348574638367,
+                  0.9238795042037964
+                ],
+                "scale": [
+                  0.014999999664723873,
+                  0.10000000149011612,
+                  0.014999999664723873
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_5_1/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_completion/repair_glint_5_1/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088991",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_5_1",
+              "name": "repair_glint_5_1",
+              "path": "Root/repair_fx_completion/repair_glint_5_1",
+              "protocolEntityId": "entity_114842297304088990",
+              "transform": {
+                "position": [
+                  -0.0530330091714859,
+                  0.019999999552965164,
+                  -0.0530330091714859
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.9238795042037964,
+                  0.3826834559440613
+                ],
+                "scale": [
+                  0.014999999664723873,
+                  0.10000000149011612,
+                  0.014999999664723873
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_6_0/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_completion/repair_glint_6_0/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088993",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_6_0",
+              "name": "repair_glint_6_0",
+              "path": "Root/repair_fx_completion/repair_glint_6_0",
+              "protocolEntityId": "entity_114842297304088992",
+              "transform": {
+                "position": [
+                  -1.3777276264402526e-17,
+                  0,
+                  -0.07500000298023224
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.38268348574638367,
+                  0.9238795042037964
+                ],
+                "scale": [
+                  0.014999999664723873,
+                  0.10000000149011612,
+                  0.014999999664723873
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_6_1/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_completion/repair_glint_6_1/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088995",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_6_1",
+              "name": "repair_glint_6_1",
+              "path": "Root/repair_fx_completion/repair_glint_6_1",
+              "protocolEntityId": "entity_114842297304088994",
+              "transform": {
+                "position": [
+                  -1.3777276264402526e-17,
+                  0,
+                  -0.07500000298023224
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.9238795042037964,
+                  0.3826834559440613
+                ],
+                "scale": [
+                  0.014999999664723873,
+                  0.10000000149011612,
+                  0.014999999664723873
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_7_0/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_completion/repair_glint_7_0/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088997",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_7_0",
+              "name": "repair_glint_7_0",
+              "path": "Root/repair_fx_completion/repair_glint_7_0",
+              "protocolEntityId": "entity_114842297304088996",
+              "transform": {
+                "position": [
+                  0.0530330091714859,
+                  0.009999999776482582,
+                  -0.0530330091714859
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.38268348574638367,
+                  0.9238795042037964
+                ],
+                "scale": [
+                  0.014999999664723873,
+                  0.10000000149011612,
+                  0.014999999664723873
+                ]
+              },
+              "type": "Entity"
+            },
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_7_1/DefaultMaterial",
+                  "name": "DefaultMaterial",
+                  "path": "Root/repair_fx_completion/repair_glint_7_1/DefaultMaterial",
+                  "protocolEntityId": "entity_114842297304088999",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/repair_fx_completion/repair_glint_7_1",
+              "name": "repair_glint_7_1",
+              "path": "Root/repair_fx_completion/repair_glint_7_1",
+              "protocolEntityId": "entity_114842297304088998",
+              "transform": {
+                "position": [
+                  0.0530330091714859,
+                  0.009999999776482582,
+                  -0.0530330091714859
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.9238795042037964,
+                  0.3826834559440613
+                ],
+                "scale": [
+                  0.014999999664723873,
+                  0.10000000149011612,
+                  0.014999999664723873
+                ]
+              },
+              "type": "Entity"
+            }
+          ],
+          "entityId": "scene:lamp:Root/repair_fx_completion",
+          "name": "repair_fx_completion",
+          "path": "Root/repair_fx_completion",
+          "protocolEntityId": "entity_114842297304088967",
+          "transform": {
+            "position": [
+              -0.0729999989271164,
+              1.3200000524520874,
+              -1.159999966621399
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "children": [
+            {
+              "active": true,
+              "children": [
+                {
+                  "active": true,
+                  "children": [
+                    {
+                      "active": true,
+                      "children": [],
+                      "entityId": "scene:lamp:Root/lamp_base/lamp_generated_body/Materials/tripo_material_ab637c3d_c7be_45c9_ab91_e7646cf002a2",
+                      "name": "tripo_material_ab637c3d_c7be_45c9_ab91_e7646cf002a2",
+                      "path": "Root/lamp_base/lamp_generated_body/Materials/tripo_material_ab637c3d_c7be_45c9_ab91_e7646cf002a2",
+                      "protocolEntityId": "entity_114842297304089003",
+                      "transform": {
+                        "position": [
+                          0,
+                          0,
+                          0
+                        ],
+                        "rotation": [
+                          0,
+                          0,
+                          0,
+                          1
+                        ],
+                        "scale": [
+                          1,
+                          1,
+                          1
+                        ]
+                      },
+                      "type": "Entity"
+                    }
+                  ],
+                  "entityId": "scene:lamp:Root/lamp_base/lamp_generated_body/Materials",
+                  "name": "Materials",
+                  "path": "Root/lamp_base/lamp_generated_body/Materials",
+                  "protocolEntityId": "entity_114842297304089002",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                },
+                {
+                  "active": true,
+                  "children": [],
+                  "entityId": "scene:lamp:Root/lamp_base/lamp_generated_body/tripo_mesh_ab637c3d_c7be_45c9_ab91_e7646cf002a2",
+                  "name": "tripo_mesh_ab637c3d_c7be_45c9_ab91_e7646cf002a2",
+                  "path": "Root/lamp_base/lamp_generated_body/tripo_mesh_ab637c3d_c7be_45c9_ab91_e7646cf002a2",
+                  "protocolEntityId": "entity_114842297304089004",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type": "Entity"
+                }
+              ],
+              "entityId": "scene:lamp:Root/lamp_base/lamp_generated_body",
+              "name": "lamp_generated_body",
+              "path": "Root/lamp_base/lamp_generated_body",
+              "protocolEntityId": "entity_114842297304089001",
+              "transform": {
+                "position": [
+                  0.05999999865889549,
+                  1.0549999475479126,
+                  -1.0850000381469727
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  0.4300000071525574,
+                  0.4300000071525574,
+                  0.4300000071525574
+                ]
+              },
+              "type": "Entity"
+            }
+          ],
+          "entityId": "scene:lamp:Root/lamp_base",
+          "name": "lamp_base",
+          "path": "Root/lamp_base",
+          "protocolEntityId": "entity_114842297304089000",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        }
+      ],
+      "id": "scene:lamp",
+      "name": "Lamp",
+      "rootCount": 8,
+      "sourcePath": "Sources/Scenes/Lamp.usda",
+      "warnings": [],
+      "runtimeSceneKey": "Scenes/Lamp"
+    }
+  ],
+  "schemaVersion": "0.1",
+  "scope": "bundle_scenes",
+  "source": "pack_editor_bundle",
+  "sourceTool": "export_bundle_scene_manifest",
+  "warnings": [],
+  "runtimeSceneRoot": "Sources"
+}

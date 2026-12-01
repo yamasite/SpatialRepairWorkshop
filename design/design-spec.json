@@ -1,0 +1,346 @@
+{
+  "app": {
+    "name": "空间整理工坊",
+    "workingTitle": "Spatial Repair Workshop",
+    "platform": "PICO Spatial Stage Mixed",
+    "package": "com.pico.spatial.repairworkshop"
+  },
+  "informationArchitecture": [
+    "维修订单",
+    "诊断与整理",
+    "安装与调频",
+    "测试反馈"
+  ],
+  "space": {
+    "container": "DefaultStage",
+    "mode": "Mixed",
+    "interactionZone": "near_body_tabletop",
+    "panel": {
+      "id": "repair-order-panel",
+      "placement": "user-front-left-above-workbench",
+      "role": "AttachmentPanel",
+      "widthDp": 640,
+      "placementMeters": [
+        -0.5,
+        1.35,
+        -0.95
+      ],
+      "layout": "single-order-panel-left-of-repair-object"
+    },
+    "workbench": {
+      "interactionBoundsMeters": {
+        "x": [
+          -0.55,
+          0.55
+        ],
+        "y": [
+          0.8,
+          1.2
+        ],
+        "z": [
+          -1.3,
+          -0.7
+        ]
+      },
+      "oneVisibleThemeAtATime": true
+    },
+    "spatialViewHostSizeMeters": [
+      1.8,
+      3.2
+    ],
+    "spatialViewHostRationale": "Includes the enlarged left-side order panel and foot-origin workbench for Accessibility projection."
+  },
+  "coreLoop": [
+    "diagnose",
+    "sort_part",
+    "install_part",
+    "tune_signal",
+    "test_radio"
+  ],
+  "states": [
+    {
+      "id": "diagnostic",
+      "label": "诊断故障",
+      "next": "parts_sorted"
+    },
+    {
+      "id": "parts_sorted",
+      "label": "整理零件",
+      "next": "part_installed"
+    },
+    {
+      "id": "part_installed",
+      "label": "安装完成",
+      "next": "tuning"
+    },
+    {
+      "id": "tuning",
+      "label": "调频校准",
+      "next": "tested"
+    },
+    {
+      "id": "tested",
+      "label": "维修完成",
+      "next": "diagnostic"
+    }
+  ],
+  "flows": [
+    {
+      "id": "diagnose-radio",
+      "from": "diagnostic",
+      "action": "press-test-button",
+      "to": "parts_sorted"
+    },
+    {
+      "id": "install-correct-part",
+      "from": "parts_sorted",
+      "action": "drag-correct-knob-to-slot",
+      "to": "tuning"
+    },
+    {
+      "id": "calibrate-signal",
+      "from": "tuning",
+      "action": "drag-knob-horizontally",
+      "to": "tuning"
+    },
+    {
+      "id": "test-repaired-radio",
+      "from": "tuning",
+      "action": "press-test-button-inside-target-band",
+      "to": "tested"
+    },
+    {
+      "id": "restart-order",
+      "from": "tested",
+      "action": "reset-order",
+      "to": "diagnostic"
+    }
+  ],
+  "mvp": {
+    "orders": 3,
+    "interactive3dObjects": 6,
+    "candidateParts": 3,
+    "targetFrequencyBand": [
+      45,
+      55
+    ],
+    "hudActions": [
+      "select-theme",
+      "diagnose",
+      "test",
+      "restart-current",
+      "next-theme"
+    ],
+    "persistence": "SharedPreferences phase, tuning value, target band and error count",
+    "sessionLengthMinutes": "3-6",
+    "spatialFeedback": [
+      "hover",
+      "drag",
+      "snap",
+      "signal-meter",
+      "success/failure-sound"
+    ],
+    "stabilityHoldMillis": 800
+  },
+  "releaseGoal": {
+    "minimumRepairThemes": 3,
+    "distribution": "PICO Vibe Lab",
+    "requiresVerifiedGameplay": true
+  },
+  "themes": [
+    {
+      "id": "radio",
+      "title": "调频复活",
+      "object": "旧收音机",
+      "part": "调频旋钮",
+      "calibration": "频道频率",
+      "targetBand": [
+        45,
+        55
+      ],
+      "result": "清晰广播与绿色信号灯"
+    },
+    {
+      "id": "lamp",
+      "title": "暖灯重亮",
+      "object": "桌面台灯",
+      "part": "灯座接点",
+      "calibration": "亮度电路",
+      "targetBand": [
+        65,
+        75
+      ],
+      "result": "灯罩亮起稳定暖光"
+    },
+    {
+      "id": "clock",
+      "title": "滴答归时",
+      "object": "机械钟",
+      "part": "时钟校时齿轮",
+      "calibration": "走时校准",
+      "targetBand": [
+        25,
+        35
+      ],
+      "result": "指针运转与规律滴答"
+    }
+  ],
+  "architecture": {
+    "themeCatalog": "RepairTheme definitions with stable IDs and authored assets",
+    "state": "Pure phase-gated reducer, per-theme progress and completion",
+    "interaction": "Shared controller functions for pointer and published accessibility actions",
+    "scene": "Theme-owned scene with explicit teardown",
+    "persistence": "Versioned snapshots keyed by stable theme IDs"
+  },
+  "accessibility": {
+    "owners": [
+      "correct-part",
+      "two-decoys",
+      "calibration-control",
+      "test-control",
+      "order-panel"
+    ],
+    "actions": "Current-step equivalents; reject illegal phases, wrong parts and failed calibration",
+    "noCompletionShortcut": true
+  },
+  "acceptance": [
+    "Three visually distinct repair objects and functional outcomes",
+    "Incorrect part, bad placement and off-target test never complete order",
+    "Install then calibrate then stable 800ms then test",
+    "Each theme can restart and restores after app relaunch",
+    "Accessibility project and runtime audits pass for reachable owner actions",
+    "Pointer interaction independently verified",
+    "Debug and release build, APK bundle packaging, crash checks",
+    "Headset comfort, audio and performance validation",
+    "VibeLab metadata, image dimensions, source repository and commit verified"
+  ],
+  "visualRevision": {
+    "date": "2026-12-01",
+    "intent": "Refine existing repair models and add local state-linked visual effects",
+    "layout": "Retain the existing panel and tabletop interaction layout",
+    "models": {
+      "radio": [
+        "speaker grille",
+        "frequency scale",
+        "brass edge trim",
+        "feet and antenna",
+        "pickup knob detail"
+      ],
+      "lamp": [
+        "shade/rim detail",
+        "hinge fasteners",
+        "base/switch detail",
+        "visible electrical contacts"
+      ],
+      "clock": [
+        "minute scale",
+        "case trim",
+        "mechanical detailing"
+      ],
+      "strategy": "Use generated complete body assets where accepted; retain independent repair parts, clock hands and authored effect nodes.",
+      "generationBudget": {
+        "perModelTargetPolycount": 18000,
+        "estimatedTotalCreditsIncludingReferences": 660
+      }
+    },
+    "effects": {
+      "halo": "local socket ring with subdued phase-based pulse",
+      "sparks": "short additive billboard emission at installation, invalid test and success; maximum 24 live particles",
+      "completion": "brief rising radial glints on new completion only",
+      "pause": "stop emission and hide effects outside foreground"
+    },
+    "verification": [
+      "authored scene save and package",
+      "bundle and runtime node checks",
+      "three-theme normal/error/restart regression",
+      "actual runtime visual inspection"
+    ],
+    "performance": "Bounded emitters and reused effects; no real-headset FPS claim"
+  },
+  "visualCleanup": {
+    "removed": "duplicate authored shells, five decorative status bars and floating status sphere",
+    "display": "thin translucent calibration scale with target band and current cursor",
+    "controls": "PBR mechanical controls and detailed candidate parts",
+    "workbench": "local walnut grain texture",
+    "preserved": "three-theme state machine, independent parts and texture bindings"
+  },
+  "panelRevision": {
+    "date": "2026-12-01",
+    "reason": "Remove repeated instructions and replace generic panel styling with a mechanical workshop console.",
+    "preserved": {
+      "widthDp": 640,
+      "placementMeters": [
+        -0.5,
+        1.35,
+        -0.95
+      ],
+      "attachmentId": "repair-order-panel",
+      "actions": [
+        "select-theme",
+        "diagnose",
+        "test",
+        "restart-current",
+        "next-theme"
+      ]
+    },
+    "style": {
+      "direction": "restoration workshop instrument console",
+      "surface": "dark blue charcoal brushed metal",
+      "trim": "muted brass",
+      "active": "amber",
+      "success": "mint",
+      "typography": "native PicoTheme roles",
+      "cornerRadiusDp": 20,
+      "palette": {
+        "surface": "#111C22",
+        "surfaceRaised": "#203039",
+        "brass": "#B9955B",
+        "amber": "#FFC477",
+        "mint": "#88DFC0",
+        "text": "#F3EDE2",
+        "muted": "#ABB8BB"
+      },
+      "colorSpace": "sRGB"
+    },
+    "regions": [
+      "workshop header with completion count",
+      "three existing theme commands with selected-state treatment",
+      "item identity and five-step repair rail",
+      "one live instruction or feedback message, with errors taking priority",
+      "tuning-only target meter and stable-hold progress",
+      "existing action row"
+    ],
+    "copyPolicy": "Render exactly one live message; do not show instruction alongside semantically equivalent feedback. Calibration target is shown in the meter only. Completed result is shown once.",
+    "clock": {
+      "goal": "Convincing antique mantel clock with curved continuous walnut shell, brass bezel, legible ivory dial and machined mechanical parts",
+      "preserve": [
+        "clock_case_back",
+        "clock_gear",
+        "clock_gear_slot",
+        "clock_hands",
+        "table grounding",
+        "independent calibration and test rules"
+      ],
+      "reject": "Geometry-block silhouette and duplicated baked-in interactive controls"
+    },
+    "validation": [
+      "build and bundle check",
+      "actual integrated panel and clock view",
+      "three-theme normal/error/reset/relaunch regression"
+    ],
+    "readabilityRevision": {
+      "userRequest": "Ensure the panel is not occluded and not too small",
+      "widthDp": 640,
+      "placementMeters": [
+        -0.5,
+        1.35,
+        -0.95
+      ],
+      "purpose": "Larger and closer, horizontally separated from all repair objects; fits the tabletop review view without a high header",
+      "validation": "Check all three themes, longest tuning text, completion state, and actual integrated views",
+      "instructionTypography": "PicoTheme.typography.bodyLargeMultiline",
+      "selectedTheme": "Explicit accent foreground while retaining disabled semantics for current theme",
+      "rejectedDuringReview": "Centered elevated panel header left the FOV when looking down at the workbench"
+    }
+  }
+}
