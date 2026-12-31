@@ -1,28 +1,28 @@
 app:
   id: "7713908825308413952"
   name: 空间整理工坊
-  slogan: 亲手修好收音机、台灯与机械钟
-  description: '把身前桌面变成微型修理铺。挑选零件、对齐安装、旋转校准，再亲手测试修复结果。
+  slogan: 岚姐的收音机又坏了，这回哪里出了毛病？
+  description: |-
+    鱼市要开摊了，岚姐把旋钮拧回那道褪色的红线，报潮员的声音还是糊成一片。第二次送修时，她得用手按着后盖听广播，一腾出手去给鱼过秤，收音机就突然安静下来。接过机器，听一听，再看看电源灯。
 
-    三个维修主题分别围绕收音机调频、台灯电路和机械钟走时展开。每个主题有独立进度与故障反馈，可随时重新开始。
+    下一件活儿是钓鱼人的卷线器。空转看起来正常，给鱼线加上拉力才能看出哪里打滑。你的维修台就在眼前的真实房间里，在桌边就能查故障、装零件、动手复测。
 
-    支持空间交互与当前步骤的无障碍操作，不需要走动，不需要联网账号。
-
-    '
+    五张委托还包括修台灯和校机械钟。每单独立保存进度，支持手柄、手势和分步无障碍操作。
   tags:
     - vibelab_server_vibe_app_tag_casual_puzzle
   category: game
   icon: assets/icon.jpg
-  landscape: assets/landscape.png
+  landscape: assets/landscape.jpg
   detail_images:
-    - assets/detail-radio.png
-    - assets/detail-lamp.png
-    - assets/detail-clock.png
-    - assets/detail-installation.png
+    - assets/detail-radio.jpg
+    - assets/detail-contact.jpg
+    - assets/detail-reel.jpg
+    - assets/detail-lamp.jpg
+    - assets/detail-clock.jpg
   videos: []
 version:
-  name: V1.0.0
-  notes: 三个维修主题与细致物品模型；分步骤维修、稳定校准与测试、独立进度恢复。新增三层空间图标、原创收音机音乐和柔和机械音效，并改善订单面板的阅读与摆放。
+  name: V1.1.0
+  notes: 鱼市开摊前，接下岚姐的收音机委托。新增第二种收音机故障和卷线器带载复测，连同台灯和机械钟共五张订单。在真实房间里观察故障，动手修理，再亲自验收。
 build:
   repo_url: https://github.com/yamasite/SpatialRepairWorkshop
   repo_visibility: public

@@ -13,3 +13,7 @@ The six repair sound clips are PCM files in `app/src/main/res/raw`; see `design/
 The unused `box.usdz` template is excluded from the release inputs; a preserved copy is local verification evidence.
 Publication media paths are listed in `vibelab.yaml` and are uploaded separately from the source repository.
 Original tool receipts remain local evidence; they are not required for Gradle builds.
+
+## Harbor workbench
+
+The customer is adapted from the original DockStore fishmonger. The portable Blender source is in `editor/Sources/Characters`, with the export steps in `tools/author_harbor_customer.py`. The rod reel, load gauge, crank, spring and mounting parts use meshes authored by `tools/author_harbor_tools.py`. The assembled exhibits reuse the walnut bench.

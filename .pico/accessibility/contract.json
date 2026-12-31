@@ -8,8 +8,8 @@
       "kind": "attachment",
       "source": {
         "file": "app/src/main/java/com/example/spatialrepairworkshop/content/HomeStage.kt",
-        "line": 136,
-        "endLine": 136,
+        "line": 155,
+        "endLine": 155,
         "symbol": "RepairStageContent"
       },
       "semanticId": "repair.order_panel",
@@ -30,7 +30,7 @@
     },
     {
       "contractId": "entity:8942c5e3794b9535",
-      "semanticAnchor": "8942c5e3794b9535",
+      "semanticAnchor": "e2d0b273844679c6",
       "kind": "entity",
       "source": {
         "file": "app/src/main/java/com/example/spatialrepairworkshop/content/RepairAccessibility.kt",
@@ -39,7 +39,6 @@
         "symbol": "publishRepairAccessibility"
       },
       "semanticId": "repair.part.correct",
-      "label": "正确维修零件",
       "runtimeSelector": {
         "semanticId": "repair.part.correct"
       },
@@ -59,7 +58,7 @@
     },
     {
       "contractId": "entity:20fe4c43df0650e2",
-      "semanticAnchor": "20fe4c43df0650e2",
+      "semanticAnchor": "fd5b7b87f3d731d7",
       "kind": "entity",
       "source": {
         "file": "app/src/main/java/com/example/spatialrepairworkshop/content/RepairAccessibility.kt",
@@ -68,7 +67,6 @@
         "symbol": "publishRepairAccessibility"
       },
       "semanticId": "repair.part.wrong_a",
-      "label": "候选零件一",
       "runtimeSelector": {
         "semanticId": "repair.part.wrong_a"
       },
@@ -88,7 +86,7 @@
     },
     {
       "contractId": "entity:435977f8ff941945",
-      "semanticAnchor": "435977f8ff941945",
+      "semanticAnchor": "8e1eda923dbe2e7c",
       "kind": "entity",
       "source": {
         "file": "app/src/main/java/com/example/spatialrepairworkshop/content/RepairAccessibility.kt",
@@ -97,7 +95,6 @@
         "symbol": "publishRepairAccessibility"
       },
       "semanticId": "repair.part.wrong_b",
-      "label": "候选零件二",
       "runtimeSelector": {
         "semanticId": "repair.part.wrong_b"
       },
@@ -278,6 +275,114 @@
         "ownerExpression": "item",
         "sdkComponentDeclaration": true,
         "sdkActionRegistration": true
+      }
+    },
+    {
+      "contractId": "entity:781ac69e2675eeb3",
+      "semanticAnchor": "781ac69e2675eeb3",
+      "kind": "entity",
+      "source": {
+        "file": "app/src/main/java/com/example/spatialrepairworkshop/content/RepairAccessibility.kt",
+        "line": 90,
+        "endLine": 92,
+        "symbol": "publishProbeAccessibility"
+      },
+      "semanticId": "repair.probe.cover",
+      "runtimeSelector": {
+        "semanticId": "repair.probe.cover"
+      },
+      "stateSources": [
+        "value"
+      ],
+      "actions": [],
+      "binding": {
+        "kind": "spatial",
+        "ownerExpression": "entity",
+        "sdkComponentDeclaration": true,
+        "sdkActionRegistration": true,
+        "dynamicActions": true,
+        "dynamicActionsDigest": "9fdfa6aa8ce2e71db8c5c7ffdf0551b983710cf4007fb7df5febce40611fabce"
+      }
+    },
+    {
+      "contractId": "entity:42c1b1368b8dd3bd",
+      "semanticAnchor": "42c1b1368b8dd3bd",
+      "kind": "entity",
+      "source": {
+        "file": "app/src/main/java/com/example/spatialrepairworkshop/content/RepairAccessibility.kt",
+        "line": 93,
+        "endLine": 95,
+        "symbol": "publishProbeAccessibility"
+      },
+      "semanticId": "repair.probe.dial",
+      "runtimeSelector": {
+        "semanticId": "repair.probe.dial"
+      },
+      "stateSources": [
+        "value"
+      ],
+      "actions": [],
+      "binding": {
+        "kind": "spatial",
+        "ownerExpression": "entity",
+        "sdkComponentDeclaration": true,
+        "sdkActionRegistration": true,
+        "dynamicActions": true,
+        "dynamicActionsDigest": "33e3d9925881fa7a777af4986ad042253bfc6c179d7d56692222bc2033ca0ee2"
+      }
+    },
+    {
+      "contractId": "entity:aad4afc94175c8a4",
+      "semanticAnchor": "aad4afc94175c8a4",
+      "kind": "entity",
+      "source": {
+        "file": "app/src/main/java/com/example/spatialrepairworkshop/content/RepairAccessibility.kt",
+        "line": 96,
+        "endLine": 98,
+        "symbol": "publishProbeAccessibility"
+      },
+      "semanticId": "repair.probe.handle",
+      "runtimeSelector": {
+        "semanticId": "repair.probe.handle"
+      },
+      "stateSources": [
+        "value"
+      ],
+      "actions": [],
+      "binding": {
+        "kind": "spatial",
+        "ownerExpression": "entity",
+        "sdkComponentDeclaration": true,
+        "sdkActionRegistration": true,
+        "dynamicActions": true,
+        "dynamicActionsDigest": "29fac22d33da72224bf0cb6436de0bbda9e2cd3e9a80786013cb1f442f996e06"
+      }
+    },
+    {
+      "contractId": "entity:aa967ee5f216a131",
+      "semanticAnchor": "aa967ee5f216a131",
+      "kind": "entity",
+      "source": {
+        "file": "app/src/main/java/com/example/spatialrepairworkshop/content/RepairAccessibility.kt",
+        "line": 99,
+        "endLine": 102,
+        "symbol": "publishProbeAccessibility"
+      },
+      "semanticId": "repair.probe.load",
+      "runtimeSelector": {
+        "semanticId": "repair.probe.load"
+      },
+      "stateSources": [
+        "value"
+      ],
+      "actions": [],
+      "binding": {
+        "kind": "spatial",
+        "ownerExpression": "entity",
+        "sdkComponentDeclaration": true,
+        "sdkActionRegistration": true,
+        "dynamicActions": true,
+        "dynamicActionsDigest": "ece71b0f3910f1af29371ba2e41ba8e75b5f2e0ce8f7ad2464cd8421ef2fca6e"
       }
     }
   ],

@@ -27,9 +27,9 @@ internal fun publishRepairAccessibility(
     preview: Entity,
     item: Entity,
 ) {
-    correct.components.set(AccessibilityComponent(label = "正确维修零件", value = "等待维修").apply { isAccessibilityElement = true })
-    wrongA.components.set(AccessibilityComponent(label = "候选零件一", value = "等待维修").apply { isAccessibilityElement = true })
-    wrongB.components.set(AccessibilityComponent(label = "候选零件二", value = "等待维修").apply { isAccessibilityElement = true })
+    correct.components.set(AccessibilityComponent(label = controller.theme.partLabel, value = "等待维修").apply { isAccessibilityElement = true })
+    wrongA.components.set(AccessibilityComponent(label = controller.theme.wrongPartLabels[0], value = "等待维修").apply { isAccessibilityElement = true })
+    wrongB.components.set(AccessibilityComponent(label = controller.theme.wrongPartLabels[1], value = "等待维修").apply { isAccessibilityElement = true })
     slot.components.set(AccessibilityComponent(label = "维修插槽", value = "等待维修").apply { isAccessibilityElement = true })
     testControl.components.set(AccessibilityComponent(label = "诊断与测试按钮", value = "等待维修").apply { isAccessibilityElement = true })
     calibrationControl.components.set(AccessibilityComponent(label = "校准控件", value = "等待维修").apply { isAccessibilityElement = true })
@@ -79,6 +79,29 @@ internal fun publishRepairAccessibility(
         content.setAccessibilityActions(entity = preview, semanticId = "repair.snap_preview") { }
         content.setAccessibilityActions(entity = item, semanticId = "repair.item") { }
     
+}
+
+internal fun publishProbeAccessibility(content: SpatialViewContent, controller: RepairController, scene: RepairScene) {
+    val progress = controller.progress
+    scene.probeTargets.forEach { (probe, entity) ->
+        entity.components.set(AccessibilityComponent(label = probe.label,
+            value = if (probe in progress.observedProbes) "已检查" else "待检查").apply { isAccessibilityElement = true })
+        when (probe) {
+            RepairProbe.PressCover -> content.setAccessibilityActions(entity = entity, semanticId = "repair.probe.cover") {
+                if (progress.phase == RepairPhase.Diagnostic) onClick(label = "压住后盖") { controller.probe(probe) }
+            }
+            RepairProbe.SweepDial -> content.setAccessibilityActions(entity = entity, semanticId = "repair.probe.dial") {
+                if (progress.phase == RepairPhase.Diagnostic) onClick(label = "转动调谐钮") { controller.probe(probe) }
+            }
+            RepairProbe.FreeSpin -> content.setAccessibilityActions(entity = entity, semanticId = "repair.probe.handle") {
+                if (progress.phase == RepairPhase.Diagnostic) onClick(label = "空摇手柄") { controller.probe(probe) }
+            }
+            RepairProbe.PullLine -> content.setAccessibilityActions(entity = entity, semanticId = "repair.probe.load") {
+                if (progress.phase == RepairPhase.Diagnostic || progress.phase == RepairPhase.Tuning)
+                    onClick(label = "挂载拉线") { controller.probe(probe) }
+            }
+        }
+    }
 }
 
 internal fun repairInteraction(entity: Entity, shape: ShapeResource, physics: PhysicsMaterialResource) {

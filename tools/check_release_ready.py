@@ -15,6 +15,15 @@ import yaml
 from PIL import Image
 
 
+HARBOR_ORDERS = {'radio', 'radio_contact', 'reel', 'lamp', 'clock'}
+HARBOR_MODELS = (
+    'lan-customer.glb', 'harbor/radio_contact_spring.glb',
+    'harbor/reel_chassis.glb', 'harbor/reel_crank.glb', 'harbor/reel_drag_washer.glb',
+    'harbor/reel_load_gauge.glb', 'harbor/reel_load_needle.glb',
+    'harbor/reel_piston.glb', 'harbor/reel_spool.glb',
+)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--project', type=Path, default=Path(__file__).resolve().parents[1])
@@ -40,8 +49,13 @@ def main():
     check('version.release_format', re.fullmatch(r'V\d+\.\d+\.\d+', str(version.get('name', ''))), version.get('name'))
     module_build = (root / 'app/build.gradle.kts').read_text()
     apk_version = re.search(r'versionName\s*=\s*"([^"]+)"', module_build)
+    code = re.search(r'versionCode\s*=\s*(\d+)', module_build)
     check('version.matches_application', apk_version is not None and apk_version.group(1) == str(version.get('name', '')),
           apk_version.group(1) if apk_version else 'Application version unresolved')
+    check('version.code', code and int(code.group(1)) > 0, code.group(1) if code else 'Missing version code')
+    spec = json.loads((root / 'design/design-spec.json').read_text())
+    orders = spec.get('harborChapter', {}).get('orders', [])
+    check('orders.chapter', len(orders) == len(HARBOR_ORDERS) and set(orders) == HARBOR_ORDERS, orders)
     repo = str(build.get('repo_url', ''))
     check('github.repository', re.fullmatch(r'https://github\.com/[^/]+/[^/]+(?:\.git)?', repo), repo or 'Missing actual GitHub repository')
     check('github.visibility', build.get('repo_visibility') in ('private', 'public'), build.get('repo_visibility'))
@@ -54,12 +68,12 @@ def main():
     remote_verified = False
     if re.fullmatch(r'https://github\.com/[^/]+/[^/]+(?:\.git)?', repo):
         try:
-            remote = subprocess.run(['git', 'ls-remote', repo], cwd=root, text=True,
+            remote = subprocess.run(['git', 'ls-remote', '--exit-code', repo, 'refs/heads/main'], cwd=root, text=True,
                                     capture_output=True, timeout=30)
-            remote_verified = remote.returncode == 0 and any(line.split()[0] == sha for line in remote.stdout.splitlines() if line.split())
+            remote_verified = remote.returncode == 0 and remote.stdout.split() == [sha, 'refs/heads/main']
         except subprocess.TimeoutExpired:
             pass
-    check('github.remote_commit_verified', remote_verified, 'Final local SHA must match a published GitHub ref')
+    check('github.remote_commit_verified', remote_verified, 'Final local SHA must match the published main branch')
 
     for path, size, max_bytes in [(app.get('icon'), (1024, 1024), 4_000_000), (app.get('landscape'), (2560, 1440), 5_000_000)]:
         validate_image(root, path, size, max_bytes, check)
@@ -83,23 +97,41 @@ def main():
     check('build.public_sdk', sdk is not None and sdk.group(1) == '6.2.8', sdk.group(1) if sdk else 'Missing BOM; public availability must be checked separately')
     for relative in ('gradlew', 'gradle/wrapper/gradle-wrapper.jar', 'gradle/wrapper/gradle-wrapper.properties'):
         check('wrapper.' + relative, (root / relative).is_file(), relative)
-    for clip in ('radio_noise', 'radio_clear', 'lamp_hum', 'lamp_ready', 'clock_slow', 'clock_ready',
-                 'repair_success', 'repair_failure'):
-        path = root / 'app/src/main/res/raw' / (clip + '.wav')
+    raw_audio = root / 'app/src/main/res/raw'
+    audio_paths = []
+    for clip in ('radio_noise', 'radio_clear', 'radio_sweep', 'radio_break', 'radio_lock',
+                 'reel_free', 'reel_slip', 'reel_hold', 'lamp_hum', 'lamp_ready',
+                 'clock_slow', 'clock_ready', 'repair_success', 'repair_failure', 'switch_click'):
+        path = raw_audio / (clip + '.wav')
+        audio_paths.append(path)
         try:
             with wave.open(str(path)) as audio:
                 valid = audio.getnchannels() in (1, 2) and audio.getsampwidth() == 2 and audio.getnframes() > 0
             check('audio.' + clip, valid, 'Decodable PCM, audibility still requires runtime verification')
         except (OSError, wave.Error) as error:
             check('audio.' + clip, False, str(error))
-    bundles = list((root / 'app/src/main/assets').glob('*.bundle'))
+    bulletin = raw_audio / 'harbor_bulletin.m4a'
+    audio_paths.append(bulletin)
+    try:
+        probe = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries',
+                                'stream=codec_name,channels,duration', '-of', 'json', str(bulletin)],
+                               capture_output=True, text=True, timeout=15, check=True)
+        track = json.loads(probe.stdout)['streams'][0]
+        check('audio.harbor_bulletin', track.get('codec_name') == 'aac' and track.get('channels') == 1 and float(track.get('duration', 0)) > 0, track)
+    except (OSError, ValueError, KeyError, IndexError, subprocess.SubprocessError):
+        check('audio.harbor_bulletin', False, 'ffprobe must decode the mono AAC harbor broadcast')
+    asset_root = root / 'app/src/main/assets'
+    for name in HARBOR_MODELS:
+        model = asset_root / name
+        check('assets.model.' + name, model.is_file() and model.stat().st_size > 0, name)
+    bundles = list(asset_root.glob('*.bundle'))
     check('assets.bundle_count', bool(bundles), len(bundles))
     for path in bundles:
         manifest = path.with_suffix('.scenes.json')
         check('assets.manifest.' + path.name, manifest.is_file(), str(manifest))
     if args.apk:
         apk = args.apk if args.apk.is_absolute() else root / args.apk
-        inspect_manifest(apk, args.apkanalyzer, version, build, check)
+        inspect_manifest(apk, args.apkanalyzer, version, code.group(1) if code else '', build, check)
         try:
             with zipfile.ZipFile(apk) as archive:
                 entries = [e for e in archive.infolist() if e.filename.endswith('.bundle')]
@@ -108,10 +140,21 @@ def main():
                 for path in bundles:
                     check('apk.bundle_hash.' + path.name, hashlib.sha256(archive.read('assets/' + path.name)).digest() == hashlib.sha256(path.read_bytes()).digest(), 'Packaged bundle matches the source')
                     check('apk.manifest.' + path.name, 'assets/' + path.with_suffix('.scenes.json').name in archive.namelist(), 'Scene manifest is packaged')
+                for name in HARBOR_MODELS:
+                    entry = 'assets/' + name
+                    source = asset_root / name
+                    matches = entry in archive.namelist() and source.is_file() and archive.read(entry) == source.read_bytes()
+                    check('apk.model.' + name, matches, 'Packaged model matches authored GLB')
+                # AAPT2 can shorten res/raw paths in the release package. Compare the payloads.
+                audio_hashes = {hashlib.sha256(archive.read(entry)).digest() for entry in archive.namelist()
+                                if entry.startswith('res/') and entry.endswith(('.wav', '.m4a'))}
+                for path in audio_paths:
+                    matches = path.is_file() and hashlib.sha256(path.read_bytes()).digest() in audio_hashes
+                    check('apk.audio.' + path.name, matches, 'Packaged audio matches source bytes')
         except (OSError, zipfile.BadZipFile, KeyError) as error:
             check('apk.readable', False, str(error))
     report = {'scope': 'local-release-inputs-only', 'passed': all(c['passed'] for c in checks), 'checks': checks,
-              'notCovered': ['three-theme runtime gameplay', 'pointer input', 'headset comfort/audio/FPS', 'cloud build', 'review approval']}
+              'notCovered': ['five-order runtime gameplay', 'pointer input', 'headset comfort/audio/FPS', 'cloud build', 'review approval']}
     payload = json.dumps(report, ensure_ascii=False, indent=2)
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -120,7 +163,7 @@ def main():
     return 0 if report['passed'] else 1
 
 
-def inspect_manifest(apk, analyzer, version, build, check):
+def inspect_manifest(apk, analyzer, version, version_code, build, check):
     if not analyzer:
         check('apk.manifest_inspection', False, 'Provide --apkanalyzer from the selected Android SDK')
         return
@@ -138,6 +181,10 @@ def inspect_manifest(apk, analyzer, version, build, check):
         check('apk.package', manifest.get('package') == 'com.pico.spatial.repairworkshop', manifest.get('package'))
         actual_version = manifest.get(android + 'versionName')
         check('apk.version', actual_version == str(version.get('name')), actual_version)
+        check('apk.version_code', manifest.get(android + 'versionCode') == version_code,
+              manifest.get(android + 'versionCode'))
+        check('apk.release_flags', all(application.get(android + flag, 'false') == 'false' for flag in ('debuggable', 'testOnly')),
+              'Release APK must have debugging and test-only flags disabled')
         metadata = {e.get(android + 'name'): e.get(android + 'value') for e in application.findall('meta-data')}
         mapping = {'handtracking': ('1', 'hand_tracking'), 'pico.swift.feature': ('1', 'body_tracking'),
                    'picovr.software.eye_tracking': ('true', 'eye_tracking'),
@@ -161,13 +208,14 @@ def inspect_manifest(apk, analyzer, version, build, check):
 def validate_image(root, relative, dimensions, max_bytes, check):
     try:
         if not relative or str(relative).startswith('uri:'):
-            check('image.' + str(relative), False, 'Local original image required for first release')
+            check('image.' + str(relative), False, 'Expected a locally prepared image for this candidate')
             return
         path = root / relative
         with Image.open(path) as image:
             image.load()
-            valid = image.size == dimensions and path.stat().st_size <= max_bytes
-            detail = {'dimensions': image.size, 'bytes': path.stat().st_size}
+            extension_formats = {'.jpg': 'JPEG', '.jpeg': 'JPEG', '.png': 'PNG'}
+            valid = image.size == dimensions and path.stat().st_size <= max_bytes and image.format == extension_formats.get(path.suffix.lower())
+            detail = {'dimensions': image.size, 'bytes': path.stat().st_size, 'format': image.format}
         check('image.' + relative, valid, detail)
     except (OSError, ValueError) as error:
         check('image.' + str(relative), False, str(error))

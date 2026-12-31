@@ -22,7 +22,7 @@
       "widthDp": 640,
       "placementMeters": [
         -0.5,
-        1.35,
+        1.32,
         -0.95
       ],
       "layout": "single-order-panel-left-of-repair-object"
@@ -271,7 +271,7 @@
       "widthDp": 640,
       "placementMeters": [
         -0.5,
-        1.35,
+        1.32,
         -0.95
       ],
       "attachmentId": "repair-order-panel",
@@ -333,7 +333,7 @@
       "widthDp": 640,
       "placementMeters": [
         -0.5,
-        1.35,
+        1.32,
         -0.95
       ],
       "purpose": "Larger and closer, horizontally separated from all repair objects; fits the tabletop review view without a high header",
@@ -342,5 +342,23 @@
       "selectedTheme": "Explicit accent foreground while retaining disabled semantics for current theme",
       "rejectedDuringReview": "Centered elevated panel header left the FOV when looking down at the workbench"
     }
+  },
+  "harborChapter": {
+    "format": "真实房间可见的 Mixed Stage，玩家身前保持近桌工作区，港口物件逐单出现。",
+    "orders": [
+      "radio",
+      "radio_contact",
+      "lamp",
+      "clock",
+      "reel"
+    ],
+    "counter": [
+      "保留五个可直接选择的工单入口与单一操作面板。",
+      "检查时显示委托人的一句原话与两个可重复的实物检查；听觉反馈同时有文字等价提示。",
+      "送修、诊断、选件、安装、校准和带负载验收共用业务状态。",
+      "校准指针与误差带反馈即时，稳定时间以仪表显示。"
+    ],
+    "props": "借用码头原作的鱼市女老板，在工作台右后侧出场；收音机后盖和调谐处可检查。卷线器含摇臂、泄力垫片和带拉力表的桌夹。保持房间背景可见。",
+    "delivery": "交单时显示物主用回物品后发生的变化，修好记录按稳定工单 ID 保留；重修保留首次交付记录。"
   }
 }

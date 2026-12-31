@@ -1,5 +1,10 @@
 package com.example.spatialrepairworkshop.content
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -41,7 +46,8 @@ private object WorkshopInk {
 }
 
 @Composable
-internal fun RepairOrderPanel(controller: RepairController, sceneReady: Boolean) {
+internal fun RepairOrderPanel(controller: RepairController, scene: RepairScene?) {
+    val sceneReady = scene != null
     val progress = controller.progress
     val theme = controller.theme
     val accent = if (progress.isComplete) WorkshopInk.mint else WorkshopInk.amber
@@ -73,8 +79,8 @@ internal fun RepairOrderPanel(controller: RepairController, sceneReady: Boolean)
                 }
             }
             .border(1.dp, WorkshopInk.brass.copy(alpha = 0.65f), RoundedCornerShape(20.dp))
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically) {
@@ -110,7 +116,12 @@ internal fun RepairOrderPanel(controller: RepairController, sceneReady: Boolean)
                 }
             }
         }
-        Text(theme.itemLabel, color = WorkshopInk.text, style = PicoTheme.typography.titleMedium)
+        if (progress.isComplete) DeliveryReceipt(controller)
+        else Text(when (progress.phase) {
+            RepairPhase.Diagnostic -> complaint(theme.id)
+            else -> theme.itemLabel
+        }, color = WorkshopInk.text,
+            style = PicoTheme.typography.bodyMedium)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf("检查", "选件", "安装", "校准", "完成").forEachIndexed { index, label ->
                 val reached = index <= progress.phase.ordinal
@@ -127,26 +138,87 @@ internal fun RepairOrderPanel(controller: RepairController, sceneReady: Boolean)
             modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
             style = PicoTheme.typography.bodyLargeMultiline)
         if (progress.phase == RepairPhase.Tuning) CalibrationMeter(theme, progress)
-        if (progress.isComplete && progress.errorCount > 0) {
-            Text("本次调整 ${progress.errorCount} 次", color = WorkshopInk.muted, style = PicoTheme.typography.bodySmall)
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { controller.test() },
-                enabled = sceneReady && progress.phase in listOf(RepairPhase.Diagnostic, RepairPhase.Tuning),
-                shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = WorkshopInk.surface),
-                modifier = Modifier.weight(1f)) {
-                Text(if (progress.phase == RepairPhase.Diagnostic) "诊断故障" else theme.testLabel)
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            when (progress.phase) {
+                RepairPhase.Diagnostic -> {
+                    theme.probes.forEach { probe ->
+                        val examined = probe in progress.observedProbes
+                        WorkshopAction(probe.label, sceneReady, marked = examined) { controller.probe(probe) }
+                    }
+                    WorkshopAction("诊断故障", sceneReady) { controller.test() }
+                }
+                RepairPhase.PartsSorted -> {
+                    val parts = listOf(theme.partLabel) + theme.wrongPartLabels
+                    parts.withIndex().sortedBy { it.value }.forEach { part ->
+                        WorkshopAction(part.value, sceneReady) { controller.pick(part.index) }
+                    }
+                }
+                RepairPhase.PartInstalled -> WorkshopAction("对齐装入", sceneReady) { scene?.installCurrent() }
+                RepairPhase.Tuning -> {
+                    WorkshopAction("微调 −", sceneReady) { controller.adjust(progress.tuningValue - 5f) }
+                    WorkshopAction("微调 +", sceneReady) { controller.adjust(progress.tuningValue + 5f) }
+                    if (theme.id == "reel") WorkshopAction(RepairProbe.PullLine.label, sceneReady) {
+                        controller.probe(RepairProbe.PullLine)
+                    } else WorkshopAction(theme.testLabel, sceneReady) { controller.test() }
+                }
+                RepairPhase.Tested -> {
+                    WorkshopAction("下一件", sceneReady) { controller.next() }
+                    WorkshopAction("重新开始", sceneReady) { controller.restart() }
+                }
             }
-            Button(onClick = { controller.restart() }, enabled = sceneReady,
-                shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = WorkshopInk.raised, contentColor = WorkshopInk.text),
-                modifier = Modifier.weight(1f)) { Text("重新开始") }
-            if (progress.isComplete) Button(onClick = { controller.next() },
-                shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = WorkshopInk.raised, contentColor = WorkshopInk.mint),
-                modifier = Modifier.weight(1f)) { Text("下一件") }
         }
+        if (progress.phase != RepairPhase.Tested && progress.phase != RepairPhase.Diagnostic)
+            WorkshopAction("重新开始", sceneReady) { controller.restart() }
+    }
+}
+
+@Composable
+private fun DeliveryReceipt(controller: RepairController) {
+    val stamp = remember(controller.theme.id) { Animatable(0f) }
+    LaunchedEffect(stamp) { stamp.animateTo(1f, tween(420)) }
+    Row(Modifier.fillMaxWidth().background(WorkshopInk.surface, RoundedCornerShape(8.dp)).padding(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Canvas(Modifier.size(44.dp)) {
+            val opacity = stamp.value
+            val ink = WorkshopInk.mint.copy(alpha = opacity)
+            val radius = size.minDimension * (.50f - .09f * opacity)
+            drawCircle(ink, radius, style = Stroke(1.5.dp.toPx()))
+            drawCircle(ink.copy(alpha = opacity * .55f), radius * .83f, style = Stroke(.75.dp.toPx()))
+            val middle = center + Offset(-radius*.12f,radius*.25f)
+            drawLine(ink, center + Offset(-radius*.48f,-radius*.03f), middle, 2.dp.toPx())
+            drawLine(ink, middle, center + Offset(radius*.50f,-radius*.35f), 2.dp.toPx())
+        }
+        Column {
+            val complete = controller.workshop.completedCount()
+            Text(if (complete == RepairThemes.all.size) "工单簿 · 全部交付" else "工单簿 · 已交付 $complete 件",
+                color = WorkshopInk.mint, style = PicoTheme.typography.bodyMedium)
+            Text(handover(controller.theme.id), color = WorkshopInk.text, style = PicoTheme.typography.bodySmall)
+        }
+    }
+}
+
+private fun complaint(id: String) = when (id) {
+    "radio_contact" -> "岚姐 · 「手一松，报潮就听不见了。我还得腾手称鱼呢。」"
+    "radio" -> "鱼市早班 · 「我在调台钮上留了红线。转回那里，也只剩沙沙声。」"
+    "reel" -> "岚姐 · 「空摇顺得很，鱼一拽，线轮就兜不住了。」"
+    "lamp" -> "夜班摊主 · 「数零钱的时候，灯总闪。昨晚又找错了一块钱。」"
+    else -> "开市人 · 「每天照这钟起摊，今天却是隔壁先开了门。」"
+}
+
+private fun handover(id: String) = when (id) {
+    "radio_contact" -> "岚姐松开后盖。收音机还响着，她终于能用两只手称鱼了。"
+    "radio" -> "红线重新对上早班频道。隔壁摊主探过头来，也想听听潮讯。"
+    "reel" -> "一松一紧，线轮都接住了。岚姐收回试线，把竿放回明早出船的筐里。"
+    "lamp" -> "暖灯稳稳亮着。摊主把两枚硬币放在灯下，这回看清了。"
+    else -> "分针过了刻线，滴答声稳了下来。摊主照着它写下明早的开市时间。"
+}
+
+@Composable
+private fun WorkshopAction(label: String, enabled: Boolean, marked: Boolean = false, click: () -> Unit) {
+    Button(onClick = click, enabled = enabled, shape = RoundedCornerShape(10.dp),
+        colors = ButtonDefaults.buttonColors(containerColor = WorkshopInk.raised,
+            contentColor = if (marked) WorkshopInk.mint else WorkshopInk.text)) {
+        Text(label)
     }
 }
 

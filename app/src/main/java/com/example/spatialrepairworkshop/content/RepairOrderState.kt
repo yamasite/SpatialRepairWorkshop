@@ -47,6 +47,7 @@ data class RepairOrderProgress(
     val requiredStableMillis: Long = 0L,
     /** Run-local observation; never restored from disk or carried across theme switches. */
     val stableTuningMillis: Long = 0L,
+    val observedProbes: Set<RepairProbe> = emptySet(),
 ) {
     val isComplete: Boolean get() = phase == RepairPhase.Tested
 
@@ -80,6 +81,7 @@ data class RepairOrderProgress(
 sealed interface RepairAction {
     /** Complete the diagnostic step. Legal from [RepairPhase.Diagnostic]. */
     data object CompleteDiagnosis : RepairAction
+    data class Probe(val probe: RepairProbe) : RepairAction
 
     /** Confirm correct parts are sorted/picked. Legal from [RepairPhase.PartsSorted]. */
     data object SortParts : RepairAction
@@ -137,6 +139,7 @@ fun reduceRepairOrder(
     action: RepairAction,
     orderCount: Int,
     newTargetBand: ClosedFloatingPointRange<Float>? = null,
+    theme: RepairTheme? = null,
 ): RepairOrderProgress {
     require(orderCount > 0) { "orderCount must be positive" }
     return when (action) {
@@ -182,8 +185,18 @@ fun reduceRepairOrder(
                 progress.copy(stableTuningMillis = stable + action.elapsedMillis.coerceAtMost(required - stable))
             } else progress
 
+        is RepairAction.Probe -> when {
+            theme == null || action.probe !in theme.observations -> progress
+            progress.phase == RepairPhase.Diagnostic ->
+                progress.copy(observedProbes = progress.observedProbes + action.probe)
+            progress.phase == RepairPhase.Tuning && action.probe == theme.acceptanceProbe ->
+                progress.testCalibration()
+            else -> progress
+        }
+
         RepairAction.CompleteDiagnosis ->
-            if (progress.phase == RepairPhase.Diagnostic) {
+            if (progress.phase == RepairPhase.Diagnostic &&
+                progress.observedProbes.containsAll(theme?.probes.orEmpty())) {
                 progress.copy(phase = RepairPhase.PartsSorted)
             } else {
                 progress
@@ -211,17 +224,14 @@ fun reduceRepairOrder(
             }
 
         RepairAction.Test ->
-            if (progress.phase != RepairPhase.Tuning) {
-                // Testing is only valid while tuning is open; any other phase: ignore.
-                progress
-            } else if (progress.isCalibrationStable) {
-                progress.copy(phase = RepairPhase.Tested)
-            } else {
-                // Wrong frequency — bump error count but do NOT complete the order.
-                progress.copy(errorCount = if (progress.errorCount == Int.MAX_VALUE) Int.MAX_VALUE else progress.errorCount + 1)
-            }
+            if (progress.phase == RepairPhase.Tuning && theme?.acceptanceProbe == null)
+                progress.testCalibration() else progress
     }
 }
+
+private fun RepairOrderProgress.testCalibration(): RepairOrderProgress =
+    if (isCalibrationStable) copy(phase = RepairPhase.Tested)
+    else copy(errorCount = if (errorCount == Int.MAX_VALUE) Int.MAX_VALUE else errorCount + 1)
 
 // ---------- SharedPreferences codec with graceful migration ----------
 
@@ -235,7 +245,7 @@ fun RepairOrderProgress.toPreferenceValue(): String {
     val bandMax = targetBand.endInclusive
     return buildString {
         append("v")
-        append(if (requiredStableMillis > 0L) 3 else PREF_VERSION)
+        append(if (observedProbes.isNotEmpty()) 4 else if (requiredStableMillis > 0L) 3 else PREF_VERSION)
         append(PREF_SEP)
         append(orderIndex)
         append(PREF_SEP)
@@ -248,9 +258,13 @@ fun RepairOrderProgress.toPreferenceValue(): String {
         append(bandMax)
         append(PREF_SEP)
         append(errorCount)
-        if (requiredStableMillis > 0L) {
+        if (requiredStableMillis > 0L || observedProbes.isNotEmpty()) {
             append(PREF_SEP)
-            append(requiredStableMillis.coerceAtMost(60_000L))
+            append(requiredStableMillis.coerceIn(0L, 60_000L))
+        }
+        if (observedProbes.isNotEmpty()) {
+            append(PREF_SEP)
+            append(observedProbes.map { it.name }.sorted().joinToString(","))
         }
     }
 }
@@ -272,10 +286,11 @@ fun repairOrderFromPreference(
     if (value.isNullOrBlank() || orderCount <= 0) return RepairOrderProgress()
 
     val trimmed = value.trim()
-    if (trimmed.startsWith("v3$PREF_SEP")) {
+    if (trimmed.startsWith("v3$PREF_SEP") || trimmed.startsWith("v4$PREF_SEP")) {
         val parts = trimmed.split(PREF_SEP)
         return parseV2("v2:" + parts.drop(1).take(6).joinToString(":"), orderCount)
-            .copy(requiredStableMillis = parts.getOrNull(7)?.toLongOrNull()?.coerceIn(0L, 60_000L) ?: 0L)
+            .copy(requiredStableMillis = parts.getOrNull(7)?.toLongOrNull()?.coerceIn(0L, 60_000L) ?: 0L,
+                observedProbes = if (parts.first() == "v4") parseProbes(parts.getOrNull(8)) else emptySet())
     }
     if (trimmed.startsWith("v${PREF_VERSION}$PREF_SEP")) {
         return parseV2(trimmed, orderCount)
@@ -441,7 +456,7 @@ fun reduceRepairWorkshop(
             (id to state.progressByTheme.getValue(id).copy(stableTuningMillis = 0L)))
     }
     val theme = themes[selectedIndex]
-    val next = reduceRepairOrder(current, action, themes.size, theme.targetBand)
+    val next = reduceRepairOrder(current, action, themes.size, theme.targetBand, theme)
     return state.copy(progressByTheme = state.progressByTheme + (theme.id to next),
         completedThemeIds = if (next.isComplete) state.completedThemeIds + theme.id else state.completedThemeIds)
 }
@@ -481,19 +496,23 @@ fun repairWorkshopFromPreference(
     if (!raw.startsWith("workshop-v1|")) {
         // Migrate the old single-order preference. Unknown versions fail closed.
         if (raw.startsWith("workshop-") || (raw.startsWith("v") &&
-            !raw.startsWith("v2:") && !raw.startsWith("v3:"))) return fresh
-        val old = if (raw.startsWith("v2:") || raw.startsWith("v3:")) {
+            !raw.startsWith("v2:") && !raw.startsWith("v3:") && !raw.startsWith("v4:"))) return fresh
+        // Standalone saves predate ID-keyed catalogs. Their three historical indices are fixed.
+        val legacyIds = listOf("radio", "lamp", "clock")
+        val old = if (raw.startsWith("v2:") || raw.startsWith("v3:") || raw.startsWith("v4:")) {
             // Legacy snapshots identify a theme by index. Reject invalid indices before
             // the tolerant single-order decoder can clamp them onto another repair.
-            if (raw.split(':').getOrNull(1)?.toIntOrNull() !in themes.indices) return fresh
-            parseWorkshopSnapshot(raw, themes.size) ?: return fresh
+            if (raw.split(':').getOrNull(1)?.toIntOrNull() !in legacyIds.indices) return fresh
+            parseWorkshopSnapshot(raw, legacyIds.size) ?: return fresh
         } else {
             if (!raw.matches(Regex("[0-9]+(?::[01])?")) ||
-                raw.substringBefore(':').toIntOrNull() !in themes.indices) return fresh
-            repairOrderFromPreference(raw, themes.size)
+                raw.substringBefore(':').toIntOrNull() !in legacyIds.indices) return fresh
+            repairOrderFromPreference(raw, legacyIds.size)
         }
-        val theme = themes[old.orderIndex]
-        val migrated = old.copy(targetBand = theme.targetBand,
+        val index = themes.indexOfFirst { it.id == legacyIds[old.orderIndex] }
+        if (index < 0) return fresh
+        val theme = themes[index]
+        val migrated = old.copy(orderIndex = index, targetBand = theme.targetBand,
             requiredStableMillis = theme.stableDwellMillis, stableTuningMillis = 0L)
         return fresh.copy(selectedThemeId = theme.id,
             progressByTheme = fresh.progressByTheme + (theme.id to migrated),
@@ -516,10 +535,20 @@ fun repairWorkshopFromPreference(
 }
 
 
+private fun parseProbes(encoded: String?): Set<RepairProbe> {
+    val names = encoded.orEmpty().split(',')
+    return RepairProbe.entries.filter { it.name in names }.toSet()
+}
+
 private fun parseWorkshopSnapshot(encoded: String, orderCount: Int): RepairOrderProgress? {
     val fields = encoded.split(':')
-    if (fields.firstOrNull() !in listOf("v2", "v3") ||
-        fields.size != (if (fields.firstOrNull() == "v3") 8 else 7)) return null
+    val expectedFields = when (fields.first()) {
+        "v2" -> 7
+        "v3" -> 8
+        "v4" -> 9
+        else -> return null
+    }
+    if (fields.size != expectedFields) return null
     if (fields[1].toIntOrNull()?.let { it >= 0 } != true ||
         fields[2].toIntOrNull() !in RepairPhase.entries.indices ||
         fields[3].toFloatOrNull()?.let { it.isFinite() && it in 0f..100f } != true ||
@@ -527,6 +556,6 @@ private fun parseWorkshopSnapshot(encoded: String, orderCount: Int): RepairOrder
         fields[5].toFloatOrNull()?.let { it.isFinite() && it in 0f..100f } != true ||
         fields[4].toFloat() > fields[5].toFloat() ||
         fields[6].toIntOrNull()?.let { it >= 0 } != true ||
-        (fields.size == 8 && fields[7].toLongOrNull()?.let { it in 0L..60_000L } != true)) return null
+        (fields.size >= 8 && fields[7].toLongOrNull()?.let { it in 0L..60_000L } != true)) return null
     return repairOrderFromPreference(encoded, orderCount).copy(stableTuningMillis = 0L)
 }

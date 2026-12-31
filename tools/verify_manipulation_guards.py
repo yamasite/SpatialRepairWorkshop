@@ -33,13 +33,14 @@ def main():
         return result
 
     def query(name):
-        return call(['interact', 'query', '--package', package, '--compact'], name)
+        result = call(['interact', 'query', '--package', package, '--compact'], name)
+        return result.get('data', result)
 
     def act(name, semantic=None, key='click', arguments=None, text=None):
         selector = ['--semantic-id', semantic] if semantic else ['--text', text, '--role', 'Button']
         r = call(['interact', 'act', '--package', package] + selector +
                  ['--action', key, '--arguments', json.dumps(arguments or {}), '--refresh', 'auto', '--compact'], name)
-        if not r.get('performed'):
+        if not r.get('performed', r.get('data', {}).get('performed')):
             raise RuntimeError('Action was not performed: ' + name)
 
     def lacks(snapshot, semantic, action):
@@ -55,13 +56,16 @@ def main():
     summary = {'passed': False, 'scope': 'semantic-manipulation-guards', 'physicalGesturesVerified': False}
     try:
         before = query('before')
-        if any(n.get('name') == '调频复活' for n in before.get('controls', [])):
-            act('select-radio', text='调频复活')
-        act('restart', text='重新开始')
+        if any(n.get('name') == '红线那一台' for n in before.get('controls', [])):
+            act('select-radio', text='红线那一台')
+        if any(n.get('name') == '重新开始' for n in query('ready').get('controls', [])):
+            act('restart', text='重新开始')
         initial = query('diagnostic')
         lacks(initial, 'repair.part.correct', 'click')
         lacks(initial, 'repair.socket', '安装当前正确零件')
         lacks(initial, 'repair.calibration', '增加校准值')
+        act('press-cover', 'repair.probe.cover')
+        act('sweep-dial', 'repair.probe.dial')
         act('diagnose', 'repair.test')
         act('pick', 'repair.part.correct')
         act('wrong-position', 'repair.part.correct', 'move', {'translation': [0.02, 0.0, 0.0]})

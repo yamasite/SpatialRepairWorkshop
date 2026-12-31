@@ -1,5 +1,6 @@
 package com.example.spatialrepairworkshop
 
+import com.example.spatialrepairworkshop.content.RepairProbe
 import com.example.spatialrepairworkshop.content.RepairAction
 import com.example.spatialrepairworkshop.content.RepairOrderProgress
 import com.example.spatialrepairworkshop.content.RepairPhase
@@ -29,7 +30,9 @@ class RepairWorkshopTest {
         themes: List<RepairTheme> = RepairThemes.all,
     ): RepairWorkshopProgress {
         assertEquals(RepairPhase.Diagnostic, state.currentProgress.phase)
-        var next = apply(state, RepairAction.CompleteDiagnosis, themes)
+        val theme = themes.first { it.id == state.selectedThemeId }
+        val examined = theme.probes.fold(state) { next, probe -> apply(next, RepairAction.Probe(probe), themes) }
+        var next = apply(examined, RepairAction.CompleteDiagnosis, themes)
         assertEquals(RepairPhase.PartsSorted, next.currentProgress.phase)
         next = apply(next, RepairAction.SortParts, themes)
         assertEquals(RepairPhase.PartInstalled, next.currentProgress.phase)
@@ -50,10 +53,43 @@ class RepairWorkshopTest {
         assertFalse(next.currentProgress.isCalibrationStable)
         next = apply(next, RepairAction.AdvanceTuningDwell(dwellMillis), themes)
         assertTrue(next.currentProgress.isCalibrationStable)
-        next = apply(next, RepairAction.Test, themes)
+        val accepted = themes.first { it.id == state.selectedThemeId }.acceptanceProbe
+        next = apply(next, accepted?.let { RepairAction.Probe(it) } ?: RepairAction.Test, themes)
         assertEquals(RepairPhase.Tested, next.currentProgress.phase)
         assertTrue(next.currentProgress.isComplete)
         return next
+    }
+
+    @Test
+    fun `diagnosis compares both observations and survives an intermission`() {
+        for (id in listOf("radio", "radio_contact", "reel")) {
+            val state = apply(RepairWorkshopProgress(), RepairAction.SelectTheme(id))
+            val probes = RepairThemes.byId(id)!!.probes
+            assertEquals(state, apply(state, RepairAction.CompleteDiagnosis))
+            val partial = apply(state, RepairAction.Probe(probes.last()))
+            assertEquals(partial, apply(partial, RepairAction.Probe(probes.last())))
+            assertEquals(partial, apply(partial, RepairAction.CompleteDiagnosis))
+            val restored = repairWorkshopFromPreference(partial.toPreferenceValue())
+            assertEquals(partial, restored)
+            val examined = apply(restored, RepairAction.Probe(probes.first()))
+            assertEquals(RepairPhase.PartsSorted, apply(examined, RepairAction.CompleteDiagnosis).currentProgress.phase)
+            assertTrue(apply(examined, RepairAction.Reset).currentProgress.observedProbes.isEmpty())
+        }
+    }
+
+    @Test
+    fun `loaded reel cannot pass an empty or unstable bench test`() {
+        val initial = apply(RepairWorkshopProgress(), RepairAction.SelectTheme("reel"))
+        val tuning = reachTuning(initial)
+        val loose = apply(tuning, RepairAction.Probe(RepairProbe.PullLine))
+        assertEquals(1, loose.currentProgress.errorCount)
+        val adjusted = apply(loose, RepairAction.SetTuning(60f))
+        val unstable = apply(adjusted, RepairAction.Probe(RepairProbe.PullLine))
+        assertEquals(2, unstable.currentProgress.errorCount)
+        val stable = apply(unstable, RepairAction.AdvanceTuningDwell(800))
+        assertEquals(stable, apply(stable, RepairAction.Test))
+        assertEquals(stable, apply(stable, RepairAction.Probe(RepairProbe.FreeSpin)))
+        assertTrue(apply(stable, RepairAction.Probe(RepairProbe.PullLine)).currentProgress.isComplete)
     }
 
     @Test
@@ -84,7 +120,7 @@ class RepairWorkshopTest {
     }
 
     @Test
-    fun `all three repairs complete exactly once and next order wraps to saved radio`() {
+    fun `all five repairs complete exactly once and next order wraps to saved radio`() {
         var state = complete(RepairWorkshopProgress(), 50f)
         state = apply(state, RepairAction.StartNextOrder)
         assertEquals("lamp", state.selectedThemeId)
@@ -94,18 +130,22 @@ class RepairWorkshopTest {
         state = complete(state, 30f)
         assertEquals(setOf("radio", "lamp", "clock"), state.completedThemeIds)
         assertEquals(3, state.completedCount())
+        assertFalse(state.isCatalogComplete())
+        state = complete(apply(state, RepairAction.StartNextOrder), 40f)
+        state = complete(apply(state, RepairAction.StartNextOrder), 60f)
         assertTrue(state.isCatalogComplete())
         assertEquals(state, apply(state, RepairAction.Test))
         state = apply(state, RepairAction.StartNextOrder)
         assertEquals("radio", state.selectedThemeId)
         assertTrue(state.currentProgress.isComplete)
-        assertEquals(3, state.completedCount())
+        assertEquals(5, state.completedCount())
     }
 
     @Test
     fun `early actions cannot bypass diagnosis sorting installation or testing phases`() {
         val diagnostic = RepairWorkshopProgress()
-        val sorted = apply(diagnostic, RepairAction.CompleteDiagnosis)
+        val examined = RepairThemes.radio.probes.fold(diagnostic) { state, probe -> apply(state, RepairAction.Probe(probe)) }
+        val sorted = apply(examined, RepairAction.CompleteDiagnosis)
         val installing = apply(sorted, RepairAction.SortParts)
         val completed = complete(diagnostic, 50f)
         val cases = listOf(
@@ -342,7 +382,7 @@ class RepairWorkshopTest {
 
     @Test
     fun `legacy migration rejects out of catalog index rather than completing another theme`() {
-        for (index in listOf(99, Int.MAX_VALUE)) {
+        for (index in listOf(3, 4, 99, Int.MAX_VALUE)) {
             val restored = repairWorkshopFromPreference("v2:$index:4:30:25:35:0")
             assertEquals("Invalid legacy index $index", RepairWorkshopProgress(), restored)
         }
@@ -385,7 +425,7 @@ class RepairWorkshopTest {
         val clockDone = complete(apply(radioDone, RepairAction.SelectTheme("clock")), 30f)
         val reordered = repairWorkshopFromPreference(clockDone.toPreferenceValue(), RepairThemes.all.reversed())
         assertEquals("clock", reordered.selectedThemeId)
-        assertEquals(0, reordered.currentProgress.orderIndex)
+        assertEquals(RepairThemes.all.reversed().indexOf(RepairThemes.clock), reordered.currentProgress.orderIndex)
         assertEquals(25f..35f, reordered.currentProgress.targetBand)
         assertEquals(setOf("radio", "clock"), reordered.completedThemeIds)
         val onlyRadio = repairWorkshopFromPreference(clockDone.toPreferenceValue(), listOf(RepairThemes.radio))

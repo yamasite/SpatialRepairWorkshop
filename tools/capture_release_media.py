@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Capture completed themed scenes serially; reset camera before each relative turn."""
+"""Photograph actual MR orders on the selected emulator after the five-order regression."""
 import argparse
 import json
 import subprocess
+import time
 from pathlib import Path
 
 from PIL import Image, ImageStat
@@ -19,45 +20,68 @@ def main():
     package = 'com.pico.spatial.repairworkshop'
 
     def call(argv):
-        status = json.loads(subprocess.check_output(['pico-cli', 'emulator', 'status', '--adb-device', args.device, '--format', 'json'], text=True))
+        status = json.loads(subprocess.check_output(
+            ['pico-cli', 'emulator', 'status', '--adb-device', args.device, '--format', 'json'], text=True))
         if not status.get('data', {}).get('adbOnline'):
             raise RuntimeError('Selected emulator is offline')
-        proc = subprocess.run(['pico-cli'] + argv + ['--device', args.device, '--format', 'json'], cwd=root,
-                              text=True, capture_output=True, timeout=90)
+        proc = subprocess.run(['pico-cli'] + argv + ['--device', args.device, '--format', 'json'],
+                              cwd=root, text=True, capture_output=True, timeout=90)
         result = json.loads(proc.stdout)
         receipts.append({'argv': argv, 'result': result, 'exitCode': proc.returncode})
         if proc.returncode or result.get('tool_status') == 'FAILED':
             raise RuntimeError(str(result))
         return result
 
+    def query():
+        return call(['interact', 'query', '--package', package, '--compact'])
+
+    def click(label, semantic=False):
+        selector = ['--semantic-id', label] if semantic else ['--text', label, '--role', 'Button']
+        result = call(['interact', 'act', '--package', package] + selector + [
+                       '--action', 'click', '--arguments', '{}', '--refresh', 'auto', '--compact'])
+        if not result.get('performed', result.get('data', {}).get('performed')):
+            raise RuntimeError('No action performed: ' + label)
+
+    def wait_text(mark):
+        deadline = time.monotonic() + 60
+        while mark not in json.dumps(query(), ensure_ascii=False):
+            if time.monotonic() >= deadline:
+                raise RuntimeError('Visible order did not show ' + mark)
+            time.sleep(.3)
+
+    def shoot(name):
+        path = args.output.resolve() / (name + '.png')
+        size = (2560, 1440) if name == 'landscape' else (3840, 2160)
+        call(['capture', 'screenshot', '--spatial', '--size', f'{size[0]}x{size[1]}', '--out', str(path)])
+        with Image.open(path) as im:
+            im.load()
+            if im.size != size or min(ImageStat.Stat(im.convert('RGB')).mean) < 10:
+                raise RuntimeError('Invalid decoded screenshot: ' + str(path))
+        print(name + ': captured; inspect before publication', flush=True)
+
+    # Distinct authored order and game-state evidence must be visible before each photograph.
+    orders = [
+        ('radio', '红线那一台', '一字不落'),
+        ('radio_contact', '松手就静音', '把鱼筐端上了秤'),
+        ('reel', '吃力才打滑', '负载下线杯稳稳收线'),
+        ('lamp', '暖灯重亮', '恢复温暖灯光'),
+        ('clock', '滴答归时', '重新准确走时'),
+    ]
     try:
-        info = call(['app', 'info', package])
-        if not info.get('running'):
-            raise RuntimeError('Start the verified candidate before capturing')
-        for ident, title in [('radio', '调频复活'), ('lamp', '暖灯重亮'), ('clock', '滴答归时')]:
-            before = call(['interact', 'query', '--package', package, '--compact'])
-            if any(n.get('name') == title for n in before.get('controls', [])):
-                result = call(['interact', 'act', '--package', package, '--text', title, '--role', 'Button',
-                               '--action', 'click', '--refresh', 'auto', '--compact'])
-                if not result.get('performed'):
-                    raise RuntimeError('Theme selection was not performed')
-            current = call(['interact', 'query', '--package', package, '--compact'])
-            if '维修完成' not in json.dumps(current, ensure_ascii=False):
-                raise RuntimeError('Completion screenshots require a completed repair')
-            call(['camera', 'reset'])
-            call(['camera', 'move', '--intent-json', '{"version":1,"steps":[{"kind":"in-place","horizontalDegrees":0,"verticalDegrees":-25}]}'])
-            path = args.output.resolve() / (ident + '.png')
-            call(['capture', 'screenshot', '--spatial', '--size', '2560x1440', '--out', str(path)])
-            with Image.open(path) as im:
-                im.load()
-                if im.size != (2560, 1440) or max(ImageStat.Stat(im.convert('RGB')).mean) < 1:
-                    raise RuntimeError('Invalid decoded screenshot: ' + str(path))
-            print(ident + ': captured; visual inspection required', flush=True)
+        wait_text('5 / 5')
+        for ident, title, done in orders:
+            before = query()
+            if done not in json.dumps(before, ensure_ascii=False):
+                click(title)
+            wait_text(done)
+            if ident == 'radio':
+                shoot('landscape')
+                click('重新开始')
+                click('repair.probe.dial', semantic=True)
+                wait_text('指针没动')
+            shoot(ident)
     finally:
-        try:
-            call(['camera', 'reset'])
-        finally:
-            (args.output / 'receipts.json').write_text(json.dumps(receipts, ensure_ascii=False, indent=2) + '\n')
+        (args.output / 'receipts.json').write_text(json.dumps(receipts, ensure_ascii=False, indent=2) + '\n')
 
 
 if __name__ == '__main__':

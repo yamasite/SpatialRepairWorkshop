@@ -1,6 +1,10 @@
 package com.example.spatialrepairworkshop.content
 
-enum class RepairMechanism(val audioKey: String) { Radio("radio"), Lamp("lamp"), Clock("clock") }
+enum class RepairMechanism(val audioKey: String) { Radio("radio"), Lamp("lamp"), Clock("clock"), Reel("reel") }
+
+enum class RepairProbe(val label: String) {
+    PressCover("压住后盖"), SweepDial("转动调谐钮"), FreeSpin("空摇手柄"), PullLine("挂载拉线")
+}
 
 /** Register the authored asset and its behavior beside the recipe, never by a second ID switch. */
 data class RepairThemeAsset(
@@ -40,6 +44,10 @@ data class RepairTheme(
     val result: String,
     val stableDwellMillis: Long = 800L,
     val asset: RepairThemeAsset? = null,
+    /** Both observations form the differential diagnosis. Order is up to the player. */
+    val observations: Map<RepairProbe, String> = emptyMap(),
+    val acceptanceProbe: RepairProbe? = null,
+    val wrongPartEvidence: List<String> = emptyList(),
 ) {
     init {
         require(id.matches(Regex("[a-z][a-z0-9_-]*"))) { "Theme ID must be a stable lowercase key" }
@@ -48,6 +56,8 @@ data class RepairTheme(
             targetBand.start <= targetBand.endInclusive) { "Target band must be within 0..100" }
         require(stableDwellMillis in 0L..60_000L)
     }
+
+    val probes get() = observations.keys.toList()
 
     val order: RepairOrder get() = RepairOrder(id, title, instruction)
 
@@ -69,15 +79,21 @@ data class RepairTheme(
 /** Catalog order is presentation only; saved repairs are keyed by [RepairTheme.id]. */
 object RepairThemes {
     val radio = RepairTheme(
-        id = "radio", title = "调频复活", itemLabel = "老式收音机",
-        instruction = "装回调频旋钮，校准频率，让收音机重新收到清晰信号。",
-        partLabel = "调频旋钮", wrongPartLabels = listOf("灯座接点", "时钟校时齿轮"),
+        id = "radio", title = "红线那一台", itemLabel = "老式收音机",
+        instruction = "岚姐把旋钮转到那道褪色的红线。报潮员刚开口，声音又糊成一片。",
+        partLabel = "调频旋钮", wrongPartLabels = listOf("电池簧片", "扬声器端子"),
         socketLabel = "调频轴插槽", calibrationLabel = "频率", targetBand = 45f..55f,
-        diagnosisInstruction = "按下诊断按钮，检查收音机缺失的调频旋钮。",
-        sortingInstruction = "从零件盘中挑出调频旋钮。",
+        diagnosisInstruction = "看向桌上的收音机。指向后盖或调谐钮，扣扳机或捏合检查；也可点面板。比较灯和声音的变化。",
+        sortingInstruction = "哪件零件能解释指针没动、灯却一直亮着？",
         installationInstruction = "将调频旋钮放入调频轴插槽。",
         calibrationInstruction = "把频率调到 45–55，保持旋钮稳定 0.8 秒，再测试信号。",
-        testLabel = "测试信号", result = "信号清晰，收音机维修完成。",
+        testLabel = "测试信号", result = "红线对准刻度。“今日满潮，六点四十分。”岚姐一字不落地听完了。",
+        wrongPartEvidence = listOf("压紧后盖时电源灯没有变化。再想想转动旋钮时指针停在哪里。",
+            "扬声器能完整放出红线处的报潮声。转动旋钮时，哪两个部件应该一起动？"),
+        observations = mapOf(
+            RepairProbe.PressCover to "压紧、松开，电源灯始终亮着。报潮声还是夹着杂音。",
+            RepairProbe.SweepDial to "旋钮经过红线时空转了一截，指针没动。轻轻捏紧轴套，播报又清楚了。",
+        ),
         asset = RepairThemeAsset("repair-workshop", "Scenes/Hi", "radio_tuning_knob", "radio_slot", "radio_body", RepairMechanism.Radio),
     )
     val lamp = RepairTheme(
@@ -104,7 +120,44 @@ object RepairThemes {
         testLabel = "测试走时", result = "节拍稳定，时钟重新准确走时。",
         asset = RepairThemeAsset("clock-workshop", "Scenes/Clock", "clock_gear", "clock_gear_slot", "clock_case_back", RepairMechanism.Clock, hand = "clock_hands"),
     )
-    val all: List<RepairTheme> = listOf(radio, lamp, clock).also { validatePlayableCatalog(it) }
+    val radioContact = RepairTheme(
+        id = "radio_contact", title = "松手就静音", itemLabel = "鱼摊收音机",
+        instruction = "岚姐平常用一只手压住后盖收听报潮。今天她要腾出这只手给鱼过秤。",
+        partLabel = "电池簧片", wrongPartLabels = listOf("调频旋钮", "扬声器端子"),
+        socketLabel = "电池槽触点", calibrationLabel = "簧片预紧力", targetBand = 35f..45f,
+        diagnosisInstruction = "点后盖试压，再点调谐钮试转。留意声音消失时电源灯的变化。",
+        sortingInstruction = "松开后盖时灯和声音一起消失。哪件零件能解释这两个现象？",
+        installationInstruction = "把铜簧片的弯头对准电池槽触点，推到底。",
+        calibrationInstruction = "把簧片预紧力调到 35–45，保持 0.8 秒，再松手试机。",
+        testLabel = "松手试机", result = "后盖松开，报潮声仍在。岚姐腾出双手，把鱼筐端上了秤。",
+        wrongPartEvidence = listOf("指针能顺着旋钮走到红线；留意松手时跟着声音一起消失的电源灯。",
+            "单独的扬声器故障不会让电源灯熄灭。试着回忆手压住后盖时的变化。"),
+        observations = mapOf(
+            RepairProbe.PressCover to "压住后盖，电源灯和报潮声一起回来。手一松，灯灭了，声音也断了。",
+            RepairProbe.SweepDial to "指针顺着刻度移动；拧到红线也没声音。电源灯一直没亮。",
+        ),
+        asset = RepairThemeAsset("repair-workshop", "Scenes/Hi", "radio_contact_spring", "radio_contact_socket", "radio_body", RepairMechanism.Radio),
+    )
+    val reel = RepairTheme(
+        id = "reel", title = "吃力才打滑", itemLabel = "旧式卷线器",
+        instruction = "岚姐说，昨晚那条鱼往外海一窜，手柄还在转，线却一寸没收回来。",
+        partLabel = "泄力垫片", wrongPartLabels = listOf("手柄轴套", "过线环"),
+        socketLabel = "线杯主轴", calibrationLabel = "泄力预紧力", targetBand = 55f..65f,
+        diagnosisInstruction = "点手柄试空摇，再点桌边拉力计试带载。观察表针升起时线杯往哪边转。",
+        sortingInstruction = "无负载时传动正常，受力时线杯倒转。挑出控制线杯摩擦力的部件。",
+        installationInstruction = "把新的泄力垫片套上线杯主轴。",
+        calibrationInstruction = "把泄力预紧力调到 55–65，稳定 0.8 秒，再次挂载拉线。",
+        testLabel = "挂载拉线", result = "负载下线杯稳稳收线。岚姐在手柄上绕好钓线：“今晚再碰到它，能收回来了。”",
+        wrongPartEvidence = listOf("空摇时手柄和线杯传动正常，只有加上负载后线杯才倒转。",
+            "拉力计已经测到线上的拉力；倒转的是线杯。找一找提供摩擦力的部件。"),
+        observations = mapOf(
+            RepairProbe.FreeSpin to "空摇三圈，线杯每圈都跟得上。手柄轴没有卡顿。",
+            RepairProbe.PullLine to "挂上拉力计，指针刚升起就跌回。手柄仍在转，线杯却向后滑。",
+        ),
+        acceptanceProbe = RepairProbe.PullLine,
+        asset = RepairThemeAsset("clock-workshop", "Scenes/Clock", "reel_drag_washer", "reel_spindle", "reel_chassis", RepairMechanism.Reel),
+    )
+    val all: List<RepairTheme> = listOf(radio, lamp, clock, radioContact, reel).also { validatePlayableCatalog(it) }
     fun validatePlayableCatalog(themes: List<RepairTheme>) {
         require(themes.isNotEmpty() && themes.map { it.id }.distinct().size == themes.size)
         require(themes.all { it.asset != null }) { "Every selectable repair needs an authored asset binding" }

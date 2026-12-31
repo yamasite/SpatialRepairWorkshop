@@ -4,6 +4,7 @@ import android.content.SharedPreferences
 import com.example.spatialrepairworkshop.content.RepairAudioOutput
 import com.example.spatialrepairworkshop.content.RepairController
 import com.example.spatialrepairworkshop.content.RepairOrderProgress
+import com.example.spatialrepairworkshop.content.RepairProbe
 import com.example.spatialrepairworkshop.content.RepairPhase
 import com.example.spatialrepairworkshop.content.RepairSceneOutput
 import org.junit.Assert.*
@@ -14,9 +15,11 @@ class RepairControllerTest {
     private class Audio : RepairAudioOutput {
         var stops = 0
         var pauses = 0
+        val deliveries = mutableListOf<String>()
         override fun signal(theme: String, ready: Boolean, value: Float) {}
         override fun failure() {}
         override fun success() {}
+        override fun deliver(themeId: String) { deliveries += themeId }
         override fun stopSignal() { stops++ }
         override fun pause() { pauses++ }
     }
@@ -30,6 +33,7 @@ class RepairControllerTest {
     private fun stableController(clock: Clock, audio: Audio): RepairController {
         val controller = RepairController(Preferences(), audio, clock = { clock.now })
         controller.attach(Scene())
+        controller.theme.probes.forEach { assertTrue(controller.probe(it)) }
         assertTrue(controller.test())
         assertTrue(controller.pick(0))
         assertTrue(controller.place(0, true))
@@ -37,6 +41,18 @@ class RepairControllerTest {
         advance(controller, clock, 800)
         assertTrue(controller.progress.isCalibrationStable)
         return controller
+    }
+
+    @Test fun radioBulletinPlaysOnceOnSuccessfulHandover() {
+        val audio = Audio()
+        val controller = stableController(Clock(), audio)
+        assertTrue(audio.deliveries.isEmpty())
+        assertTrue(controller.test())
+        assertTrue(controller.progress.isComplete)
+        controller.test()
+        controller.setForeground(false)
+        controller.setForeground(true)
+        assertEquals(listOf("radio"), audio.deliveries)
     }
 
     @Test
@@ -83,6 +99,56 @@ class RepairControllerTest {
         controller.test()
         assertEquals(RepairPhase.Tuning, controller.progress.phase)
         assertEquals(0L, controller.progress.stableTuningMillis)
+    }
+
+    @Test
+    fun `shared radio probes distinguish faults and wrong parts give counterevidence`() {
+        val clock = Clock()
+        val c = RepairController(Preferences(), Audio(), clock = { clock.now })
+        val observations = mutableListOf<String>()
+        for (id in listOf("radio", "radio_contact")) {
+            c.selectTheme(id)
+            c.attach(Scene())
+            c.test()
+            assertEquals(RepairPhase.Diagnostic, c.progress.phase)
+            assertFalse(c.probe(RepairProbe.FreeSpin))
+            assertTrue(c.probe(RepairProbe.PressCover))
+            observations.add(c.feedback)
+            assertTrue(c.probe(RepairProbe.SweepDial))
+            c.test()
+            c.pick(1)
+            assertEquals(RepairPhase.PartsSorted, c.progress.phase)
+            assertEquals(c.theme.wrongPartEvidence.first(), c.feedback)
+            assertEquals(1, c.progress.errorCount)
+        }
+        assertNotEquals(observations[0], observations[1])
+    }
+
+    @Test
+    fun `reel handoff and replay keep delivery history across relaunch`() {
+        val prefs = Preferences()
+        val clock = Clock()
+        val c = RepairController(prefs, Audio(), clock = { clock.now })
+        c.selectTheme("reel")
+        c.attach(Scene())
+        c.probe(RepairProbe.FreeSpin)
+        c.probe(RepairProbe.PullLine)
+        c.test()
+        c.pick(0)
+        c.place(0, true)
+        c.adjust(60f)
+        advance(c, clock, 800)
+        c.test()
+        assertEquals(RepairPhase.Tuning, c.progress.phase)
+        assertTrue(c.probe(RepairProbe.PullLine))
+        assertTrue(c.progress.isComplete)
+        assertEquals(setOf("reel"), c.workshop.completedThemeIds)
+        val relaunched = RepairController(prefs, Audio(), clock = { clock.now })
+        relaunched.attach(Scene())
+        assertTrue(relaunched.progress.isComplete)
+        relaunched.restart()
+        assertEquals(setOf("reel"), relaunched.workshop.completedThemeIds)
+        assertTrue(relaunched.progress.observedProbes.isEmpty())
     }
 
     /** In-memory implementation of the Android persistence interface; no Android clock/native calls. */

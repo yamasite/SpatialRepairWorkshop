@@ -4,6 +4,7 @@ import android.content.Context
 import com.pico.spatial.core.container.SpatialViewContent
 import com.pico.spatial.core.ecs.CollisionComponent
 import com.pico.spatial.core.ecs.Entity
+import com.pico.spatial.core.ecs.ModelFormat
 import com.pico.spatial.core.ecs.ModelEntity
 import com.pico.spatial.core.ecs.ModelComponent
 import com.pico.spatial.core.ecs.PointLightComponent
@@ -56,7 +57,19 @@ class RepairScene private constructor(
         private set
     private lateinit var preview: Entity
     private lateinit var gauge: Entity
-    private lateinit var pointer: Entity
+    private var pointer: Entity? = null
+    private var reel: ReelBench? = null
+    private var radio: RadioBench? = null
+    private var seenProbe = controller.probeSequence
+    private val mutableProbeTargets = mutableMapOf<RepairProbe, Entity>()
+    val probeTargets: Map<RepairProbe, Entity> get() = mutableProbeTargets
+
+    fun probeFor(entity: Entity?): RepairProbe? {
+        if (closed || entity == null) return null
+        return probeTargets.entries.firstOrNull { (_, owner) ->
+            entity.id == owner.id || owner.isChild(entity)
+        }?.key
+    }
     private lateinit var previewMaterial: UnlitMaterial
     private val homes = mutableMapOf<Entity, Vector3>()
     private var correctRotation: Quat? = null
@@ -111,15 +124,48 @@ class RepairScene private constructor(
         } ?: error("Runtime hierarchy does not match the Editor handoff")
         fun resolve(name: String): Entity = scope.getChildren().singleOrNull { it.getName() == name }
             ?: error("Missing or ambiguous authored entity: $name")
-        correct = resolve(asset.part)
-        slot = resolve(asset.slot)
-        item = resolve(asset.item)
+        content.addEntity(loaded)
+        when (asset.mechanism) {
+            RepairMechanism.Reel -> {
+                // Keep the authored wooden table and effects. Its clock belongs to the clock order.
+                scope.getChildren().filter { it.getName().startsWith("clock_") }.forEach { it.enabled = false }
+                makeReel(context, scope)
+            }
+            RepairMechanism.Radio -> {
+                item = resolve(asset.item)
+                val contact = controller.theme.id == "radio_contact"
+                if (contact) {
+                    correct = harborModel(context, asset.part, scope, Vector3(0f, 0f, 0f))
+                } else {
+                    correct = resolve(asset.part)
+                    slot = resolve(asset.slot)
+                }
+                makeRadio(scope, contact)
+                if (contact) {
+                    val knob = resolve("radio_tuning_knob")
+                    val tuningSocket = resolve("radio_slot")
+                    knob.pose.position = tuningSocket.pose.position
+                }
+            }
+            else -> {
+                correct = resolve(asset.part)
+                slot = resolve(asset.slot)
+                item = resolve(asset.item)
+            }
+        }
         visualLight = asset.light?.let(::resolve)
         visualHand = asset.hand?.let(::resolve)
         handRotation = visualHand?.transform()?.quaternion
-        content.addEntity(loaded)
-        effects = RepairVisualEffects(content, resolve("repair_fx_halo"),
-            resolve("repair_fx_completion"), resolve("repair_fx_sparks"), ownedResources)
+        // The guide follows the active order's actual socket (including runtime service tools).
+        val halo = resolve("repair_fx_halo")
+        val sparks = resolve("repair_fx_sparks")
+        if (reel != null || controller.theme.id == "radio_contact") {
+            val at = toStage(slot)
+            halo.pose.position = fromStage(at + Vector3(0f, 0f, .016f), halo)
+            sparks.pose.position = fromStage(at, sparks)
+        }
+        effects = RepairVisualEffects(content, halo,
+            resolve("repair_fx_completion"), sparks, ownedResources)
         RepairVisualEffects.enhanceAuthoredMaterials(scope)
         val workbenchTexture = withContext(Dispatchers.IO) {
             TextureResource.load("workbench-walnut.png").also { ownedResources += it }
@@ -168,8 +214,8 @@ class RepairScene private constructor(
         correct.transform().position = homes.getValue(correct)
         interactive(correct, 0.07f)
 
-        wrongA = makeCandidate(1, Vector3(0.25f, 0.90f, -0.89f))
-        wrongB = makeCandidate(2, Vector3(0.35f, 0.90f, -0.89f))
+        wrongA = makeCandidate(context, scope, 1, Vector3(0.25f, 0.90f, -0.89f))
+        wrongB = makeCandidate(context, scope, 2, Vector3(0.35f, 0.90f, -0.89f))
         val charcoal = pbrMaterial(Color4(0.055f, 0.065f, 0.07f, 1f), 0.48f, 0.25f)
         val brass = pbrMaterial(Color4(0.58f, 0.4f, 0.18f, 1f), 0.3f, 0.85f)
         val cream = pbrMaterial(Color4(0.82f, 0.78f, 0.65f, 1f), 0.55f, 0f)
@@ -206,16 +252,20 @@ class RepairScene private constructor(
             preview.transform().quaternion = Quat(Vector3(1f, 0f, 0f), (Math.PI / 2.0).toFloat())
         }
         preview.enabled = false
-        gauge = primitive(MeshResource.createBox(Vector3(0.26f, 0.006f, 0.001f)),
-            RepairVisualEffects.additiveMaterial(Color4(0.12f, 0.4f, 0.48f, 1f), ownedResources),
-            Vector3(-0.08f, 1.13f, -0.93f))
-        val band = controller.theme.targetBand
-        primitive(MeshResource.createBox(Vector3((band.endInclusive - band.start) / 100f * 0.26f, 0.009f, 0.001f)),
-            RepairVisualEffects.additiveMaterial(Color4(0.18f, 0.88f, 0.75f, 1f), ownedResources),
-            Vector3(-0.21f + (band.start + band.endInclusive) / 200f * 0.26f, 1.13f, -0.93f))
-        pointer = primitive(MeshResource.createBox(Vector3(0.003f, 0.018f, 0.001f)),
-            RepairVisualEffects.additiveMaterial(Color4(0.78f, 0.96f, 1f, 1f), ownedResources),
-            Vector3(-0.21f, 1.13f, -0.93f))
+        val benchReel = reel
+        if (benchReel != null) gauge = benchReel.dial
+        else {
+            gauge = primitive(MeshResource.createBox(Vector3(0.26f, 0.006f, 0.001f)),
+                RepairVisualEffects.additiveMaterial(Color4(0.12f, 0.4f, 0.48f, 1f), ownedResources),
+                Vector3(-0.08f, 1.13f, -0.93f))
+            val band = controller.theme.targetBand
+            primitive(MeshResource.createBox(Vector3((band.endInclusive - band.start) / 100f * 0.26f, 0.009f, 0.001f)),
+                RepairVisualEffects.additiveMaterial(Color4(0.18f, 0.88f, 0.75f, 1f), ownedResources),
+                Vector3(-0.21f + (band.start + band.endInclusive) / 200f * 0.26f, 1.13f, -0.93f))
+            pointer = primitive(MeshResource.createBox(Vector3(0.003f, 0.018f, 0.001f)),
+                RepairVisualEffects.additiveMaterial(Color4(0.78f, 0.96f, 1f, 1f), ownedResources),
+                Vector3(-0.21f, 1.13f, -0.93f))
+        }
         publishActions()
         updates = content.subscribe(SceneEvents.Update::class.java) {
             if (controller.isForeground) animate(android.os.SystemClock.elapsedRealtime())
@@ -223,12 +273,118 @@ class RepairScene private constructor(
         }
     }
 
-    private fun makeCandidate(index: Int, home: Vector3): Entity {
+    private suspend fun harborModel(context: Context, name: String, scope: Entity, position: Vector3): Entity {
+        val model = context.assets.open("harbor/$name.glb").use { Entity.loadSuspend(it, ModelFormat.GLTF) }
+        ownedEntities += model
+        model.setName(name)
+        check(scope.addChild(model)) { "Could not attach $name to workbench" }
+        model.pose.position = position
+        return model
+    }
+
+    private fun registerProbe(probe: RepairProbe, owner: Entity, radius: Float) {
+        interactive(owner, radius)
+        mutableProbeTargets[probe] = owner
+    }
+
+    private suspend fun makeReel(context: Context, scope: Entity) {
+        val metal = pbrMaterial(Color4(.50f, .55f, .53f, 1f), .29f, .79f)
+        val lineMaterial = pbrMaterial(Color4(.48f, .70f, .62f, 1f), .42f, .15f)
+        suspend fun model(name: String, x: Float, y: Float, z: Float) =
+            harborModel(context, name, scope, Vector3(x,y,z))
+        item = model(asset.item, -.12f, .84f, -1.085f)
+        val spool = model("reel_spool", -.075f, 1.001f, -1.085f)
+        val crank = model("reel_crank", -.12f, .93f, -1.017f)
+        val dial = model("reel_load_gauge", .345f, .84f, -1.065f)
+        val needle = model("reel_load_needle", .345f, .951f, -1.035f)
+        val piston = model("reel_piston", .272f, .908f, -1.065f)
+        correct = model(asset.part, 0f, 0f, 0f)
+        // The front adjustment spindle sits above the crank, facing the player.
+        slot = primitive(MeshResource.createCylinder(radius=.012f, height=.018f), metal,
+            Vector3(-.075f, 1.001f, -1.033f), scope).also {
+            it.setName(asset.slot)
+            it.pose.quaternion = Quat(Vector3(1f,0f,0f), (Math.PI / 2).toFloat())
+        }
+        val strandMesh = MeshResource.createCylinder(radius=.0014f, height=1f)
+        val strands = List(2) { primitive(strandMesh, lineMaterial, Vector3(0f,0f,0f), scope) }
+        reel = ReelBench(crank, piston, dial, spool, needle, strands).also {
+            it.animate(android.os.SystemClock.elapsedRealtime(), controller.progress)
+        }
+        registerProbe(RepairProbe.FreeSpin, crank, .062f)
+        registerProbe(RepairProbe.PullLine, piston, .060f)
+    }
+
+    private fun makeRadio(scope: Entity, contact: Boolean) {
+        val enamel = pbrMaterial(Color4(.057f,.115f,.095f,1f), .34f, .44f)
+        val dark = pbrMaterial(Color4(.044f,.048f,.040f,1f), .53f, .10f)
+        val metal = pbrMaterial(Color4(.57f,.43f,.18f,1f), .32f, .72f)
+        val marker = pbrMaterial(Color4(.78f,.09f,.035f,1f), .39f, .08f)
+        val pilot = pbrMaterial(Color4(.4f,.22f,.05f,1f), .24f, .04f)
+        val cell = pbrMaterial(Color4(.31f,.37f,.35f,1f), .34f, .67f)
+        fun box(w: Float, h: Float, d: Float, x: Float, y: Float, z: Float,
+                mat: Material, parent: Entity = scope) =
+            primitive(MeshResource.createBox(Vector3(w,h,d),cornerRadius = minOf(w,h,d)*.15f),
+                mat, Vector3(x,y,z), parent)
+        // A side-mounted battery bay exposes its cell and brass terminals to the seated player.
+        val bay = box(.085f,.098f,.035f,.192f,.905f,-1.025f,enamel)
+        box(.067f,.078f,.010f,0f,0f,.021f,dark,bay)
+        val battery = primitive(MeshResource.createCylinder(radius=.012f, height=.055f), cell,
+            Vector3(-.017f,0f,.031f),bay)
+        primitive(MeshResource.createCylinder(radius=.005f, height=.004f),metal,Vector3(0f,.029f,0f),battery)
+        val baySocket = box(.038f,.014f,.009f,.013f,.021f,.031f,metal,bay)
+        if (contact) {
+            baySocket.setName(asset.slot)
+            slot = baySocket
+        }
+        // A ribbed sliding cover leaves a service opening next to the cell.
+        val cover = box(.08f,.034f,.009f,0f,-.035f,.046f,enamel,bay)
+        repeat(3) { box(.043f,.002f,.003f,0f,-.007f+it*.006f,.006f,dark,cover) }
+        primitive(MeshResource.createSphere(radius=.0065f),pilot,Vector3(-.136f,1.039f,-.946f),scope)
+        // The tuning strip is readable from the front even when the pickup is on the parts tray.
+        val strip = box(.113f,.024f,.007f,-.036f,1.039f,-.945f,enamel)
+        repeat(13) { i ->
+            box(.0015f, if (i%3==0) .012f else .006f, .002f, -.05f+i*.0083f, 0f, .005f,
+                if (i == 6) marker else metal, strip)
+        }
+        val dial = primitive(MeshResource.createCylinder(radius=.019f,height=.012f), metal,
+            Vector3(-.128f, .898f, -.927f), scope)
+        // Orient the cylinder once at its own pivot, rotating a separate XY-face indicator.
+        val center = box(.004f,.004f,.004f,-.128f,.898f,-.919f,metal)
+        dial.pose.quaternion = Quat(Vector3(1f,0f,0f), (Math.PI/2).toFloat())
+        box(.003f,.014f,.004f,0f,.009f,.002f,marker,center)
+        val cursor = box(.003f,.019f,.003f,-.036f,1.039f,-.936f,marker)
+        radio = RadioBench(cover, center, cursor, pilot, contact)
+        registerProbe(RepairProbe.PressCover, cover, .042f)
+        registerProbe(RepairProbe.SweepDial, center, .043f)
+    }
+
+    private suspend fun makeCandidate(context: Context, scope: Entity, index: Int, home: Vector3): Entity {
         val label = controller.theme.wrongPartLabels[index - 1]
         val brass = pbrMaterial(Color4(0.58f, 0.4f, 0.18f, 1f), 0.3f, 0.85f)
         val cream = pbrMaterial(Color4(0.82f, 0.78f, 0.65f, 1f), 0.55f, 0f)
         val charcoal = pbrMaterial(Color4(0.055f, 0.065f, 0.07f, 1f), 0.48f, 0.25f)
         val entity = when {
+            label.contains("簧片") -> harborModel(context, "radio_contact_spring", scope, home)
+            label.contains("过线环") -> {
+                primitive(MeshResource.createTorus(outerRingRadius=.032f,innerRingRadius=.025f),
+                    charcoal, home).also { owner ->
+                    primitive(MeshResource.createBox(Vector3(.008f,.004f,.025f)),
+                        brass, Vector3(0f,0f,-.039f), owner)
+                }
+            }
+            label.contains("轴套") -> {
+                primitive(MeshResource.createTorus(outerRingRadius=.023f,innerRingRadius=.012f),
+                    brass,home).also { owner ->
+                    val ring = MeshResource.createTorus(outerRingRadius=.022f,innerRingRadius=.012f)
+                    for (y in listOf(.006f,.012f,.018f)) primitive(ring,brass,Vector3(0f,y,0f),owner)
+                }
+            }
+            label.contains("端子") -> {
+                primitive(MeshResource.createBox(Vector3(.04f,.018f,.027f),cornerRadius=.003f),charcoal,home).also { owner ->
+                    val tab = MeshResource.createBox(Vector3(.01f,.005f,.029f))
+                    for (x in listOf(-.012f,.012f)) primitive(tab,brass,Vector3(x,0f,.021f),owner)
+                }
+            }
             label.contains("齿轮") -> {
                 primitive(MeshResource.createCylinder(radius = 0.039f, height = 0.018f), brass, home).also { owner ->
                     addRadialDetails(owner, 12, 0.041f, Vector3(0.012f, 0.018f, 0.009f), brass)
@@ -281,6 +437,7 @@ class RepairScene private constructor(
     private fun publishActions() {
         publishRepairAccessibility(content, controller, this, current, correct, wrongA, wrongB,
             slot, testControl, calibrationControl, gauge, preview, item)
+        publishProbeAccessibility(content, controller, this)
     }
 
     override fun render(progress: RepairOrderProgress) {
@@ -289,6 +446,10 @@ class RepairScene private constructor(
         if (!controller.isForeground) hideEffects()
         current = progress
         if (phase != progress.phase) {
+            if (progress.phase == RepairPhase.Diagnostic) {
+                reel?.stop()
+                radio?.stop()
+            }
             when (progress.phase) {
                 RepairPhase.Diagnostic -> { homes.forEach { (entity, home) -> entity.transform().position = home }; correctRotation?.let { correct.transform().quaternion = it } }
                 RepairPhase.Tuning, RepairPhase.Tested -> correct.transform().position = socketInCorrectParent()
@@ -299,13 +460,16 @@ class RepairScene private constructor(
         }
         if (lastValue != progress.tuningValue) {
             lastValue = progress.tuningValue
-            pointer.transform().position = Vector3(-0.21f + progress.tuningValue / 100f * 0.26f, 1.13f, -0.93f)
+            pointer?.pose?.position = Vector3(-0.21f + progress.tuningValue / 100f * 0.26f, 1.13f, -0.93f)
         }
         // Restore the canonical orientation even if a transform changed an unsupported axis.
         correct.transform().quaternion = partRotation(progress.tuningValue)
         calibrationControl.transform().quaternion = valueRotation(progress.tuningValue)
         preview.enabled = controller.isForeground && (progress.phase == RepairPhase.PartsSorted || progress.phase == RepairPhase.PartInstalled)
         item.describe("${controller.theme.itemLabel}，${controller.theme.instructionFor(progress.phase)}")
+        mutableProbeTargets.forEach { (probe, entity) ->
+            entity.describe(if (probe in progress.observedProbes) "已检查" else "待检查")
+        }
         val partState = if (progress.phase.ordinal >= RepairPhase.Tuning.ordinal) "已安装，校准值 ${progress.tuningValue.toInt()}" else if (progress.phase == RepairPhase.PartInstalled) "已选中，等待装入插槽" else "在零件盘中"
         correct.describe("${controller.theme.partLabel}，$partState")
         wrongA.describe("${controller.theme.wrongPartLabels[0]}，候选零件，在零件盘中")
@@ -392,7 +556,7 @@ class RepairScene private constructor(
         // whose projection leaves the tuning value unchanged.
         val previous = if (entity === correct) partRotation(current.tuningValue) else valueRotation(current.tuningValue)
         val angle = (previous.conjugate() * orientation).toAngleAxis()
-        val axis = if (entity === correct && asset.mechanism == RepairMechanism.Clock) angle.second.z else angle.second.y
+        val axis = if (entity === correct && asset.mechanism in listOf(RepairMechanism.Clock, RepairMechanism.Reel)) angle.second.z else angle.second.y
         controller.adjustAfterAppliedTransform(current.tuningValue + angle.first * axis / 2.7f)
     }
 
@@ -403,8 +567,9 @@ class RepairScene private constructor(
         return when (asset.mechanism) {
             // Clock pickup is -90° about X. Installation returns to the socket frame.
             RepairMechanism.Clock -> slot.transform().quaternion * Quat(Vector3(0f, 0f, 1f), Math.toRadians((value * 2.7f).toDouble()).toFloat())
+            RepairMechanism.Reel -> Quat(Vector3(0f, 0f, 1f), Math.toRadians((value * 2.7f).toDouble()).toFloat())
             RepairMechanism.Lamp -> slot.transform().quaternion
-            RepairMechanism.Radio -> correctRotation!! * valueRotation(value)
+            RepairMechanism.Radio -> if (controller.theme.id == "radio_contact") slot.pose.quaternion else correctRotation!! * valueRotation(value)
         }
     }
 
@@ -412,6 +577,15 @@ class RepairScene private constructor(
         if (closed) return
         if (!controller.isForeground) { hideEffects(); return }
         effects?.update(now)
+        if (controller.probeSequence != seenProbe) {
+            seenProbe = controller.probeSequence
+            controller.lastProbe?.let { probe ->
+                reel?.start(probe, now)
+                radio?.start(probe, now)
+            }
+        }
+        reel?.animate(now, current)
+        radio?.animate(now, current)
         preview.enabled = current.phase == RepairPhase.PartsSorted || current.phase == RepairPhase.PartInstalled
         val delta = if (animationTick == 0L) 0f else (now - animationTick).coerceIn(0L, 100L) / 1000f
         animationTick = now
@@ -438,6 +612,8 @@ class RepairScene private constructor(
     private fun hideEffects() {
         animationTick = 0L
         effects?.hide()
+        radio?.stop()
+        reel?.stop()
         if (::preview.isInitialized) preview.enabled = false
         bulbLight?.intensity = 0f
         bulbMaterials.forEachIndexed { index, material -> material.setEmissiveColor(bulbEmissions[index]) }

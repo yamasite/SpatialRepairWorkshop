@@ -20,7 +20,15 @@ class RepairAudio(context: Context) : RepairAudioOutput, AutoCloseable {
     private var musicRequested = false
     private val loaded = mutableSetOf<Int>()
     private val clips: Map<String, Pair<Int, Int>>
+    private val bulletinClip: Int
+    private var bulletinStream = 0
+    private val restoreSong = Runnable {
+        bulletinStream = 0
+        if (!closed && musicPrepared) music.setVolume(.32f, .32f)
+    }
     private val successClip: Int
+    private val auditionClips: Map<Int, Int>
+    private var auditionStream = 0
     private val failureClip: Int
     private var lastFailureAt = -1L
     private var loopVolume = 0.2f
@@ -41,6 +49,9 @@ class RepairAudio(context: Context) : RepairAudioOutput, AutoCloseable {
             "radio" to (pool.load(context, R.raw.radio_noise, 1) to 0),
             "lamp" to (pool.load(context, R.raw.lamp_hum, 1) to pool.load(context, R.raw.lamp_ready, 1)),
             "clock" to (pool.load(context, R.raw.clock_slow, 1) to pool.load(context, R.raw.clock_ready, 1)))
+        auditionClips = listOf(R.raw.radio_break, R.raw.radio_sweep, R.raw.radio_lock,
+            R.raw.switch_click, R.raw.reel_free, R.raw.reel_slip, R.raw.reel_hold).associateWith { pool.load(context, it, 1) }
+        bulletinClip = pool.load(context, R.raw.harbor_bulletin, 1)
         successClip = pool.load(context, R.raw.repair_success, 1)
         failureClip = pool.load(context, R.raw.repair_failure, 1)
         music.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME)
@@ -66,7 +77,7 @@ class RepairAudio(context: Context) : RepairAudioOutput, AutoCloseable {
 
     override fun signal(theme: String, ready: Boolean, value: Float) {
         if (closed) return
-        musicRequested = theme == "radio" && ready
+        musicRequested = (theme == "radio" || theme == "radio_contact") && ready
         if (musicRequested) {
             requested = null
             stopLoop()
@@ -74,7 +85,7 @@ class RepairAudio(context: Context) : RepairAudioOutput, AutoCloseable {
             return
         }
         if (musicPrepared && music.isPlaying) music.pause()
-        val pair = clips[theme] ?: return
+        val pair = clips[theme] ?: run { requested = null; stopLoop(); return }
         val rate = if (theme == "clock" && !ready) (0.65f + value / 150f).coerceIn(0.5f, 1.3f) else 1f
         requested = (if (ready) pair.second else pair.first) to rate
         loopVolume = when (theme) {
@@ -95,11 +106,41 @@ class RepairAudio(context: Context) : RepairAudioOutput, AutoCloseable {
         activeClip = clip
     }
 
+    override fun audition(themeId: String, probe: RepairProbe, repaired: Boolean) {
+        if (closed) return
+        val resource = when (probe) {
+            RepairProbe.FreeSpin -> R.raw.reel_free
+            RepairProbe.PullLine -> if (repaired) R.raw.reel_hold else R.raw.reel_slip
+            RepairProbe.PressCover -> when {
+                repaired -> R.raw.radio_lock
+                themeId == "radio_contact" -> R.raw.radio_break
+                else -> R.raw.radio_noise
+            }
+            RepairProbe.SweepDial -> when {
+                repaired -> R.raw.radio_lock
+                themeId == "radio_contact" -> R.raw.switch_click
+                else -> R.raw.radio_sweep
+            }
+        }
+        val clip = if (resource == R.raw.radio_noise) clips.getValue("radio").first else auditionClips.getValue(resource)
+        if (auditionStream != 0) pool.stop(auditionStream)
+        if (clip in loaded) auditionStream = pool.play(clip, .56f, .56f, 2, 0, 1f)
+    }
+
     override fun failure() {
         val now = SystemClock.elapsedRealtime()
         if (closed || (lastFailureAt >= 0 && now - lastFailureAt < 300L)) return
         lastFailureAt = now
         cue(failureClip, 0.28f)
+    }
+    override fun deliver(themeId: String) {
+        if (closed) return
+        if ((themeId == "radio" || themeId == "radio_contact") && bulletinClip in loaded) {
+            if (musicPrepared) music.setVolume(.05f, .05f)
+            bulletinStream = pool.play(bulletinClip, .94f, .94f, 3, 0, 1f)
+            handler.removeCallbacks(restoreSong)
+            handler.postDelayed(restoreSong, 5701L)
+        } else success()
     }
     override fun success() { if (!closed) cue(successClip, 0.30f) }
     private fun cue(clip: Int, volume: Float) {
@@ -115,6 +156,11 @@ class RepairAudio(context: Context) : RepairAudioOutput, AutoCloseable {
         activeClip = 0
     }
     override fun stopSignal() {
+        handler.removeCallbacks(restoreSong)
+        if (!closed && bulletinStream != 0) pool.stop(bulletinStream)
+        restoreSong.run()
+        if (!closed && auditionStream != 0) pool.stop(auditionStream)
+        auditionStream = 0
         requested = null
         musicRequested = false
         stopLoop()

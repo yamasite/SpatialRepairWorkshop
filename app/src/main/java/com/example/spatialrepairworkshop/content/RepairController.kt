@@ -8,8 +8,10 @@ import androidx.compose.runtime.setValue
 
 interface RepairAudioOutput {
     fun signal(theme: String, ready: Boolean, value: Float)
+    fun audition(themeId: String, probe: RepairProbe, repaired: Boolean) {}
     fun failure()
     fun success()
+    fun deliver(themeId: String) { success() }
     fun stopSignal()
     fun pause()
 }
@@ -35,6 +37,10 @@ class RepairController(
     var sceneError by mutableStateOf<String?>(null)
         private set
     var scene: RepairSceneOutput? = null
+        private set
+    var lastProbe by mutableStateOf<RepairProbe?>(null)
+        private set
+    var probeSequence by mutableStateOf(0)
         private set
     private var foreground = true
     val isForeground get() = foreground
@@ -70,6 +76,7 @@ class RepairController(
         lastTick = clock()
         // The old scene must never render the new recipe while its replacement loads.
         scene = null
+        lastProbe = null
         apply(RepairAction.SelectTheme(id))
         feedback = theme.instructionFor(progress.phase)
         sceneError = null
@@ -79,6 +86,7 @@ class RepairController(
     fun restart(): Boolean {
         if (scene == null) return false
         manipulating = false
+        lastProbe = null
         apply(RepairAction.Reset)
         feedback = theme.diagnosisInstruction
         signal()
@@ -91,23 +99,58 @@ class RepairController(
         return selectTheme(RepairThemes.all[(index + 1) % RepairThemes.all.size].id)
     }
 
+    fun probe(probe: RepairProbe): Boolean {
+        if (!foreground || scene == null || probe !in theme.observations) return false
+        val diagnosing = progress.phase == RepairPhase.Diagnostic
+        val retesting = progress.phase == RepairPhase.Tuning && probe == theme.acceptanceProbe
+        if (!diagnosing && !retesting) return false
+        tick()
+        lastProbe = probe
+        probeSequence++
+        apply(RepairAction.Probe(probe))
+        if (diagnosing) {
+            feedback = theme.observations.getValue(probe)
+        } else {
+            feedback = when {
+                progress.isComplete -> theme.result
+                !progress.isTuningOnTarget() && progress.tuningValue < theme.targetBand.start ->
+                    "拉力计一受力，线杯就开始滑。再加一点预紧力。"
+                !progress.isTuningOnTarget() -> "指针顶到红区，线杯咬得太死。松一点预紧力。"
+                else -> "指针还在摆动，松手稳住 0.8 秒，再挂载拉线。"
+            }
+            if (progress.isComplete) audio.deliver(theme.id) else audio.failure()
+            signal()
+        }
+        audio.audition(theme.id, probe, progress.isComplete)
+        return true
+    }
+
     fun test(): Boolean {
         if (!foreground || scene == null) return false
         tick()
         trace("test at=${clock()} phase=${progress.phase} value=${progress.tuningValue} dwell=${progress.stableTuningMillis}")
         when (progress.phase) {
             RepairPhase.Diagnostic -> {
+                val missing = theme.probes.filterNot { it in progress.observedProbes }
+                if (missing.isNotEmpty()) {
+                    feedback = "还需要检查：" + missing.joinToString("、") { it.label } + "。"
+                    return true
+                }
                 apply(RepairAction.CompleteDiagnosis)
                 feedback = theme.sortingInstruction
-                audio.failure()
+                if (theme.probes.isEmpty()) audio.failure()
                 signal(forceFault = true)
             }
             RepairPhase.Tuning -> {
+                theme.acceptanceProbe?.let {
+                    feedback = "扣好桌边拉力计，用“${it.label}”验证受力时能否收线。"
+                    return true
+                }
                 apply(RepairAction.Test)
                 feedback = if (progress.isComplete) theme.result else if (!progress.isTuningOnTarget())
                     "${theme.calibrationLabel}尚未进入目标范围，请继续调整。" else
                     "控件需要静止 ${theme.stableDwellMillis / 1000f} 秒，再测试。"
-                if (progress.isComplete) audio.success() else audio.failure()
+                if (progress.isComplete) audio.deliver(theme.id) else audio.failure()
                 signal()
             }
             RepairPhase.Tested -> { feedback = theme.result; signal() }
@@ -118,7 +161,7 @@ class RepairController(
 
     fun pick(candidate: Int): Boolean {
         if (!foreground || scene == null || progress.phase != RepairPhase.PartsSorted) return false
-        if (candidate != 0) return fail("${theme.wrongPartLabels.getOrNull(candidate - 1) ?: "零件"}不匹配，请放回零件盘。")
+        if (candidate != 0) return wrongPick(candidate)
         apply(RepairAction.SortParts)
         feedback = theme.installationInstruction
         return true
@@ -128,7 +171,7 @@ class RepairController(
     fun place(candidate: Int, atSocket: Boolean): Boolean {
         if (!foreground || scene == null) return false
         if (progress.phase !in listOf(RepairPhase.PartsSorted, RepairPhase.PartInstalled)) return false
-        if (candidate != 0) return fail("这个零件不匹配，请选择${theme.partLabel}。")
+        if (candidate != 0) return wrongPick(candidate)
         if (progress.phase == RepairPhase.PartsSorted) pick(0)
         if (!atSocket) return fail("位置未对齐：将${theme.partLabel}移到标记的${theme.socketLabel}。")
         apply(RepairAction.InstallPart)
@@ -187,6 +230,11 @@ class RepairController(
         }
     }
 
+    private fun wrongPick(candidate: Int): Boolean {
+        val name = theme.wrongPartLabels.getOrNull(candidate - 1) ?: "零件"
+        return fail(theme.wrongPartEvidence.getOrNull(candidate - 1) ?: "${name}不匹配，请放回零件盘。")
+    }
+
     private fun fail(message: String): Boolean {
         workshop = workshop.copy(progressByTheme = workshop.progressByTheme +
             (theme.id to progress.copy(errorCount = (progress.errorCount.toLong() + 1).coerceAtMost(Int.MAX_VALUE.toLong()).toInt())))
@@ -198,7 +246,7 @@ class RepairController(
     }
 
     private fun signal(forceFault: Boolean = false) {
-        if (foreground && scene != null) audio.signal(theme.asset?.mechanism?.audioKey ?: theme.id, !forceFault && (progress.isComplete ||
+        if (foreground && scene != null) audio.signal(theme.id, !forceFault && (progress.isComplete ||
             (progress.phase == RepairPhase.Tuning && progress.isTuningOnTarget())), progress.tuningValue)
     }
 }

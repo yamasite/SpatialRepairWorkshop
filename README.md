@@ -1,12 +1,12 @@
 # Spatial Repair Workshop · 空间整理工坊
 
 A PICO Spatial tabletop repair game built with Kotlin, SpatialUI and a Mixed Stage.
-The release target includes three repair themes: radio tuning, lamp contacts and clock gears.
+Five harbor orders cover two radio faults, a tabletop fishing reel under load, lamp contacts and clock gears. The physical room stays visible around the bench.
 Current readiness is tracked in `design/verification`; this README is not a release approval.
 
 ## Play
 
-Choose a repair theme, diagnose the fault, identify the correct part, place it in its socket,
+Choose an order. Compare the response to pressing the radio cover and sweeping the dial, or compare the reel under load with its free-running motion. Select a part, place it in its socket,
 calibrate the control, hold it steady in the target range for 0.8 seconds, and test the result.
 Wrong parts, incorrect placement and failed calibration keep the repair open. Each theme retains
 its own progress. Restart replays the current theme; theme selection resumes another repair.

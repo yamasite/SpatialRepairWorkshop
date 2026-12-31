@@ -22,6 +22,7 @@ import com.pico.spatial.core.ecs.AccessibilityComponent
 import com.pico.spatial.core.ecs.AttachmentPanelComponent
 import com.pico.spatial.core.ecs.Entity
 import com.pico.spatial.core.ecs.TransformComponent
+import com.pico.spatial.core.math.Quat
 import com.pico.spatial.core.math.Vector3
 import com.pico.spatial.ui.foundation.content.SpatialView
 import com.pico.spatial.ui.foundation.content.panelSize
@@ -65,12 +66,25 @@ fun HomeStage() {
 private fun RepairStageContent(controller: RepairController) {
     val context = LocalContext.current
     var scene by remember { mutableStateOf<RepairScene?>(null) }
+    var customer by remember { mutableStateOf<HarborCustomer?>(null) }
     var panel by remember { mutableStateOf<Entity?>(null) }
     DisposableEffect(controller.theme.id) {
         onDispose {
+            customer?.close()
             scene?.close()
             panel?.let { if (it.valid) it.destroy() }
         }
+    }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(customer, lifecycle) {
+        val actor = customer
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) actor?.setForeground(true)
+            if (event == Lifecycle.Event.ON_PAUSE) actor?.setForeground(false)
+        }
+        lifecycle.addObserver(observer)
+        actor?.setForeground(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
+        onDispose { lifecycle.removeObserver(observer) }
     }
     val progress = controller.progress
     val size = panelSize(640.dp, Dp.Unspecified)
@@ -87,6 +101,12 @@ private fun RepairStageContent(controller: RepairController) {
             .pointerInput(scene) {
                 val current = scene ?: return@pointerInput
                 detectSpatialTapGesture(context, targetedToEntity = TargetEntity.hit(current.testControl)) { controller.test() }
+            }
+            .pointerInput(scene, progress.phase) {
+                val current = scene ?: return@pointerInput
+                detectSpatialTapGesture(context, targetedToEntity = TargetEntity.any { current.probeFor(it) != null }) { tap ->
+                    current.probeFor(tap.targetEntity)?.let(controller::probe)
+                }
             }
             .pointerInput(scene, progress.phase) {
                 val current = scene ?: return@pointerInput
@@ -124,13 +144,16 @@ private fun RepairStageContent(controller: RepairController) {
         attachments = {
             AttachmentPanel(id = ORDER_PANEL_ID, size = size,
                 alignment = AttachmentPanelComponent.Alignment.CENTER) {
-                RepairOrderPanel(controller, sceneReady = scene != null)
+                RepairOrderPanel(controller, scene)
             }
         },
         initial = { content, attachments ->
             attachments.entity(ORDER_PANEL_ID)?.let { owner ->
                 panel = owner
-                owner.components[TransformComponent::class.java]?.setPosition(Vector3(-0.5f, 1.35f, -0.95f))
+                owner.components[TransformComponent::class.java]?.apply {
+                    setPosition(Vector3(-.50f, 1.32f, -.95f))
+                    quaternion = Quat(Vector3(0f, 1f, 0f), .40f) * Quat(Vector3(1f, 0f, 0f), -.16f)
+                }
                 owner.components.set(AccessibilityComponent(label = "维修订单面板", value = controller.theme.title).apply { isAccessibilityElement = true })
                 content.addEntity(owner)
                 content.setAccessibilityActions(entity = owner, semanticId = "repair.order_panel") { }
@@ -139,10 +162,21 @@ private fun RepairStageContent(controller: RepairController) {
                 val loaded = RepairScene.load(context, content, controller)
                 scene = loaded
                 controller.attach(loaded)
+                if (controller.theme.id in setOf("radio", "radio_contact", "reel")) {
+                    try {
+                        customer = HarborCustomer.load(content)
+                        customer?.setDelivered(controller.progress.isComplete)
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (error: Exception) {
+                        android.util.Log.e("RepairWorkshop", "Customer could not enter workshop", error)
+                    }
+                }
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (error: Exception) { controller.loadingFailed("维修台加载失败：${error.message ?: "资源不可读"}") }
         },
         update = { _, _ ->
+            customer?.setDelivered(controller.progress.isComplete)
             panel?.components?.get(AccessibilityComponent::class.java)?.value =
                 controller.theme.title + "，" + phaseLabel(controller.progress.phase)
         })
