@@ -32,6 +32,56 @@ private const val DEFAULT_TUNING_VALUE = 0f
 private const val TUNING_MIN = 0f
 private const val TUNING_MAX = 100f
 
+/** Slip clutch bench: force units are normalized to the fixture's rated load. */
+const val REEL_WORN_THRESHOLD = .22f
+internal const val MAX_STROKE_POINTS = 14
+internal fun reelSlip(load: Float, threshold: Float): Float =
+    if (load <= threshold || load <= 0f) 0f else (load - threshold) / load
+
+internal val RepairOrderProgress.clutchThreshold get() = .16f + tuningValue * .0073f
+private fun List<Int>.strokes(): List<List<Int>> {
+    val result = mutableListOf<List<Int>>()
+    val pending = mutableListOf<Int>()
+    for (value in this) {
+        if (value == 0) {
+            if (pending.isNotEmpty()) { result += pending.toList(); pending.clear() }
+        } else pending += value
+    }
+    return result
+}
+
+private fun strokeClass(points: List<Int>) = when (points.maxOrNull()) {
+    in 2..5 -> 1
+    in 8..10 -> 2
+    else -> 0
+}
+
+internal fun RepairOrderProgress.addStroke(points: List<Int>): RepairOrderProgress {
+    if (points.isEmpty() || points.size > MAX_STROKE_POINTS || points.any { it !in 1..10 }) return this
+    val kind = strokeClass(points)
+    if (kind == 0) return this
+    val strokes = loadTrace.strokes().filter { strokeClass(it) != kind } + listOf(points)
+    val trace = listOf(0) + strokes.flatMap { it + 0 }
+    val updated = copy(loadTrace = trace)
+    return if (updated.hasLightLoad && updated.hasHeavyLoad)
+        updated.copy(observedProbes = observedProbes + RepairProbe.PullLine) else updated
+}
+
+internal enum class ClutchResult { TooLoose, TooTight, Balanced }
+internal fun RepairOrderProgress.clutchResult(): ClutchResult {
+    val strokes = loadTrace.strokes()
+    val light = strokes.firstOrNull { strokeClass(it) == 1 }.orEmpty()
+    val heavy = strokes.firstOrNull { strokeClass(it) == 2 }.orEmpty()
+    val peak = (heavy.maxOrNull() ?: 0) / 10f
+    val payout = reelSlip(peak, clutchThreshold)
+    return when {
+        light.isEmpty() || heavy.isEmpty() -> ClutchResult.TooLoose
+        light.any { reelSlip(it / 10f, clutchThreshold) > .04f } || payout > .42f -> ClutchResult.TooLoose
+        payout < .16f -> ClutchResult.TooTight
+        else -> ClutchResult.Balanced
+    }
+}
+
 /** Full progress snapshot for one repair order. */
 data class RepairOrderProgress(
     val orderIndex: Int = 0,
@@ -48,7 +98,14 @@ data class RepairOrderProgress(
     /** Run-local observation; never restored from disk or carried across theme switches. */
     val stableTuningMillis: Long = 0L,
     val observedProbes: Set<RepairProbe> = emptySet(),
+    val loadTrace: List<Int> = emptyList(),
+    /** Next sample of this run only. A reopened bench must replay from its first sample. */
+    val replayIndex: Int = 0,
 ) {
+    val hasLightLoad get() = loadTrace.strokes().any { strokeClass(it) == 1 }
+    val hasHeavyLoad get() = loadTrace.strokes().any { strokeClass(it) == 2 }
+    val canRecordLoad get() = phase == RepairPhase.Diagnostic ||
+        (phase == RepairPhase.Tuning && !(hasLightLoad && hasHeavyLoad))
     val isComplete: Boolean get() = phase == RepairPhase.Tested
 
     val isCalibrationStable: Boolean get() = isTuningOnTarget() &&
@@ -69,7 +126,7 @@ data class RepairOrderProgress(
      */
     fun copyTuning(v: Float): RepairOrderProgress {
         val next = clampTuning(v)
-        return copy(tuningValue = next,
+        return copy(tuningValue = next, replayIndex = 0,
             stableTuningMillis = if (next == tuningValue) stableTuningMillis else 0L)
     }
 }
@@ -82,6 +139,8 @@ sealed interface RepairAction {
     /** Complete the diagnostic step. Legal from [RepairPhase.Diagnostic]. */
     data object CompleteDiagnosis : RepairAction
     data class Probe(val probe: RepairProbe) : RepairAction
+    data class RecordStroke(val points: List<Int>) : RepairAction
+    data class ReplaySample(val index: Int) : RepairAction
 
     /** Confirm correct parts are sorted/picked. Legal from [RepairPhase.PartsSorted]. */
     data object SortParts : RepairAction
@@ -175,7 +234,7 @@ fun reduceRepairOrder(
 
         is RepairAction.SelectTheme -> progress // Stable ID selection belongs to the workshop reducer.
 
-        RepairAction.ResetTuningDwell -> progress.copy(stableTuningMillis = 0L)
+        RepairAction.ResetTuningDwell -> progress.copy(stableTuningMillis = 0L, replayIndex = 0)
 
         is RepairAction.AdvanceTuningDwell ->
             if (progress.phase == RepairPhase.Tuning && progress.isTuningOnTarget() &&
@@ -185,7 +244,20 @@ fun reduceRepairOrder(
                 progress.copy(stableTuningMillis = stable + action.elapsedMillis.coerceAtMost(required - stable))
             } else progress
 
+        is RepairAction.RecordStroke -> if (theme?.asset?.mechanism == RepairMechanism.Reel &&
+            (progress.phase == RepairPhase.Diagnostic || (progress.phase == RepairPhase.Tuning &&
+                !(progress.hasLightLoad && progress.hasHeavyLoad)))) progress.addStroke(action.points) else progress
+        is RepairAction.ReplaySample -> {
+            if (theme?.asset?.mechanism != RepairMechanism.Reel || progress.phase != RepairPhase.Tuning ||
+                !progress.hasLightLoad || !progress.hasHeavyLoad || action.index != progress.replayIndex ||
+                action.index !in progress.loadTrace.indices) return progress
+            if (action.index != progress.loadTrace.lastIndex) progress.copy(replayIndex = action.index + 1)
+            else if (progress.clutchResult() == ClutchResult.Balanced) progress.copy(phase = RepairPhase.Tested, replayIndex = 0)
+            else progress.copy(errorCount = (progress.errorCount.toLong() + 1).coerceAtMost(Int.MAX_VALUE.toLong()).toInt(), replayIndex = 0)
+        }
+
         is RepairAction.Probe -> when {
+            theme?.asset?.mechanism == RepairMechanism.Reel && action.probe == RepairProbe.PullLine -> progress
             theme == null || action.probe !in theme.observations -> progress
             progress.phase == RepairPhase.Diagnostic ->
                 progress.copy(observedProbes = progress.observedProbes + action.probe)
@@ -196,7 +268,8 @@ fun reduceRepairOrder(
 
         RepairAction.CompleteDiagnosis ->
             if (progress.phase == RepairPhase.Diagnostic &&
-                progress.observedProbes.containsAll(theme?.probes.orEmpty())) {
+                progress.observedProbes.containsAll(theme?.probes.orEmpty()) &&
+                (theme?.asset?.mechanism != RepairMechanism.Reel || (progress.hasLightLoad && progress.hasHeavyLoad))) {
                 progress.copy(phase = RepairPhase.PartsSorted)
             } else {
                 progress
@@ -245,7 +318,7 @@ fun RepairOrderProgress.toPreferenceValue(): String {
     val bandMax = targetBand.endInclusive
     return buildString {
         append("v")
-        append(if (observedProbes.isNotEmpty()) 4 else if (requiredStableMillis > 0L) 3 else PREF_VERSION)
+        append(if (loadTrace.isNotEmpty()) 5 else if (observedProbes.isNotEmpty()) 4 else if (requiredStableMillis > 0L) 3 else PREF_VERSION)
         append(PREF_SEP)
         append(orderIndex)
         append(PREF_SEP)
@@ -258,13 +331,14 @@ fun RepairOrderProgress.toPreferenceValue(): String {
         append(bandMax)
         append(PREF_SEP)
         append(errorCount)
-        if (requiredStableMillis > 0L || observedProbes.isNotEmpty()) {
+        if (requiredStableMillis > 0L || observedProbes.isNotEmpty() || loadTrace.isNotEmpty()) {
             append(PREF_SEP)
             append(requiredStableMillis.coerceIn(0L, 60_000L))
         }
-        if (observedProbes.isNotEmpty()) {
+        if (observedProbes.isNotEmpty() || loadTrace.isNotEmpty()) {
             append(PREF_SEP)
             append(observedProbes.map { it.name }.sorted().joinToString(","))
+            if (loadTrace.isNotEmpty()) append(":" + loadTrace.joinToString("."))
         }
     }
 }
@@ -286,11 +360,12 @@ fun repairOrderFromPreference(
     if (value.isNullOrBlank() || orderCount <= 0) return RepairOrderProgress()
 
     val trimmed = value.trim()
-    if (trimmed.startsWith("v3$PREF_SEP") || trimmed.startsWith("v4$PREF_SEP")) {
+    if (trimmed.startsWith("v3$PREF_SEP") || trimmed.startsWith("v4$PREF_SEP") || trimmed.startsWith("v5$PREF_SEP")) {
         val parts = trimmed.split(PREF_SEP)
         return parseV2("v2:" + parts.drop(1).take(6).joinToString(":"), orderCount)
             .copy(requiredStableMillis = parts.getOrNull(7)?.toLongOrNull()?.coerceIn(0L, 60_000L) ?: 0L,
-                observedProbes = if (parts.first() == "v4") parseProbes(parts.getOrNull(8)) else emptySet())
+                observedProbes = if (parts.first() in listOf("v4", "v5")) parseProbes(parts.getOrNull(8)) else emptySet(),
+                loadTrace = if (parts.first() == "v5") decodeTrace(parts.getOrNull(9)) else emptyList())
     }
     if (trimmed.startsWith("v${PREF_VERSION}$PREF_SEP")) {
         return parseV2(trimmed, orderCount)
@@ -452,8 +527,8 @@ fun reduceRepairWorkshop(
         val id = themes[nextIndex].id
         // Time spent on another theme is never credited as continuous calibration stability.
         return state.copy(selectedThemeId = id, progressByTheme = state.progressByTheme +
-            (state.selectedThemeId to current.copy(stableTuningMillis = 0L)) +
-            (id to state.progressByTheme.getValue(id).copy(stableTuningMillis = 0L)))
+            (state.selectedThemeId to current.copy(stableTuningMillis = 0L, replayIndex = 0)) +
+            (id to state.progressByTheme.getValue(id).copy(stableTuningMillis = 0L, replayIndex = 0)))
     }
     val theme = themes[selectedIndex]
     val next = reduceRepairOrder(current, action, themes.size, theme.targetBand, theme)
@@ -535,6 +610,17 @@ fun repairWorkshopFromPreference(
 }
 
 
+private fun decodeTrace(value: String?): List<Int> {
+    if (value == null || value.length > 96) return emptyList()
+    val trace = value.split('.').map { it.toIntOrNull() ?: return emptyList() }
+    if (trace.any { it !in 0..10 } || trace.firstOrNull() != 0 || trace.lastOrNull() != 0) return emptyList()
+    val strokes = trace.strokes()
+    val classes = strokes.map(::strokeClass)
+    if (strokes.size !in 1..2 || strokes.any { it.size > MAX_STROKE_POINTS } ||
+        0 in classes || classes.distinct().size != classes.size) return emptyList()
+    return listOf(0) + strokes.flatMap { it + 0 }
+}
+
 private fun parseProbes(encoded: String?): Set<RepairProbe> {
     val names = encoded.orEmpty().split(',')
     return RepairProbe.entries.filter { it.name in names }.toSet()
@@ -546,9 +632,10 @@ private fun parseWorkshopSnapshot(encoded: String, orderCount: Int): RepairOrder
         "v2" -> 7
         "v3" -> 8
         "v4" -> 9
+        "v5" -> 10
         else -> return null
     }
-    if (fields.size != expectedFields) return null
+    if (fields.size != expectedFields || (expectedFields == 10 && decodeTrace(fields[9]).isEmpty())) return null
     if (fields[1].toIntOrNull()?.let { it >= 0 } != true ||
         fields[2].toIntOrNull() !in RepairPhase.entries.indices ||
         fields[3].toFloatOrNull()?.let { it.isFinite() && it in 0f..100f } != true ||
@@ -557,5 +644,5 @@ private fun parseWorkshopSnapshot(encoded: String, orderCount: Int): RepairOrder
         fields[4].toFloat() > fields[5].toFloat() ||
         fields[6].toIntOrNull()?.let { it >= 0 } != true ||
         (fields.size >= 8 && fields[7].toLongOrNull()?.let { it in 0L..60_000L } != true)) return null
-    return repairOrderFromPreference(encoded, orderCount).copy(stableTuningMillis = 0L)
+    return repairOrderFromPreference(encoded, orderCount).copy(stableTuningMillis = 0L, replayIndex = 0)
 }

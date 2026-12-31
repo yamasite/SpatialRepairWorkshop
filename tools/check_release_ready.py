@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import math
 import re
 import subprocess
 import shutil
@@ -17,7 +18,7 @@ from PIL import Image
 
 HARBOR_ORDERS = {'radio', 'radio_contact', 'reel', 'lamp', 'clock'}
 HARBOR_MODELS = (
-    'lan-customer.glb', 'harbor/radio_contact_spring.glb',
+    'lan-customer.glb', 'harbor/order_shelf.glb', 'harbor/radio_contact_spring.glb',
     'harbor/reel_chassis.glb', 'harbor/reel_crank.glb', 'harbor/reel_drag_washer.glb',
     'harbor/reel_load_gauge.glb', 'harbor/reel_load_needle.glb',
     'harbor/reel_piston.glb', 'harbor/reel_spool.glb',
@@ -110,16 +111,27 @@ def main():
             check('audio.' + clip, valid, 'Decodable PCM, audibility still requires runtime verification')
         except (OSError, wave.Error) as error:
             check('audio.' + clip, False, str(error))
-    bulletin = raw_audio / 'harbor_bulletin.m4a'
-    audio_paths.append(bulletin)
-    try:
-        probe = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries',
-                                'stream=codec_name,channels,duration', '-of', 'json', str(bulletin)],
-                               capture_output=True, text=True, timeout=15, check=True)
-        track = json.loads(probe.stdout)['streams'][0]
-        check('audio.harbor_bulletin', track.get('codec_name') == 'aac' and track.get('channels') == 1 and float(track.get('duration', 0)) > 0, track)
-    except (OSError, ValueError, KeyError, IndexError, subprocess.SubprocessError):
-        check('audio.harbor_bulletin', False, 'ffprobe must decode the mono AAC harbor broadcast')
+    cue_file = root / 'app/src/main/java/com/example/spatialrepairworkshop/content/LanVoiceCues.kt'
+    cue_source = cue_file.read_text() if cue_file.is_file() else ''
+    for name in ('harbor_bulletin', 'lan_radio', 'lan_reel'):
+        path = raw_audio / (name + '.m4a')
+        audio_paths.append(path)
+        try:
+            probe = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries',
+                                    'stream=codec_name,channels,duration', '-of', 'json', str(path)],
+                                   capture_output=True, text=True, timeout=15, check=True)
+            track = json.loads(probe.stdout)['streams'][0]
+            duration = float(track.get('duration', 0))
+            check('audio.' + name, track.get('codec_name') == 'aac' and track.get('channels') == 1 and duration > 0, track)
+            if name.startswith('lan_'):
+                key = name.removeprefix('lan_') + 'Envelope'
+                match = re.search(r'val\s+' + key + r':\s*FloatArray\s*=\s*floatArrayOf\(([^)]*)\)', cue_source)
+                values = [float(value.rstrip('f')) for value in match.group(1).replace(' ', '').split(',') if value.strip()] if match else []
+                valid = (len(values) == math.ceil(duration * 20) and values[0] == values[-1] == 0 and
+                         max(values) > 0 and all(0 <= value <= 1 for value in values))
+                check('audio.cues.' + name, valid, {'envelopeSamples': len(values), 'durationSeconds': duration})
+        except (OSError, ValueError, KeyError, IndexError, subprocess.SubprocessError):
+            check('audio.' + name, False, 'Verify mono AAC with ffprobe and its associated dialogue envelope')
     asset_root = root / 'app/src/main/assets'
     for name in HARBOR_MODELS:
         model = asset_root / name
@@ -145,6 +157,10 @@ def main():
                     source = asset_root / name
                     matches = entry in archive.namelist() and source.is_file() and archive.read(entry) == source.read_bytes()
                     check('apk.model.' + name, matches, 'Packaged model matches authored GLB')
+                license_name = 'lan-customer-license.txt'
+                credits = asset_root / license_name
+                check('apk.character_license', 'assets/' + license_name in archive.namelist() and credits.is_file() and
+                      archive.read('assets/' + license_name) == credits.read_bytes(), 'Packaged character credits match the source')
                 # AAPT2 can shorten res/raw paths in the release package. Compare the payloads.
                 audio_hashes = {hashlib.sha256(archive.read(entry)).digest() for entry in archive.namelist()
                                 if entry.startswith('res/') and entry.endswith(('.wav', '.m4a'))}

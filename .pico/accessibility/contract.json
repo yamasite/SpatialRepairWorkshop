@@ -3,19 +3,19 @@
   "packageName": "com.pico.spatial.repairworkshop",
   "components": [
     {
-      "contractId": "attachment:ee9d4c2fe47ac94f",
-      "semanticAnchor": "ee9d4c2fe47ac94f",
-      "kind": "attachment",
+      "contractId": "entity:1606949b077023c5",
+      "semanticAnchor": "1606949b077023c5",
+      "kind": "entity",
       "source": {
-        "file": "app/src/main/java/com/example/spatialrepairworkshop/content/HomeStage.kt",
-        "line": 155,
-        "endLine": 155,
-        "symbol": "RepairStageContent"
+        "file": "app/src/main/java/com/example/spatialrepairworkshop/content/BenchJournalAccessibility.kt",
+        "line": 19,
+        "endLine": 22,
+        "symbol": "publishJournalAccessibility"
       },
-      "semanticId": "repair.order_panel",
-      "label": "维修订单面板",
+      "semanticId": "repair.journal",
+      "label": "桌边维修工单",
       "runtimeSelector": {
-        "semanticId": "repair.order_panel"
+        "semanticId": "repair.journal"
       },
       "stateSources": [
         "value"
@@ -23,13 +23,216 @@
       "actions": [],
       "binding": {
         "kind": "spatial",
-        "ownerExpression": "owner",
+        "ownerExpression": "journal",
         "sdkComponentDeclaration": true,
-        "sdkActionRegistration": true
+        "sdkActionRegistration": true,
+        "dynamicActions": true,
+        "dynamicActionsDigest": "b3bebc2877707a28fd74c114aacdd28bab14dc313ee8350504e74950dd572f8f",
+        "actionHandlers": []
       }
     },
     {
-      "contractId": "entity:8942c5e3794b9535",
+      "contractId": "entity:5b2efbb7ff9e559e",
+      "semanticAnchor": "5b2efbb7ff9e559e",
+      "kind": "entity",
+      "source": {
+        "file": "app/src/main/java/com/example/spatialrepairworkshop/content/HarborOrderActions.kt",
+        "line": 23,
+        "endLine": 25,
+        "symbol": "publishOrderActions"
+      },
+      "semanticId": "repair.order.radio",
+      "label": "红线那一台，带天线的收音机",
+      "runtimeSelector": {
+        "semanticId": "repair.order.radio"
+      },
+      "stateSources": [
+        "value"
+      ],
+      "actions": [
+        {
+          "key": "click",
+          "parameters": []
+        }
+      ],
+      "binding": {
+        "kind": "spatial",
+        "ownerExpression": "radio",
+        "sdkComponentDeclaration": true,
+        "sdkActionRegistration": true,
+        "actionHandlers": [
+          {
+            "key": "click",
+            "body": "{ selectById(\"radio\") }",
+            "symbols": [
+              "publishOrderActions"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "contractId": "entity:576adf73a5c2ec12",
+      "semanticAnchor": "576adf73a5c2ec12",
+      "kind": "entity",
+      "source": {
+        "file": "app/src/main/java/com/example/spatialrepairworkshop/content/HarborOrderActions.kt",
+        "line": 26,
+        "endLine": 28,
+        "symbol": "publishOrderActions"
+      },
+      "semanticId": "repair.order.radio_contact",
+      "label": "松手就静音，露出电池的收音机",
+      "runtimeSelector": {
+        "semanticId": "repair.order.radio_contact"
+      },
+      "stateSources": [
+        "value"
+      ],
+      "actions": [
+        {
+          "key": "click",
+          "parameters": []
+        }
+      ],
+      "binding": {
+        "kind": "spatial",
+        "ownerExpression": "contact",
+        "sdkComponentDeclaration": true,
+        "sdkActionRegistration": true,
+        "actionHandlers": [
+          {
+            "key": "click",
+            "body": "{ selectById(\"radio_contact\") }",
+            "symbols": [
+              "publishOrderActions"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "contractId": "entity:a81e757ef1ac338c",
+      "semanticAnchor": "a81e757ef1ac338c",
+      "kind": "entity",
+      "source": {
+        "file": "app/src/main/java/com/example/spatialrepairworkshop/content/HarborOrderActions.kt",
+        "line": 29,
+        "endLine": 31,
+        "symbol": "publishOrderActions"
+      },
+      "semanticId": "repair.order.reel",
+      "label": "吃力才打滑，卷线器",
+      "runtimeSelector": {
+        "semanticId": "repair.order.reel"
+      },
+      "stateSources": [
+        "value"
+      ],
+      "actions": [
+        {
+          "key": "click",
+          "parameters": []
+        }
+      ],
+      "binding": {
+        "kind": "spatial",
+        "ownerExpression": "reel",
+        "sdkComponentDeclaration": true,
+        "sdkActionRegistration": true,
+        "actionHandlers": [
+          {
+            "key": "click",
+            "body": "{ selectById(\"reel\") }",
+            "symbols": [
+              "publishOrderActions"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "contractId": "entity:fd3607df07529f4e",
+      "semanticAnchor": "fd3607df07529f4e",
+      "kind": "entity",
+      "source": {
+        "file": "app/src/main/java/com/example/spatialrepairworkshop/content/HarborOrderActions.kt",
+        "line": 32,
+        "endLine": 34,
+        "symbol": "publishOrderActions"
+      },
+      "semanticId": "repair.order.lamp",
+      "label": "暖灯重亮，弯臂台灯",
+      "runtimeSelector": {
+        "semanticId": "repair.order.lamp"
+      },
+      "stateSources": [
+        "value"
+      ],
+      "actions": [
+        {
+          "key": "click",
+          "parameters": []
+        }
+      ],
+      "binding": {
+        "kind": "spatial",
+        "ownerExpression": "lamp",
+        "sdkComponentDeclaration": true,
+        "sdkActionRegistration": true,
+        "actionHandlers": [
+          {
+            "key": "click",
+            "body": "{ selectById(\"lamp\") }",
+            "symbols": [
+              "publishOrderActions"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "contractId": "entity:f2e0fb73a19caf2f",
+      "semanticAnchor": "f2e0fb73a19caf2f",
+      "kind": "entity",
+      "source": {
+        "file": "app/src/main/java/com/example/spatialrepairworkshop/content/HarborOrderActions.kt",
+        "line": 35,
+        "endLine": 37,
+        "symbol": "publishOrderActions"
+      },
+      "semanticId": "repair.order.clock",
+      "label": "滴答归时，圆面座钟",
+      "runtimeSelector": {
+        "semanticId": "repair.order.clock"
+      },
+      "stateSources": [
+        "value"
+      ],
+      "actions": [
+        {
+          "key": "click",
+          "parameters": []
+        }
+      ],
+      "binding": {
+        "kind": "spatial",
+        "ownerExpression": "clock",
+        "sdkComponentDeclaration": true,
+        "sdkActionRegistration": true,
+        "actionHandlers": [
+          {
+            "key": "click",
+            "body": "{ selectById(\"clock\") }",
+            "symbols": [
+              "publishOrderActions"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "contractId": "entity:e2d0b273844679c6",
       "semanticAnchor": "e2d0b273844679c6",
       "kind": "entity",
       "source": {
@@ -52,8 +255,7 @@
         "sdkComponentDeclaration": true,
         "sdkActionRegistration": true,
         "dynamicActions": true,
-        "dynamicActionsDigest": "b604b6bfa19ab3e5c7cee58bc79baec637ba29e72e28b76a4e4f41bd18d1cb05",
-        "actionHandlers": []
+        "dynamicActionsDigest": "3ae36e25c32699b332c7219af28774f32bf799e210640e307e06be09be60c361"
       }
     },
     {
@@ -137,8 +339,7 @@
         "sdkComponentDeclaration": true,
         "sdkActionRegistration": true,
         "dynamicActions": true,
-        "dynamicActionsDigest": "014a7a685b81c3a378e572221e6fa5b9d092f34c2ffe123bddc8e3105a8329b1",
-        "actionHandlers": []
+        "dynamicActionsDigest": "28f8fd7006691395597ab98a0d8a1c59c8f347c72c88ab01a5574748cdb698ea"
       }
     },
     {
@@ -177,7 +378,7 @@
       "source": {
         "file": "app/src/main/java/com/example/spatialrepairworkshop/content/RepairAccessibility.kt",
         "line": 69,
-        "endLine": 77,
+        "endLine": 78,
         "symbol": "publishRepairAccessibility"
       },
       "semanticId": "repair.calibration",
@@ -195,8 +396,7 @@
         "sdkComponentDeclaration": true,
         "sdkActionRegistration": true,
         "dynamicActions": true,
-        "dynamicActionsDigest": "125857875d18fdaa4ac2ef30668fdefa5bb43a193f02cb0ead87a4b650ec47fa",
-        "actionHandlers": []
+        "dynamicActionsDigest": "bb1f46dc8d93f8cc45a5b06fac2278d4c398bde22936eeb50bf355b161e2c0c4"
       }
     },
     {
@@ -205,8 +405,8 @@
       "kind": "entity",
       "source": {
         "file": "app/src/main/java/com/example/spatialrepairworkshop/content/RepairAccessibility.kt",
-        "line": 78,
-        "endLine": 78,
+        "line": 79,
+        "endLine": 79,
         "symbol": "publishRepairAccessibility"
       },
       "semanticId": "repair.gauge",
@@ -231,8 +431,8 @@
       "kind": "entity",
       "source": {
         "file": "app/src/main/java/com/example/spatialrepairworkshop/content/RepairAccessibility.kt",
-        "line": 79,
-        "endLine": 79,
+        "line": 80,
+        "endLine": 80,
         "symbol": "publishRepairAccessibility"
       },
       "semanticId": "repair.snap_preview",
@@ -257,8 +457,8 @@
       "kind": "entity",
       "source": {
         "file": "app/src/main/java/com/example/spatialrepairworkshop/content/RepairAccessibility.kt",
-        "line": 80,
-        "endLine": 80,
+        "line": 81,
+        "endLine": 81,
         "symbol": "publishRepairAccessibility"
       },
       "semanticId": "repair.item",
@@ -283,8 +483,8 @@
       "kind": "entity",
       "source": {
         "file": "app/src/main/java/com/example/spatialrepairworkshop/content/RepairAccessibility.kt",
-        "line": 90,
-        "endLine": 92,
+        "line": 91,
+        "endLine": 93,
         "symbol": "publishProbeAccessibility"
       },
       "semanticId": "repair.probe.cover",
@@ -301,7 +501,8 @@
         "sdkComponentDeclaration": true,
         "sdkActionRegistration": true,
         "dynamicActions": true,
-        "dynamicActionsDigest": "9fdfa6aa8ce2e71db8c5c7ffdf0551b983710cf4007fb7df5febce40611fabce"
+        "dynamicActionsDigest": "9fdfa6aa8ce2e71db8c5c7ffdf0551b983710cf4007fb7df5febce40611fabce",
+        "actionHandlers": []
       }
     },
     {
@@ -310,8 +511,8 @@
       "kind": "entity",
       "source": {
         "file": "app/src/main/java/com/example/spatialrepairworkshop/content/RepairAccessibility.kt",
-        "line": 93,
-        "endLine": 95,
+        "line": 94,
+        "endLine": 96,
         "symbol": "publishProbeAccessibility"
       },
       "semanticId": "repair.probe.dial",
@@ -328,7 +529,8 @@
         "sdkComponentDeclaration": true,
         "sdkActionRegistration": true,
         "dynamicActions": true,
-        "dynamicActionsDigest": "33e3d9925881fa7a777af4986ad042253bfc6c179d7d56692222bc2033ca0ee2"
+        "dynamicActionsDigest": "33e3d9925881fa7a777af4986ad042253bfc6c179d7d56692222bc2033ca0ee2",
+        "actionHandlers": []
       }
     },
     {
@@ -337,8 +539,8 @@
       "kind": "entity",
       "source": {
         "file": "app/src/main/java/com/example/spatialrepairworkshop/content/RepairAccessibility.kt",
-        "line": 96,
-        "endLine": 98,
+        "line": 97,
+        "endLine": 99,
         "symbol": "publishProbeAccessibility"
       },
       "semanticId": "repair.probe.handle",
@@ -355,7 +557,8 @@
         "sdkComponentDeclaration": true,
         "sdkActionRegistration": true,
         "dynamicActions": true,
-        "dynamicActionsDigest": "29fac22d33da72224bf0cb6436de0bbda9e2cd3e9a80786013cb1f442f996e06"
+        "dynamicActionsDigest": "29fac22d33da72224bf0cb6436de0bbda9e2cd3e9a80786013cb1f442f996e06",
+        "actionHandlers": []
       }
     },
     {
@@ -364,8 +567,8 @@
       "kind": "entity",
       "source": {
         "file": "app/src/main/java/com/example/spatialrepairworkshop/content/RepairAccessibility.kt",
-        "line": 99,
-        "endLine": 102,
+        "line": 100,
+        "endLine": 109,
         "symbol": "publishProbeAccessibility"
       },
       "semanticId": "repair.probe.load",
@@ -382,7 +585,7 @@
         "sdkComponentDeclaration": true,
         "sdkActionRegistration": true,
         "dynamicActions": true,
-        "dynamicActionsDigest": "ece71b0f3910f1af29371ba2e41ba8e75b5f2e0ce8f7ad2464cd8421ef2fca6e"
+        "dynamicActionsDigest": "c42ea05b4d53cbd58d4858b8b93f86a6498ca9cb113215771749555a8695d76a"
       }
     }
   ],

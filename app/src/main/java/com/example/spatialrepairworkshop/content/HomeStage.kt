@@ -1,32 +1,24 @@
 package com.example.spatialrepairworkshop.content
 
 import android.content.Context
+import android.media.MediaPlayer
+import com.pico.spatial.repairworkshop.R
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.pico.spatial.core.ecs.AccessibilityComponent
-import com.pico.spatial.core.ecs.AttachmentPanelComponent
-import com.pico.spatial.core.ecs.Entity
-import com.pico.spatial.core.ecs.TransformComponent
-import com.pico.spatial.core.math.Quat
-import com.pico.spatial.core.math.Vector3
+import com.pico.spatial.core.container.SpatialViewContent
 import com.pico.spatial.ui.foundation.content.SpatialView
-import com.pico.spatial.ui.foundation.content.panelSize
-import com.pico.spatial.ui.foundation.content.setAccessibilityActions
 import com.pico.spatial.ui.foundation.gesture.TargetEntity
 import com.pico.spatial.ui.foundation.gesture.detectSpatialDragGesture
 import com.pico.spatial.ui.foundation.gesture.detectSpatialRotateGesture
@@ -34,9 +26,8 @@ import com.pico.spatial.ui.foundation.gesture.detectSpatialTapGesture
 import com.pico.spatial.ui.platform.LengthUnit
 import com.pico.spatial.ui.platform.LocalPhysicalLengthConverter
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.delay
-
-private const val ORDER_PANEL_ID = "repair-order-panel"
 
 @Composable
 fun HomeStage() {
@@ -59,7 +50,7 @@ fun HomeStage() {
     LaunchedEffect(controller) {
         while (true) { delay(50L); controller.tick() }
     }
-    key(controller.theme.id) { RepairStageContent(controller) }
+    RepairStageContent(controller)
 }
 
 @Composable
@@ -67,13 +58,51 @@ private fun RepairStageContent(controller: RepairController) {
     val context = LocalContext.current
     var scene by remember { mutableStateOf<RepairScene?>(null) }
     var customer by remember { mutableStateOf<HarborCustomer?>(null) }
-    var panel by remember { mutableStateOf<Entity?>(null) }
-    DisposableEffect(controller.theme.id) {
-        onDispose {
-            customer?.close()
-            scene?.close()
-            panel?.let { if (it.valid) it.destroy() }
+    var stage by remember { mutableStateOf<SpatialViewContent?>(null) }
+    var orders by remember { mutableStateOf<HarborOrders?>(null) }
+    var journal by remember { mutableStateOf<BenchJournal?>(null) }
+
+    LaunchedEffect(stage, controller.theme.id) {
+        val content = stage ?: return@LaunchedEffect
+        var active: RepairScene? = null
+        try {
+            active = RepairScene.load(context, content, controller)
+            scene = active
+            controller.attach(active)
+            awaitCancellation()
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            controller.loadingFailed("维修台加载失败：" + (error.message ?: "资源不可读"))
+        } finally {
+            if (scene === active) scene = null
+            active?.close()
         }
+    }
+    LaunchedEffect(stage) {
+        val content = stage ?: return@LaunchedEffect
+        val rack = HarborOrders.load(content, controller)
+        orders = rack
+        try { awaitCancellation() } finally { orders = null; rack.close() }
+    }
+    LaunchedEffect(stage, controller) {
+        val content = stage ?: return@LaunchedEffect
+        val sheet = BenchJournal.create(content, controller)
+        journal = sheet
+        try { awaitCancellation() } finally { journal = null; sheet.close() }
+    }
+    LaunchedEffect(stage) {
+        val content = stage ?: return@LaunchedEffect
+        val actor = try {
+            HarborCustomer.load(content)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            android.util.Log.e("RepairWorkshop", "Customer asset could not be loaded", error)
+            return@LaunchedEffect
+        }
+        customer = actor
+        try { awaitCancellation() } finally { customer = null; actor.close() }
     }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(customer, lifecycle) {
@@ -86,26 +115,88 @@ private fun RepairStageContent(controller: RepairController) {
         actor?.setForeground(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
         onDispose { lifecycle.removeObserver(observer) }
     }
+    // The customer speaks only her own commission. The radio's bulletin comes from the prop.
+    val orderId = controller.theme.id
+    DisposableEffect(customer, scene, orderId, lifecycle) {
+        val actor = customer
+        val greeting = when (orderId) {
+            "radio", "radio_contact" -> R.raw.lan_radio to LanVoiceCues.radioEnvelope
+            "reel" -> R.raw.lan_reel to LanVoiceCues.reelEnvelope
+            else -> null
+        }
+        val player = if (actor != null && scene != null && controller.scene === scene && greeting != null &&
+            controller.progress.phase == RepairPhase.Diagnostic && controller.progress.observedProbes.isEmpty())
+            MediaPlayer.create(context, greeting.first) else null
+        var finished = false
+        fun welcome() {
+            if (finished || player == null || greeting == null || player.isPlaying) return
+            val envelope = greeting.second
+            val sample = (player.currentPosition / 50).coerceIn(0, envelope.size)
+            actor?.speak(if (sample == 0) envelope else envelope.copyOfRange(sample, envelope.size))
+            player.setVolume(.76f, .76f)
+            player.start()
+        }
+        player?.setOnCompletionListener {
+            finished = true
+            actor?.stopSpeaking()
+        }
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) welcome()
+            if (event == Lifecycle.Event.ON_PAUSE && player?.isPlaying == true) {
+                player.pause()
+                actor?.stopSpeaking()
+            }
+        }
+        lifecycle.addObserver(observer)
+        if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) welcome()
+        onDispose {
+            lifecycle.removeObserver(observer)
+            player?.release()
+            actor?.stopSpeaking()
+        }
+    }
     val progress = controller.progress
-    val size = panelSize(640.dp, Dp.Unspecified)
     val physicalLength = LocalPhysicalLengthConverter.current
     val hostWidth = physicalLength.lengthToDp(1.8f, LengthUnit.Meters)
     val hostHeight = physicalLength.lengthToDp(3.2f, LengthUnit.Meters)
     SpatialView(
         modifier = Modifier
-            // The native host needs real layout bounds for spatial input and accessibility projection.
-            // Attachment panels have independent hosts and do not size this AndroidView.
-            // SDK accessibility projects Root-local meter bounds into this host rectangle.
-            // The host covers the foot-origin scene and the left-side order panel.
+            // The host supplies meter-space bounds for tracked input on scene entities.
             .requiredSize(width = hostWidth, height = hostHeight)
-            .pointerInput(scene) {
-                val current = scene ?: return@pointerInput
-                detectSpatialTapGesture(context, targetedToEntity = TargetEntity.hit(current.testControl)) { controller.test() }
+            .pointerInput(orders, journal, scene, progress.phase) {
+                val rack = orders
+                val sheet = journal
+                val current = scene
+                detectSpatialTapGesture(context, targetedToEntity = TargetEntity.any { entity ->
+                    rack?.themeFor(entity) != null || sheet?.owns(entity) == true ||
+                        current?.isTestControl(entity) == true || current?.isSocket(entity) == true ||
+                        (progress.phase == RepairPhase.PartsSorted && current?.candidateOf(entity) != null)
+                }) { tap ->
+                    val entity = tap.targetEntity
+                    when {
+                        rack?.themeFor(entity) != null -> rack.select(entity)
+                        sheet?.owns(entity) == true -> sheet.toggleReading()
+                        current?.isTestControl(entity) == true -> controller.test()
+                        current?.isSocket(entity) == true && progress.phase == RepairPhase.PartInstalled -> current.installCurrent()
+                        progress.phase == RepairPhase.PartsSorted -> current?.candidateOf(entity)?.let(controller::pick)
+                    }
+                }
             }
             .pointerInput(scene, progress.phase) {
                 val current = scene ?: return@pointerInput
                 detectSpatialTapGesture(context, targetedToEntity = TargetEntity.any { current.probeFor(it) != null }) { tap ->
                     current.probeFor(tap.targetEntity)?.let(controller::probe)
+                }
+            }
+            .pointerInput(scene, progress.canRecordLoad) {
+                val current = scene ?: return@pointerInput
+                if (controller.theme.id == "reel" && progress.canRecordLoad) {
+                    detectSpatialDragGesture(context,
+                        targetedToEntity = TargetEntity.any { current.probeFor(it) == RepairProbe.PullLine },
+                        onDragStart = { _, _ -> current.startLoadPull() },
+                        onDrag = { value -> current.dragLoadPixels(value.dragAmount.x, value.dragAmount.y, value.dragAmount.z) },
+                        onDragEnd = { current.endLoadPull() },
+                        onDragCancel = { current.endLoadPull(cancelled = true) })
                 }
             }
             .pointerInput(scene, progress.phase) {
@@ -141,51 +232,11 @@ private fun RepairStageContent(controller: RepairController) {
                         onRotate = { current.rotatePointer(it.rotation, it.targetEntity) })
                 }
             },
-        attachments = {
-            AttachmentPanel(id = ORDER_PANEL_ID, size = size,
-                alignment = AttachmentPanelComponent.Alignment.CENTER) {
-                RepairOrderPanel(controller, scene)
-            }
-        },
-        initial = { content, attachments ->
-            attachments.entity(ORDER_PANEL_ID)?.let { owner ->
-                panel = owner
-                owner.components[TransformComponent::class.java]?.apply {
-                    setPosition(Vector3(-.50f, 1.32f, -.95f))
-                    quaternion = Quat(Vector3(0f, 1f, 0f), .40f) * Quat(Vector3(1f, 0f, 0f), -.16f)
-                }
-                owner.components.set(AccessibilityComponent(label = "维修订单面板", value = controller.theme.title).apply { isAccessibilityElement = true })
-                content.addEntity(owner)
-                content.setAccessibilityActions(entity = owner, semanticId = "repair.order_panel") { }
-            }
-            try {
-                val loaded = RepairScene.load(context, content, controller)
-                scene = loaded
-                controller.attach(loaded)
-                if (controller.theme.id in setOf("radio", "radio_contact", "reel")) {
-                    try {
-                        customer = HarborCustomer.load(content)
-                        customer?.setDelivered(controller.progress.isComplete)
-                    } catch (cancelled: CancellationException) {
-                        throw cancelled
-                    } catch (error: Exception) {
-                        android.util.Log.e("RepairWorkshop", "Customer could not enter workshop", error)
-                    }
-                }
-            } catch (cancelled: CancellationException) { throw cancelled }
-            catch (error: Exception) { controller.loadingFailed("维修台加载失败：${error.message ?: "资源不可读"}") }
-        },
+        initial = { content, _ -> stage = content },
         update = { _, _ ->
+            orders?.sync(controller.theme.id, controller.workshop.completedThemeIds)
+            journal?.refresh()
+            customer?.setInspecting(controller.progress.observedProbes.isNotEmpty() && !controller.progress.isComplete)
             customer?.setDelivered(controller.progress.isComplete)
-            panel?.components?.get(AccessibilityComponent::class.java)?.value =
-                controller.theme.title + "，" + phaseLabel(controller.progress.phase)
         })
-}
-
-private fun phaseLabel(phase: RepairPhase): String = when (phase) {
-    RepairPhase.Diagnostic -> "诊断故障"
-    RepairPhase.PartsSorted -> "挑选零件"
-    RepairPhase.PartInstalled -> "安装零件"
-    RepairPhase.Tuning -> "校准与测试"
-    RepairPhase.Tested -> "维修完成"
 }

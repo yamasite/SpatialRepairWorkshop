@@ -1,0 +1,5 @@
+Lan, harbor fishmonger — original game character.
+The character reference and three-dimensional model were generated for Spatial Repair Workshop
+with the authorized Dreamina Canvas account. The final model is remeshed and fitted for the
+workbench with original handover poses, facial expressions, painted materials and a collection bag.
+The game character does not use the previous MakeHuman face, its skin textures or any Sketchfab mesh.

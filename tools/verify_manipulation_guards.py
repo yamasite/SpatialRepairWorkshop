@@ -56,11 +56,16 @@ def main():
     summary = {'passed': False, 'scope': 'semantic-manipulation-guards', 'physicalGesturesVerified': False}
     try:
         before = query('before')
-        if any(n.get('name') == '红线那一台' for n in before.get('controls', [])):
-            act('select-radio', text='红线那一台')
-        if any(n.get('name') == '重新开始' for n in query('ready').get('controls', [])):
-            act('restart', text='重新开始')
+        def journal(snapshot):
+            return next((n.get('value', '') for n in snapshot.get('content', []) + snapshot.get('controls', [])
+                         if n.get('semanticId') == 'repair.journal'), '')
+        if not journal(before).startswith('红线那一台，'):
+            act('select-radio', 'repair.order.radio')
+            before = query('selected')
+        if '，已交付，' in journal(before):
+            act('restart-radio', 'repair.order.radio')
         initial = query('diagnostic')
+        contains(initial, '红线那一台，诊断，')
         lacks(initial, 'repair.part.correct', 'click')
         lacks(initial, 'repair.socket', '安装当前正确零件')
         lacks(initial, 'repair.calibration', '增加校准值')
@@ -71,7 +76,7 @@ def main():
         act('wrong-position', 'repair.part.correct', 'move', {'translation': [0.02, 0.0, 0.0]})
         wrong_position = query('wrong-position-state')
         contains(wrong_position, '位置未对齐')
-        contains(wrong_position, '安装零件')
+        contains(wrong_position, '红线那一台，安装，')
         act('install', 'repair.socket', '安装当前正确零件')
         tuning = query('tuning')
         lacks(tuning, 'repair.part.correct', 'click')
@@ -93,7 +98,7 @@ def main():
         guarded = query('guarded-test-result')
         contains(guarded, '频率 50')
         public_text = json.dumps(guarded, ensure_ascii=False)
-        if '校准与测试' in public_text and '控件需要静止' in public_text:
+        if '红线那一台，校准，' in public_text and '控件需要静止' in public_text:
             summary['immediateTest'] = 'rejected as expected'
             time.sleep(1.0)
             act('test-after-dwell', 'repair.test')
@@ -112,12 +117,12 @@ def main():
             interval = int(tests[-1].group(1)) - int(ended[-1].group(1))
             if int(ended[-1].group(2)) != 0 or interval < 800:
                 raise AssertionError('Test completed before a fresh 800 ms dwell')
-            contains(guarded, '维修完成')
+            contains(guarded, '红线那一台，已交付，')
             summary['transformResetVerified'] = True
             summary['transportIntervalMillis'] = interval
             summary['immediateTest'] = 'not covered by transport; exact clock unit test covers <800 ms'
             completed = guarded
-        contains(completed, '维修完成')
+        contains(completed, '红线那一台，已交付，')
         lacks(completed, 'repair.part.correct', 'click')
         lacks(completed, 'repair.socket', '安装当前正确零件')
         lacks(completed, 'repair.calibration', '增加校准值')

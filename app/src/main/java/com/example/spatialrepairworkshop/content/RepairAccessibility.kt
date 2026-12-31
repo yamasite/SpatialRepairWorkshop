@@ -41,11 +41,11 @@ internal fun publishRepairAccessibility(
             if (current.phase == RepairPhase.PartsSorted) onClick(label = "挑选零件") { controller.pick(0) }
             if (current.phase in listOf(RepairPhase.PartsSorted, RepairPhase.PartInstalled)) {
                 move { scene.placed(0) }
-                customActions = listOf(CustomAccessibilityAction("装入当前插槽") { scene.installCurrent() })
+                if (current.phase == RepairPhase.PartInstalled) customActions = listOf(CustomAccessibilityAction("装入当前插槽") { scene.installCurrent() })
             }
             if (current.phase == RepairPhase.Tuning) {
                 if (controller.theme.asset?.mechanism != RepairMechanism.Lamp) rotate { rotation -> scene.rotationChanged(correct, rotation) }
-                customActions = listOf(CustomAccessibilityAction("向目标调整一步") { scene.adjustTowardTarget() })
+                if (controller.theme.asset?.mechanism != RepairMechanism.Reel) customActions = listOf(CustomAccessibilityAction("向目标调整一步") { scene.adjustTowardTarget() })
             }
         }
         content.setAccessibilityActions(entity = wrongA, semanticId = "repair.part.wrong_a") {
@@ -57,7 +57,7 @@ internal fun publishRepairAccessibility(
             if (current.phase in listOf(RepairPhase.PartsSorted, RepairPhase.PartInstalled)) move { scene.placed(2) }
         }
         content.setAccessibilityActions(entity = slot, semanticId = "repair.socket") {
-            if (current.phase in listOf(RepairPhase.PartsSorted, RepairPhase.PartInstalled)) {
+            if (current.phase == RepairPhase.PartInstalled) {
                 customActions = listOf(CustomAccessibilityAction("安装当前正确零件") { scene.installCurrent() })
             }
         }
@@ -69,8 +69,9 @@ internal fun publishRepairAccessibility(
         content.setAccessibilityActions(entity = calibrationControl, semanticId = "repair.calibration") {
             if (current.phase == RepairPhase.Tuning) {
                 rotate { rotation -> scene.rotationChanged(calibrationControl, rotation) }
-                customActions = listOf(
-                    CustomAccessibilityAction("向目标调整一步") { scene.adjustTowardTarget() },
+                customActions = listOfNotNull(
+                    if (controller.theme.asset?.mechanism == RepairMechanism.Reel) null else
+                        CustomAccessibilityAction("向目标调整一步") { scene.adjustTowardTarget() },
                     CustomAccessibilityAction("增加校准值") { controller.adjust(controller.progress.tuningValue + 5f) },
                     CustomAccessibilityAction("减少校准值") { controller.adjust(controller.progress.tuningValue - 5f) })
             }
@@ -97,8 +98,14 @@ internal fun publishProbeAccessibility(content: SpatialViewContent, controller: 
                 if (progress.phase == RepairPhase.Diagnostic) onClick(label = "空摇手柄") { controller.probe(probe) }
             }
             RepairProbe.PullLine -> content.setAccessibilityActions(entity = entity, semanticId = "repair.probe.load") {
-                if (progress.phase == RepairPhase.Diagnostic || progress.phase == RepairPhase.Tuning)
+                if (progress.canRecordLoad) {
                     onClick(label = "挂载拉线") { controller.probe(probe) }
+                    customActions = listOf(
+                        CustomAccessibilityAction("记录轻拉") { controller.pullPreset(false) },
+                        CustomAccessibilityAction("记录重拉") { controller.pullPreset(true) })
+                } else if (progress.phase == RepairPhase.Tuning) {
+                    onClick(label = "重放试拉") { controller.replayLoad() }
+                }
             }
         }
     }

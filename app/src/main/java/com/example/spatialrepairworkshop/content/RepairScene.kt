@@ -59,10 +59,16 @@ class RepairScene private constructor(
     private lateinit var gauge: Entity
     private var pointer: Entity? = null
     private var reel: ReelBench? = null
+    private var pullTravel = 0f
+    private var dragPulling = false
+    private var releasedByHand = -1
     private var radio: RadioBench? = null
     private var seenProbe = controller.probeSequence
     private val mutableProbeTargets = mutableMapOf<RepairProbe, Entity>()
     val probeTargets: Map<RepairProbe, Entity> get() = mutableProbeTargets
+
+    fun isTestControl(hit: Entity?) = !closed && hit != null && (testControl.id == hit.id || testControl.isChild(hit))
+    fun isSocket(hit: Entity?) = !closed && hit != null && (slot.id == hit.id || slot.isChild(hit))
 
     fun probeFor(entity: Entity?): RepairProbe? {
         if (closed || entity == null) return null
@@ -165,7 +171,7 @@ class RepairScene private constructor(
             sparks.pose.position = fromStage(at, sparks)
         }
         effects = RepairVisualEffects(content, halo,
-            resolve("repair_fx_completion"), sparks, ownedResources)
+            resolve("repair_fx_completion"), sparks, ownedResources, mechanicalLoadTest = reel != null)
         RepairVisualEffects.enhanceAuthoredMaterials(scope)
         val workbenchTexture = withContext(Dispatchers.IO) {
             TextureResource.load("workbench-walnut.png").also { ownedResources += it }
@@ -210,12 +216,16 @@ class RepairScene private constructor(
             bulbLight = light
         }
         correctRotation = correct.transform().quaternion
-        homes[correct] = fromStage(Vector3(0.15f, 0.90f, -0.89f), correct)
+        // Keep the reel test grip's full 12 cm stroke clear of the parts tray.
+        val partsZ = if (reel == null) -.89f else -.847f
+        val pickupHeight = if (reel == null) .90f else .883f
+        val looseHeight = if (reel == null) .90f else .858f
+        homes[correct] = fromStage(Vector3(.15f, pickupHeight, partsZ), correct)
         correct.transform().position = homes.getValue(correct)
         interactive(correct, 0.07f)
 
-        wrongA = makeCandidate(context, scope, 1, Vector3(0.25f, 0.90f, -0.89f))
-        wrongB = makeCandidate(context, scope, 2, Vector3(0.35f, 0.90f, -0.89f))
+        wrongA = makeCandidate(context, scope, 1, Vector3(.25f, looseHeight, partsZ))
+        wrongB = makeCandidate(context, scope, 2, Vector3(.35f, looseHeight, partsZ))
         val charcoal = pbrMaterial(Color4(0.055f, 0.065f, 0.07f, 1f), 0.48f, 0.25f)
         val brass = pbrMaterial(Color4(0.58f, 0.4f, 0.18f, 1f), 0.3f, 0.85f)
         val cream = pbrMaterial(Color4(0.82f, 0.78f, 0.65f, 1f), 0.55f, 0f)
@@ -305,13 +315,70 @@ class RepairScene private constructor(
             it.setName(asset.slot)
             it.pose.quaternion = Quat(Vector3(1f,0f,0f), (Math.PI / 2).toFloat())
         }
+        val gripWood = pbrMaterial(Color4(.34f,.123f,.047f,1f),.49f,.05f)
+        val bronze = pbrMaterial(Color4(.74f,.44f,.15f,1f),.28f,.76f)
+        val tray = primitive(MeshResource.createBox(Vector3(.29f,.008f,.08f),cornerRadius=.003f),
+            gripWood,Vector3(.25f,.844f,-.847f),scope)
+        for (x in listOf(-.142f,-.05f,.05f,.142f)) {
+            primitive(MeshResource.createBox(Vector3(.003f,.009f,.078f),cornerRadius=.001f),
+                bronze,Vector3(x,.006f,0f),tray)
+        }
+        // A fork on the bench supports the grip until the player draws it toward them.
+        primitive(MeshResource.createBox(Vector3(.047f,.008f,.033f),cornerRadius=.003f),
+            gripWood,Vector3(.23f,.844f,-1.017f),scope)
+        for (x in listOf(.213f,.247f)) {
+            primitive(MeshResource.createCylinder(radius=.003f,height=.056f),bronze,
+                Vector3(x,.874f,-1.017f),scope)
+        }
+        val grip = primitive(MeshResource.createBox(Vector3(.072f,.022f,.022f), cornerRadius=.009f),
+            gripWood, Vector3(.23f,.913f,-1.017f), scope)
+        for (x in listOf(-.028f,.028f)) {
+            primitive(MeshResource.createBox(Vector3(.005f,.023f,.023f),cornerRadius=.004f),
+                bronze, Vector3(x,0f,0f),grip)
+        }
+        val slipMarker = primitive(MeshResource.createSphere(radius=.0023f),bronze,
+            Vector3(.345f,.951f,-1.0362f),scope)
+        primitive(MeshResource.createBox(Vector3(.0023f,.033f,.0017f),cornerRadius=.0006f),
+            bronze,Vector3(0f,.019f,0f),slipMarker)
+        slipMarker.pose.quaternion = Quat(Vector3(0f,0f,1f),
+            Math.toRadians((126.0 - 252.0 * REEL_WORN_THRESHOLD)).toFloat())
         val strandMesh = MeshResource.createCylinder(radius=.0014f, height=1f)
-        val strands = List(2) { primitive(strandMesh, lineMaterial, Vector3(0f,0f,0f), scope) }
-        reel = ReelBench(crank, piston, dial, spool, needle, strands).also {
-            it.animate(android.os.SystemClock.elapsedRealtime(), controller.progress)
+        val strands = List(3) { primitive(strandMesh, lineMaterial, Vector3(0f,0f,0f), scope) }
+        reel = ReelBench(crank, grip, dial, piston, spool, needle, slipMarker, strands).also {
+            it.animate(android.os.SystemClock.elapsedRealtime(), controller.progress, 0f, 0f, false)
         }
         registerProbe(RepairProbe.FreeSpin, crank, .062f)
-        registerProbe(RepairProbe.PullLine, piston, .060f)
+        registerProbe(RepairProbe.PullLine, grip, .046f)
+    }
+
+    fun startLoadPull(): Boolean {
+        if (closed || reel == null || !controller.beginPull()) return false
+        pullTravel = 0f
+        dragPulling = true
+        return true
+    }
+
+    fun dragLoadPixels(dx: Float, dy: Float, dz: Float) {
+        if (!dragPulling || closed) return
+        val grip = reel?.grip ?: return
+        val parent = grip.getParent() ?: return
+        val view = content.convertPosition(grip.pose.position, parent, ViewCoordinateSpace.Global)
+        val origin = content.convertPosition(view, ViewCoordinateSpace.Global, content.localSpatialCoordinateSpace)
+        val moved = content.convertPosition(view + Vector3(dx,dy,dz), ViewCoordinateSpace.Global, content.localSpatialCoordinateSpace)
+        pullTravel = (pullTravel + moved.z - origin.z).coerceIn(0f, ReelBench.LOAD_TRAVEL)
+        controller.samplePull(pullTravel / ReelBench.LOAD_TRAVEL)
+    }
+
+    fun endLoadPull(cancelled: Boolean = false): Boolean {
+        if (!dragPulling || closed) return false
+        dragPulling = false
+        if (cancelled) {
+            controller.cancelPull()
+            return false
+        }
+        val saved = controller.endPull()
+        releasedByHand = controller.probeSequence
+        return saved
     }
 
     private fun makeRadio(scope: Entity, contact: Boolean) {
@@ -444,6 +511,7 @@ class RepairScene private constructor(
         if (closed) return
         effects?.render(progress, controller.isForeground, android.os.SystemClock.elapsedRealtime())
         if (!controller.isForeground) hideEffects()
+        val loadActionsChanged = current.canRecordLoad != progress.canRecordLoad
         current = progress
         if (phase != progress.phase) {
             if (progress.phase == RepairPhase.Diagnostic) {
@@ -457,6 +525,8 @@ class RepairScene private constructor(
             }
             phase = progress.phase
             publishActions()
+        } else if (loadActionsChanged) {
+            publishProbeAccessibility(content, controller, this)
         }
         if (lastValue != progress.tuningValue) {
             lastValue = progress.tuningValue
@@ -480,8 +550,13 @@ class RepairScene private constructor(
         testControl.describe("${controller.theme.itemLabel}，$testState")
         preview.describe("${controller.theme.socketLabel}，${if (progress.phase.ordinal >= RepairPhase.Tuning.ordinal) "安装完成" else "将${controller.theme.partLabel}移到插槽，8厘米内可吸附"}")
         val reading = "${controller.theme.itemLabel}，${controller.theme.calibrationLabel} ${progress.tuningValue.toInt()}，目标 ${progress.targetBand.start.toInt()}到${progress.targetBand.endInclusive.toInt()}，稳定 ${progress.stableTuningMillis} / ${controller.theme.stableDwellMillis}毫秒"
-        calibrationControl.describe(reading)
-        gauge.describe(reading)
+        if (reel == null) {
+            calibrationControl.describe(reading)
+            gauge.describe(reading)
+        } else {
+            calibrationControl.describe("泄力预紧力 ${progress.tuningValue.toInt()}，用原样载荷检验线杯")
+            gauge.describe("桌边测力计，铜短针记录修前打滑点，长针显示当前张力")
+        }
     }
 
     fun startDrag(entity: Entity?) {
@@ -523,7 +598,7 @@ class RepairScene private constructor(
 
     internal fun installCurrent(): Boolean {
         if (closed) return false
-        if (current.phase !in listOf(RepairPhase.PartsSorted, RepairPhase.PartInstalled)) return false
+        if (current.phase != RepairPhase.PartInstalled) return false
         correct.transform().position = socketInCorrectParent()
         return controller.place(0, true)
     }
@@ -581,10 +656,14 @@ class RepairScene private constructor(
             seenProbe = controller.probeSequence
             controller.lastProbe?.let { probe ->
                 reel?.start(probe, now)
+                if (probe == RepairProbe.PullLine && current.phase in listOf(RepairPhase.Diagnostic, RepairPhase.Tuning) &&
+                    !controller.replayRunning && seenProbe != releasedByHand) {
+                    reel?.showRecordedPull(current.loadTrace, now)
+                }
                 radio?.start(probe, now)
             }
         }
-        reel?.animate(now, current)
+        reel?.animate(now, current, controller.loadLevel, controller.lineSlip, controller.pulling || controller.replayRunning)
         radio?.animate(now, current)
         preview.enabled = current.phase == RepairPhase.PartsSorted || current.phase == RepairPhase.PartInstalled
         val delta = if (animationTick == 0L) 0f else (now - animationTick).coerceIn(0L, 100L) / 1000f
@@ -659,6 +738,10 @@ class RepairScene private constructor(
     override fun close() {
         if (closed) return
         closed = true
+        if (dragPulling) {
+            dragPulling = false
+            controller.cancelPull()
+        }
         updates?.cancel()
         updates = null
         controller.detach(this)

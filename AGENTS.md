@@ -49,21 +49,21 @@ native SpatialUI under PicoTheme.
 
 ### Ownership and architecture
 
-- `content/HomeStage.kt` owns the single order panel and themed scene lifecycle.
-- `content/RepairTheme.kt` defines stable theme IDs and data for radio, lamp and clock.
+- `content/HomeStage.kt` owns the persistent Mixed Stage, physical order rack, paper journal and themed scene lifecycle.
+- `content/RepairTheme.kt` defines stable theme IDs and data for five orders across radio, reel, lamp and clock.
 - `content/RepairOrderState.kt` owns pure phase gates, dwell and versioned per-theme persistence.
 - `content/RepairController.kt` connects pointer and published accessibility actions to the
   same business rules. A performed action is not proof that an order was completed.
 - Scene files and prepacked bundles live in `app/src/main/assets`; every `.bundle` must have
   its co-located `.scenes.json`. The Editor project remains under `editor/`.
-- `design/design-spec.json` and `design/product-brief.md` define the current three-theme scope.
+- `design/design-spec.json` and `design/product-brief.md` define the current physical workbench scope.
   Update the spec before adding visible controls or changing spatial layouts.
 
 ### Gameplay invariants
 
 Diagnose, select the correct part, place it in the socket, calibrate, then test.
 A wrong part, wrong position or calibration outside the target band never completes an order.
-Calibration must remain stable in the target band for 800 ms; app pause, manipulation,
+For the reel, record separate light and heavy pulls, then replay the same trace after repair to test clutch slip. For other devices calibration must remain stable in the target band for the configured dwell; app pause, manipulation,
 theme switch and restore invalidate dwell. Theme switching resumes independent progress.
 Restart resets the active repair without deleting completion history.
 
@@ -91,7 +91,7 @@ Never claim cloud portability from a warmed local cache.
 
 Run the installed experimental opt-in check before Gradle. Build and install the candidate,
 refresh accessibility inventory/contract, then require zero-error project/runtime audits.
-Verify all three themes' normal/error paths, reset and relaunch. Save receipts and screenshots
+Verify all five orders’ normal/error paths, reset and relaunch. Save receipts and screenshots
 under `design/verification` and `design/screenshots`, with the tested APK hash and device.
 Semantic automation does not prove hand/controller comfort; headset FPS/audio/comfort remain
 separate checks. Do not report overall acceptance while these are unverified.

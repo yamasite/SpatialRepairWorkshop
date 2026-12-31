@@ -35,12 +35,15 @@ def main():
     def query():
         return call(['interact', 'query', '--package', package, '--compact'])
 
-    def click(label, semantic=False):
-        selector = ['--semantic-id', label] if semantic else ['--text', label, '--role', 'Button']
-        result = call(['interact', 'act', '--package', package] + selector + [
-                       '--action', 'click', '--arguments', '{}', '--refresh', 'auto', '--compact'])
-        if not result.get('performed', result.get('data', {}).get('performed')):
-            raise RuntimeError('No action performed: ' + label)
+    def press(semantic_id):
+        # Resolve the current ROM node for each action. Theme switches replace the scene.
+        surface = query()['data']
+        nodes = surface['controls'] + surface['content']
+        target = next(n for n in nodes if n.get('semanticId') == semantic_id)
+        result = call(['interact', 'perform', '--package', package, '--node', target['node'],
+                       '--action-id', '16'])
+        if not result['data'].get('performed'):
+            raise RuntimeError('No action performed: ' + semantic_id)
 
     def wait_text(mark):
         deadline = time.monotonic() + 60
@@ -63,21 +66,22 @@ def main():
     orders = [
         ('radio', '红线那一台', '一字不落'),
         ('radio_contact', '松手就静音', '把鱼筐端上了秤'),
-        ('reel', '吃力才打滑', '负载下线杯稳稳收线'),
+        ('reel', '吃力才打滑', '轻拉咬合，重拉平顺让线'),
         ('lamp', '暖灯重亮', '恢复温暖灯光'),
         ('clock', '滴答归时', '重新准确走时'),
     ]
     try:
-        wait_text('5 / 5')
+        wait_text('已交付 5/5')
         for ident, title, done in orders:
             before = query()
             if done not in json.dumps(before, ensure_ascii=False):
-                click(title)
+                press('repair.order.' + ident)
             wait_text(done)
             if ident == 'radio':
                 shoot('landscape')
-                click('重新开始')
-                click('repair.probe.dial', semantic=True)
+                press('repair.order.' + ident)
+                wait_text('红线那一台，诊断，')
+                press('repair.probe.dial')
                 wait_text('指针没动')
             shoot(ident)
     finally:

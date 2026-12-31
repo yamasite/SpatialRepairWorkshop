@@ -75,6 +75,22 @@ class RepairAudio(context: Context) : RepairAudioOutput, AutoCloseable {
         music.prepareAsync()
     }
 
+    override fun scanRadio(value: Float) {
+        if (closed) return
+        val distance = kotlin.math.abs(value - 50f)
+        val reception = (1f - distance / 25f).coerceIn(0f, 1f)
+        musicRequested = reception > 0f
+        if (musicPrepared) {
+            music.setVolume(.30f * reception, .30f * reception)
+            if (musicRequested && !music.isPlaying) music.start()
+            if (!musicRequested && music.isPlaying) music.pause()
+        }
+        loopVolume = .22f * (1f - reception * reception)
+        requested = clips.getValue("radio").first to (.82f + value * .003f)
+        playRequested()
+        if (stream != 0) pool.setVolume(stream, loopVolume, loopVolume)
+    }
+
     override fun signal(theme: String, ready: Boolean, value: Float) {
         if (closed) return
         musicRequested = (theme == "radio" || theme == "radio_contact") && ready

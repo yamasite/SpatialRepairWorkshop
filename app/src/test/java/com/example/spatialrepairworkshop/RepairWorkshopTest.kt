@@ -31,7 +31,11 @@ class RepairWorkshopTest {
     ): RepairWorkshopProgress {
         assertEquals(RepairPhase.Diagnostic, state.currentProgress.phase)
         val theme = themes.first { it.id == state.selectedThemeId }
-        val examined = theme.probes.fold(state) { next, probe -> apply(next, RepairAction.Probe(probe), themes) }
+        var examined = theme.probes.fold(state) { next, probe -> apply(next, RepairAction.Probe(probe), themes) }
+        if (theme.id == "reel") {
+            examined = apply(examined, RepairAction.RecordStroke(listOf(2, 4, 2)), themes)
+            examined = apply(examined, RepairAction.RecordStroke(listOf(3, 6, 10, 4)), themes)
+        }
         var next = apply(examined, RepairAction.CompleteDiagnosis, themes)
         assertEquals(RepairPhase.PartsSorted, next.currentProgress.phase)
         next = apply(next, RepairAction.SortParts, themes)
@@ -54,7 +58,9 @@ class RepairWorkshopTest {
         next = apply(next, RepairAction.AdvanceTuningDwell(dwellMillis), themes)
         assertTrue(next.currentProgress.isCalibrationStable)
         val accepted = themes.first { it.id == state.selectedThemeId }.acceptanceProbe
-        next = apply(next, accepted?.let { RepairAction.Probe(it) } ?: RepairAction.Test, themes)
+        if (accepted == RepairProbe.PullLine) {
+            next.currentProgress.loadTrace.indices.forEach { next = apply(next, RepairAction.ReplaySample(it), themes) }
+        } else next = apply(next, RepairAction.Test, themes)
         assertEquals(RepairPhase.Tested, next.currentProgress.phase)
         assertTrue(next.currentProgress.isComplete)
         return next
@@ -62,7 +68,7 @@ class RepairWorkshopTest {
 
     @Test
     fun `diagnosis compares both observations and survives an intermission`() {
-        for (id in listOf("radio", "radio_contact", "reel")) {
+        for (id in listOf("radio", "radio_contact")) {
             val state = apply(RepairWorkshopProgress(), RepairAction.SelectTheme(id))
             val probes = RepairThemes.byId(id)!!.probes
             assertEquals(state, apply(state, RepairAction.CompleteDiagnosis))
@@ -78,18 +84,76 @@ class RepairWorkshopTest {
     }
 
     @Test
-    fun `loaded reel cannot pass an empty or unstable bench test`() {
-        val initial = apply(RepairWorkshopProgress(), RepairAction.SelectTheme("reel"))
-        val tuning = reachTuning(initial)
-        val loose = apply(tuning, RepairAction.Probe(RepairProbe.PullLine))
-        assertEquals(1, loose.currentProgress.errorCount)
-        val adjusted = apply(loose, RepairAction.SetTuning(60f))
-        val unstable = apply(adjusted, RepairAction.Probe(RepairProbe.PullLine))
-        assertEquals(2, unstable.currentProgress.errorCount)
-        val stable = apply(unstable, RepairAction.AdvanceTuningDwell(800))
-        assertEquals(stable, apply(stable, RepairAction.Test))
-        assertEquals(stable, apply(stable, RepairAction.Probe(RepairProbe.FreeSpin)))
-        assertTrue(apply(stable, RepairAction.Probe(RepairProbe.PullLine)).currentProgress.isComplete)
+    fun `reel only accepts every original sample in order with balanced clutch`() {
+        val tuning = reachTuning(apply(RepairWorkshopProgress(), RepairAction.SelectTheme("reel")))
+        fun run(setting: Float): RepairWorkshopProgress {
+            var state = apply(tuning, RepairAction.SetTuning(setting))
+            assertEquals(state, apply(state, RepairAction.ReplaySample(1)))
+            assertEquals(state, apply(state, RepairAction.Test))
+            assertEquals(state, apply(state, RepairAction.Probe(RepairProbe.PullLine)))
+            for (index in state.currentProgress.loadTrace.indices) {
+                assertFalse(state.currentProgress.isComplete)
+                state = apply(state, RepairAction.ReplaySample(index))
+            }
+            return state
+        }
+        assertEquals(1, run(0f).currentProgress.errorCount)
+        assertEquals(1, run(100f).currentProgress.errorCount)
+        assertTrue(run(60f).currentProgress.isComplete)
+    }
+
+    @Test
+    fun `strokes must span light and heavy with independent release and persist bounded shape`() {
+        var state = apply(RepairWorkshopProgress(), RepairAction.SelectTheme("reel"))
+        state = apply(state, RepairAction.Probe(RepairProbe.FreeSpin))
+        val noTrace = state
+        assertEquals(noTrace, apply(state, RepairAction.RecordStroke(listOf(4, 7))))
+        assertEquals(noTrace, apply(state, RepairAction.RecordStroke(listOf(0, -1, 21))))
+        state = apply(state, RepairAction.RecordStroke(listOf(3, 5, 8, 9)))
+        assertFalse(state.currentProgress.hasLightLoad)
+        assertTrue(state.currentProgress.hasHeavyLoad)
+        assertEquals(state, apply(state, RepairAction.CompleteDiagnosis))
+        state = apply(state, RepairAction.RecordStroke(listOf(2, 4, 2)))
+        val restored = repairWorkshopFromPreference(state.toPreferenceValue())
+        assertEquals(state.currentProgress.loadTrace, restored.currentProgress.loadTrace)
+        assertEquals(RepairPhase.PartsSorted, apply(restored, RepairAction.CompleteDiagnosis).currentProgress.phase)
+        state = apply(restored, RepairAction.RecordStroke(listOf(4, 2)))
+        assertEquals(listOf(0, 3, 5, 8, 9, 0, 4, 2, 0), state.currentProgress.loadTrace)
+    }
+
+    @Test
+    fun `maximum load changes the optimum and both records remain reproducible`() {
+        fun run(peak: Int): RepairWorkshopProgress {
+            var state = apply(RepairWorkshopProgress(), RepairAction.SelectTheme("reel"))
+            state = apply(state, RepairAction.Probe(RepairProbe.FreeSpin))
+            state = apply(state, RepairAction.RecordStroke(listOf(3, 4)))
+            state = apply(state, RepairAction.RecordStroke(listOf(2, 6, peak, 4)))
+            state = apply(state, RepairAction.CompleteDiagnosis)
+            state = apply(state, RepairAction.SortParts)
+            state = apply(state, RepairAction.InstallPart)
+            state = apply(state, RepairAction.SetTuning(78f))
+            val restored = repairWorkshopFromPreference(state.toPreferenceValue())
+            return restored.currentProgress.loadTrace.indices.fold(restored) { acc, index ->
+                apply(acc, RepairAction.ReplaySample(index))
+            }
+        }
+        assertEquals(1, run(8).currentProgress.errorCount) // brake binds at this lower peak
+        assertTrue(run(10).currentProgress.isComplete)
+    }
+
+    @Test
+    fun `old incomplete reel keeps installed parts while collecting missing records`() {
+        val old = repairWorkshopFromPreference("workshop-v1|reel|radio|reel=v4:4:3:60:55:65:2:800:FreeSpin,PullLine")
+        assertEquals(RepairPhase.Tuning, old.currentProgress.phase)
+        assertEquals(old, apply(old, RepairAction.ReplaySample(0)))
+        val light = apply(old, RepairAction.RecordStroke(listOf(1, 4, 2)))
+        val heavy = apply(light, RepairAction.RecordStroke(listOf(2, 8, 10)))
+        val restored = repairWorkshopFromPreference(heavy.toPreferenceValue())
+        assertEquals(RepairPhase.Tuning, restored.currentProgress.phase)
+        assertEquals(2, restored.currentProgress.errorCount)
+        assertEquals(setOf("radio"), restored.completedThemeIds)
+        assertTrue(restored.currentProgress.hasHeavyLoad)
+        assertTrue(restored.currentProgress.hasLightLoad)
     }
 
     @Test

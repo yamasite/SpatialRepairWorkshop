@@ -14,69 +14,112 @@ import kotlin.math.sqrt
 internal val Entity.pose: TransformComponent
     get() = components[TransformComponent::class.java] ?: error("Missing pose on " + getName())
 
-/** The engraved dial and piston use the same load. The crank can freewheel while the line pays out. */
+/** The same sampled spring tension drives the line, dial and drum during drawing and replay. */
 internal class ReelBench(
     val crank: Entity,
-    val piston: Entity,
+    val grip: Entity,
     val dial: Entity,
+    private val piston: Entity,
     private val spool: Entity,
     private val needle: Entity,
+    private val slipMarker: Entity,
     private val thread: List<Entity>,
 ) {
-    private var start = -1L
-    private var lastAction: RepairProbe? = null
-    private var restAngle = 0f
-    private var angle = 0f
+    private var spinStart = -1L
+    private var initialCrank = 0f
+    private var initialSpool = 0f
+    private var crankAngle = 0f
     private var spoolAngle = 0f
-    private var restSpoolAngle = 0f
-    private var settled = false
-    private val drumExit = Vector3(-0.048f, 1.030f, -1.077f)
+    private var previousTime = -1L
+    private var previousLoad = -1f
+    private var lastMark = false
+    private var auditionStarted = -1L
+    private var audition = emptyList<Int>()
+    private val drumExit = Vector3(-.048f, 1.030f, -1.077f)
+    private val restGrip = grip.pose.position
 
     fun start(probe: RepairProbe, now: Long) {
-        restAngle = angle
-        restSpoolAngle = spoolAngle
-        lastAction = probe
-        start = now
-        settled = false
+        if (probe != RepairProbe.FreeSpin) return
+        auditionStarted = -1L
+        spinStart = now
+        initialCrank = crankAngle
+        initialSpool = spoolAngle
+    }
+
+    fun showRecordedPull(trace: List<Int>, now: Long) {
+        val samples = trace.dropLast(1).takeLastWhile { it > 0 }
+        if (samples.isEmpty()) return
+        audition = listOf(0) + samples + 0
+        auditionStarted = now
+        spinStart = -1L
     }
 
     fun stop() {
-        start = -1
-        lastAction = null
-        settled = false
+        spinStart = -1L
+        auditionStarted = -1L
+        previousTime = -1L
+        previousLoad = -1f
     }
 
-    fun animate(now: Long, state: RepairOrderProgress) {
-        if (settled) return
-        val t = if (start < 0L) 1f else ((now - start) / 1700f).coerceIn(0f, 1f)
-        val winding = lastAction == RepairProbe.FreeSpin
-        val pulling = lastAction == RepairProbe.PullLine
-        val held = if (pulling) smooth(t / .26f) * (1f - smooth((t - .72f) / .28f)) else 0f
-        val slip = if (state.phase.ordinal < RepairPhase.Tuning.ordinal) 1f
-            else (1f - state.tuningValue / state.targetBand.start).coerceIn(0f, 1f)
-        val fraction = if (state.phase.ordinal < RepairPhase.Tuning.ordinal) .25f
-            else (state.tuningValue / 100f).coerceIn(.08f, .98f)
-        val load = held * fraction * (1f - slip * .47f * smooth((t - .32f) / .12f))
-        angle = restAngle + when {
-            winding -> 6f * PI.toFloat() * smooth(t)
-            pulling -> 3.1f * smooth(t)
-            else -> 0f
+    fun animate(now: Long, state: RepairOrderProgress, input: Float, lineSlip: Float, sampling: Boolean) {
+        if (sampling || state.phase == RepairPhase.Tested) auditionStarted = -1L
+        val auditioning = auditionStarted >= 0L
+        var load = input
+        var slip = lineSlip
+        if (auditioning) {
+            // Accessible presets commit atomically. Animate that recorded stroke at the same
+            // 105 ms sample interval used by the controller's later acceptance trial.
+            val position = (now - auditionStarted).coerceAtLeast(0L) / 105f
+            val i = position.toInt()
+            if (i >= audition.lastIndex) {
+                auditionStarted = -1L
+            } else {
+                load = (audition[i] + (audition[i + 1] - audition[i]) * (position - i)) / 10f
+                slip = reelSlip(load, REEL_WORN_THRESHOLD)
+            }
         }
-        spoolAngle = restSpoolAngle + when {
-            winding -> 8f * PI.toFloat() * smooth(t)
-            pulling -> 2.8f * (1f - slip) * smooth(t) - 4.2f * slip * smooth((t - .26f) / .42f)
-            else -> 0f
+        val working = sampling || auditioning
+        val dt = if (previousTime < 0L) 0f else (now - previousTime).coerceIn(0L,80L) / 1000f
+        previousTime = now
+        val memorized = state.loadTrace.any { it / 10f >= REEL_WORN_THRESHOLD } ||
+            (state.phase == RepairPhase.Diagnostic && working && load >= REEL_WORN_THRESHOLD)
+        if (previousLoad < 0f || lastMark != memorized) {
+            slipMarker.enabled = memorized
+            lastMark = memorized
         }
-        crank.pose.quaternion = Quat(Z, angle)
+        if (!working && spinStart < 0L && previousLoad == load) return
+        val gained = if (previousLoad < 0f) 0f else (load - previousLoad).coerceAtLeast(0f)
+        if (working) {
+            spinStart = -1L
+            // The clutch holds during a light test. Once slipping, the spring draws line
+            // against the winding direction. Playback consumes exactly the same load/slip inputs.
+            crankAngle += 2.8f * gained
+            spoolAngle += 2.8f * gained * (1f - slip) - 7.6f * dt * slip
+        } else if (spinStart >= 0L) {
+            val t = ((now - spinStart) / 1700f).coerceIn(0f,1f)
+            crankAngle = initialCrank + 6f * PI.toFloat() * smooth(t)
+            spoolAngle = initialSpool + 8f * PI.toFloat() * smooth(t)
+            if (t >= 1f) spinStart = -1L
+        }
+        previousLoad = load
+        crank.pose.quaternion = Quat(Z, crankAngle)
         spool.pose.quaternion = SPOOL_FRAME * Quat(X, spoolAngle)
-        needle.pose.quaternion = Quat(Z, (126f - 252f * load) * DEG)
-        val compression = held * (.018f + .010f * fraction)
-        val eye = Vector3(.222f - compression, .908f, -1.065f)
-        piston.pose.position = Vector3(.272f - compression, .908f, -1.065f)
-        val mid = (drumExit + eye) * .5f + Vector3(0f, -.015f * (1f - held), 0f)
-        strand(thread[0], drumExit, mid)
-        strand(thread[1], mid, eye)
-        settled = t >= 1f
+        // Needle shows sustained tension; the retained thin brass pointer records pre-repair slip onset.
+        val tension = load * (1f - slip)
+        needle.pose.quaternion = Quat(Z, (126f - 252f * tension) * DEG)
+        val stroke = .026f * tension
+        val eye = Vector3(.222f - stroke, .908f, -1.065f)
+        piston.pose.position = Vector3(.272f - stroke, .908f, -1.065f)
+        val handlePosition = restGrip + Vector3(0f,0f,LOAD_TRAVEL * load)
+        grip.pose.position = handlePosition
+        val midpoint = (drumExit + eye) * .5f + Vector3(0f,-.015f * (1f-load),0f)
+        strand(thread[0], drumExit, midpoint)
+        strand(thread[1], midpoint, eye)
+        strand(thread[2], eye, handlePosition)
+    }
+
+    companion object {
+        const val LOAD_TRAVEL = .12f
     }
 
     // Mesh is a unit-height cylinder. Connect the spring eye without scaling its thickness.

@@ -7,22 +7,22 @@ app:
 
     下一件活儿是钓鱼人的卷线器。空转看起来正常，给鱼线加上拉力才能看出哪里打滑。你的维修台就在眼前的真实房间里，在桌边就能查故障、装零件、动手复测。
 
-    五张委托还包括修台灯和校机械钟。每单独立保存进度，支持手柄、手势和分步无障碍操作。
+    从双层木架上点选一件旧物，拿起夹板读工单。修好的物件旁会多一枚蜡封。五张委托包括收音机、卷线器、台灯和机械钟，每单独立保存进度。支持手柄、手势和分步无障碍操作。岚姐的造型与角色口白使用即梦 AI 创作。
   tags:
     - vibelab_server_vibe_app_tag_casual_puzzle
   category: game
   icon: assets/icon.jpg
-  landscape: assets/landscape.jpg
+  landscape: assets/physical-landscape.jpg
   detail_images:
-    - assets/detail-radio.jpg
-    - assets/detail-contact.jpg
-    - assets/detail-reel.jpg
-    - assets/detail-lamp.jpg
-    - assets/detail-clock.jpg
+    - assets/physical-detail-radio.jpg
+    - assets/physical-detail-contact.jpg
+    - assets/physical-detail-reel.jpg
+    - assets/physical-detail-lamp.jpg
+    - assets/physical-detail-clock.jpg
   videos: []
 version:
   name: V1.1.0
-  notes: 鱼市开摊前，接下岚姐的收音机委托。新增第二种收音机故障和卷线器带载复测，连同台灯和机械钟共五张订单。在真实房间里观察故障，动手修理，再亲自验收。
+  notes: 鱼市开摊前，接下岚姐的收音机委托。在实体木架选件，拿近纸质工单查线索。两次来修收音机，要听出两种不同的故障。给卷线器录下轻拉和重拉，换上泄力垫片，再用相同载荷试机。五张工单各有自己的蜡封，全部交付后，打开维修手记读岚姐的回信。
 build:
   repo_url: https://github.com/yamasite/SpatialRepairWorkshop
   repo_visibility: public

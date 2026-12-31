@@ -23,6 +23,7 @@ internal class RepairVisualEffects(
     private val completion: Entity,
     private val sparks: Entity,
     resources: MutableList<AutoCloseable>,
+    private val mechanicalLoadTest: Boolean = false,
 ) {
     private val particle = sparks.components[ParticleComponent::class.java]
         ?: error("Missing authored ParticleComponent: repair_fx_sparks")
@@ -89,7 +90,7 @@ internal class RepairVisualEffects(
             val failedTest = old.phase == RepairPhase.Tuning && next.phase == RepairPhase.Tuning && next.errorCount > old.errorCount
             val completed = old.phase == RepairPhase.Tuning && next.phase == RepairPhase.Tested
             if (completed) completionStarted = now
-            if (installed || failedTest || completed) sparkPulse(now)
+            if (!mechanicalLoadTest && (installed || failedTest || completed)) sparkPulse(now)
         }
         haloMaterial.setBaseColor(if (next.phase == RepairPhase.Tuning && !next.isTuningOnTarget()) AMBER else TEAL)
         update(now)
@@ -108,7 +109,8 @@ internal class RepairVisualEffects(
         hidden = false
         val completionAge = if (completionStarted < 0L) Long.MAX_VALUE else now - completionStarted
         val expanding = completionAge in 0L until 450L
-        val guiding = state.phase == RepairPhase.PartsSorted || state.phase == RepairPhase.PartInstalled || state.phase == RepairPhase.Tuning
+        val guiding = state.phase == RepairPhase.PartsSorted || state.phase == RepairPhase.PartInstalled ||
+            (!mechanicalLoadTest && state.phase == RepairPhase.Tuning)
         halo.enabled = guiding || expanding
         if (expanding) {
             haloTransform.scaleVector = expansionScales[sample(completionAge, 450L)]

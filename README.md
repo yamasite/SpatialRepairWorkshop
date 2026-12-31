@@ -1,19 +1,16 @@
 # Spatial Repair Workshop · 空间整理工坊
 
-A PICO Spatial tabletop repair game built with Kotlin, SpatialUI and a Mixed Stage.
+A PICO Spatial mixed-reality game about repairing the harbor’s everyday belongings on a workbench in your room.
 Five harbor orders cover two radio faults, a tabletop fishing reel under load, lamp contacts and clock gears. The physical room stays visible around the bench.
 Current readiness is tracked in `design/verification`; this README is not a release approval.
 
 ## Play
 
-Choose an order. Compare the response to pressing the radio cover and sweeping the dial, or compare the reel under load with its free-running motion. Select a part, place it in its socket,
-calibrate the control, hold it steady in the target range for 0.8 seconds, and test the result.
-Wrong parts, incorrect placement and failed calibration keep the repair open. Each theme retains
-its own progress. Restart replays the current theme; theme selection resumes another repair.
+Pick a miniature from the two-tier shelf to open its repair order. The radio with the antenna and the one with the exposed battery lead to different faults. Tap the brass-clipped paper ticket to bring the customer's complaint and the current repair notes closer. Tap it again to put it down. Finished jobs leave a wax seal on the shelf. Deliver all five and open the journal to read Lan’s note from the morning market.
 
-The game stays on a table in front of the player. Spatial gesture and screen-reader actions
-enter the same repair controller. Accessible actions operate the current step; they cannot
-mark an uncalibrated device repaired.
+Check the radio by pressing the cover and turning the dial. At the reel, turn the crank, then pull and release the test clamp twice, once lightly and once firmly. Fit the replacement part, adjust the mechanism and replay those same loads. The reel has to take up slack under light load and let line out under heavy load. The customer can hear the repaired radio play the morning tide bulletin. The lamp and clock have their own calibration range and acceptance test.
+
+The five jobs save independently. The physical controls and their accessible actions share the same repair controller. Players can operate the bench from one spot.
 
 ## Build
 
@@ -40,8 +37,8 @@ by the platform. Local SDK paths and signing secrets are excluded from Git.
 - `RepairTheme`: recipe metadata, stable IDs, target bands and per-step instructions.
 - `RepairOrderState`: pure phase transitions, stability observation and versioned snapshots.
 - `RepairController`: shared business operations, persistence, feedback and lifecycle gates.
-- `HomeStage` and scene implementation: SpatialUI, authored assets and owner semantics.
-- `RepairAudio`: original short PCM clips, stopped and released with the scene/app lifecycle.
+- `HarborOrders`, `BenchJournal` and `RepairScene` attach input, accessible actions and visual feedback to the shelf, job ticket and repair tools.
+- `RepairAudio` plays the workshop sounds and harbor voices. `HarborCustomer` follows the owner’s voice envelope at 20 Hz and animates her eyes, jaw and expression.
 
 New themes should supply a recipe and an authored model with a part, socket and result state.
 The reducer should remain shared. Completion checks must continue to require installation,
@@ -51,7 +48,7 @@ valid calibration and a test; theme-specific visuals are verified independently.
 
 `tools/check_release_ready.py --apk app/build/outputs/apk/release/app-release-unsigned.apk --apkanalyzer <Android-SDK-apkanalyzer>` checks local
 metadata, artwork dimensions, repository references, original audio, bundle manifests and
-packaged source hashes, final APK version/features and local-only permission/backup configuration. It requires Python 3, PyYAML and Pillow. Its output intentionally lists
+packaged source hashes, final APK version/features and local-only permission/backup configuration. It requires Python 3, PyYAML, Pillow and FFmpeg (ffprobe). Its output intentionally lists
 the runtime, headset and cloud checks it does not cover.
 
 Run zero-error accessibility project/runtime audits, normal and error paths for every theme,
@@ -63,6 +60,6 @@ ready. Final preview and agreement confirmation are part of formal submission.
 ## Asset provenance
 
 Scene sources are under `editor/`. Launcher artwork sources are under `design/icon/`.
-The six audio clips are original mathematical synthesis; see `design/audio-assets.md`.
+The workshop synthesizes its music and mechanical cues. Jimeng AI generated Lan’s two spoken lines and the tide bulletin. See `design/audio-assets.md` for the sources and playback details.
 Publishing screenshots must show the actual candidate application. Personal/SDK caches,
 credentials, keystores and root publishing `assets/` do not belong in the source repository.

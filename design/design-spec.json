@@ -15,18 +15,6 @@
     "container": "DefaultStage",
     "mode": "Mixed",
     "interactionZone": "near_body_tabletop",
-    "panel": {
-      "id": "repair-order-panel",
-      "placement": "user-front-left-above-workbench",
-      "role": "AttachmentPanel",
-      "widthDp": 640,
-      "placementMeters": [
-        -0.5,
-        1.32,
-        -0.95
-      ],
-      "layout": "single-order-panel-left-of-repair-object"
-    },
     "workbench": {
       "interactionBoundsMeters": {
         "x": [
@@ -48,7 +36,15 @@
       1.8,
       3.2
     ],
-    "spatialViewHostRationale": "Includes the enlarged left-side order panel and foot-origin workbench for Accessibility projection."
+    "spatialViewHostRationale": "Includes the enlarged left-side order panel and foot-origin workbench for Accessibility projection.",
+    "orders": {
+      "type": "桌边工件接单架",
+      "interaction": "点选工件恢复订单，完工后再点当前工件可重修"
+    },
+    "journal": {
+      "type": "实体纸夹工单",
+      "interaction": "点纸单拿近阅读，再点归位；纸上不设操作按钮"
+    }
   },
   "coreLoop": [
     "diagnose",
@@ -264,85 +260,6 @@
     "workbench": "local walnut grain texture",
     "preserved": "three-theme state machine, independent parts and texture bindings"
   },
-  "panelRevision": {
-    "date": "2026-12-01",
-    "reason": "Remove repeated instructions and replace generic panel styling with a mechanical workshop console.",
-    "preserved": {
-      "widthDp": 640,
-      "placementMeters": [
-        -0.5,
-        1.32,
-        -0.95
-      ],
-      "attachmentId": "repair-order-panel",
-      "actions": [
-        "select-theme",
-        "diagnose",
-        "test",
-        "restart-current",
-        "next-theme"
-      ]
-    },
-    "style": {
-      "direction": "restoration workshop instrument console",
-      "surface": "dark blue charcoal brushed metal",
-      "trim": "muted brass",
-      "active": "amber",
-      "success": "mint",
-      "typography": "native PicoTheme roles",
-      "cornerRadiusDp": 20,
-      "palette": {
-        "surface": "#111C22",
-        "surfaceRaised": "#203039",
-        "brass": "#B9955B",
-        "amber": "#FFC477",
-        "mint": "#88DFC0",
-        "text": "#F3EDE2",
-        "muted": "#ABB8BB"
-      },
-      "colorSpace": "sRGB"
-    },
-    "regions": [
-      "workshop header with completion count",
-      "three existing theme commands with selected-state treatment",
-      "item identity and five-step repair rail",
-      "one live instruction or feedback message, with errors taking priority",
-      "tuning-only target meter and stable-hold progress",
-      "existing action row"
-    ],
-    "copyPolicy": "Render exactly one live message; do not show instruction alongside semantically equivalent feedback. Calibration target is shown in the meter only. Completed result is shown once.",
-    "clock": {
-      "goal": "Convincing antique mantel clock with curved continuous walnut shell, brass bezel, legible ivory dial and machined mechanical parts",
-      "preserve": [
-        "clock_case_back",
-        "clock_gear",
-        "clock_gear_slot",
-        "clock_hands",
-        "table grounding",
-        "independent calibration and test rules"
-      ],
-      "reject": "Geometry-block silhouette and duplicated baked-in interactive controls"
-    },
-    "validation": [
-      "build and bundle check",
-      "actual integrated panel and clock view",
-      "three-theme normal/error/reset/relaunch regression"
-    ],
-    "readabilityRevision": {
-      "userRequest": "Ensure the panel is not occluded and not too small",
-      "widthDp": 640,
-      "placementMeters": [
-        -0.5,
-        1.32,
-        -0.95
-      ],
-      "purpose": "Larger and closer, horizontally separated from all repair objects; fits the tabletop review view without a high header",
-      "validation": "Check all three themes, longest tuning text, completion state, and actual integrated views",
-      "instructionTypography": "PicoTheme.typography.bodyLargeMultiline",
-      "selectedTheme": "Explicit accent foreground while retaining disabled semantics for current theme",
-      "rejectedDuringReview": "Centered elevated panel header left the FOV when looking down at the workbench"
-    }
-  },
   "harborChapter": {
     "format": "真实房间可见的 Mixed Stage，玩家身前保持近桌工作区，港口物件逐单出现。",
     "orders": [
@@ -353,10 +270,9 @@
       "reel"
     ],
     "counter": [
-      "保留五个可直接选择的工单入口与单一操作面板。",
-      "检查时显示委托人的一句原话与两个可重复的实物检查；听觉反馈同时有文字等价提示。",
-      "送修、诊断、选件、安装、校准和带负载验收共用业务状态。",
-      "校准指针与误差带反馈即时，稳定时间以仪表显示。"
+      "玩家通过立体工件接单，动手测试故障。",
+      "纸单记录委托、观察与交付回执。每种维修操作有对应的桌上实物和无障碍动作。",
+      "跨订单保持物主、接单架与工单留在房间里。"
     ],
     "props": "借用码头原作的鱼市女老板，在工作台右后侧出场；收音机后盖和调谐处可检查。卷线器含摇臂、泄力垫片和带拉力表的桌夹。保持房间背景可见。",
     "delivery": "交单时显示物主用回物品后发生的变化，修好记录按稳定工单 ID 保留；重修保留首次交付记录。"
